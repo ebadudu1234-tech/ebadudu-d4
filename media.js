@@ -121,12 +121,11 @@ const MEDIA = {
     { src: 'assets/work/after-dada/08.jpg', w: 2400, h: 1729 },
     { src: 'assets/work/after-dada/09.jpg', w: 2400, h: 1729 },
     { src: 'assets/work/after-dada/10.jpg', w: 2400, h: 1729 },
-    { src: 'assets/work/after-dada/11.jpg', w: 1830, h: 2400 },
+    { src: 'assets/work/after-dada/11.jpg', w: 2400, h: 1729 },
     { src: 'assets/work/after-dada/12.jpg', w: 2400, h: 1729 },
     { src: 'assets/work/after-dada/13.jpg', w: 2400, h: 1729 },
     { src: 'assets/work/after-dada/14.jpg', w: 2400, h: 1729 },
     { src: 'assets/work/after-dada/15.jpg', w: 2400, h: 1729 },
-    { src: 'assets/work/after-dada/16.jpg', w: 2400, h: 1729 },
   ],
   'dada-newspaper': [
     { src: 'assets/work/dada-newspaper/01.jpg', w: 1280, h: 1920 },

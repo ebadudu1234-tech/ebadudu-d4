@@ -382,6 +382,13 @@
   - 提示文字：黄底黑字、黑描边。奖品卡和架子格子也加了黑描边，去掉投影。
 - 中英文玩法说明里的"摇杆"改成"箭头按钮"。
 
+## 3AZ. 2026-10-25：After Dada 删掉一页（Breton 单页）
+
+- 按要求删掉了 `assets/work/after-dada/11.jpg`，也就是 **黑盒素材(10)**（白底的 Breton 单页）。
+- 为了不在下次生成时又出现，`tools/build-assets.ps1` 把它加进 skip，并重新生成：后面的图依次往前编号（现在封面 + 14 张跨页，15 个文件），media.js 也跟着更新。
+- 3AX 里为这一页加的 `words: [1, 10]` 去掉了；两段文字恢复默认位置（第一行和最后一行）。现在每行都是两张跨页，**裁剪 0%**。
+- 另外：重新生成时发现 Ungreeen Shop 文件夹里新加了 6 个视频（fruits、meet、milk、suda water、sweets、youxiji 2，10–55MB），网站上**先不加**（build-assets 里 skip），Ungreen Shop 页面不变。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

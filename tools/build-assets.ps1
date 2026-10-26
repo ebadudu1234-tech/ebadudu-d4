@@ -75,7 +75,7 @@ $manifest = @(
   # the zine only as mockups (the flat pages After_Dadda_Page_01-17 are left out): the cover on the blue
   # stones, then the spreads 黑盒素材(01-15) in the mockup folder's order (2026-10-25)
   @{ slug = 'after-dada'; dir = 'After dada'; also = @('After dada\mockup')
-     skip = @(@('After_Dadda_Page_HERO.png', 'After_Dadda_Page_010.jpg') + (1..17 | ForEach-Object { 'After_Dadda_Page_{0:D2}.jpg' -f $_ })); order = @('After_Dadda_Page_HERO', '*') }
+     skip = @(@('After_Dadda_Page_HERO.png', 'After_Dadda_Page_010.jpg', '黑盒素材(10).png') + (1..17 | ForEach-Object { 'After_Dadda_Page_{0:D2}.jpg' -f $_ })); order = @('After_Dadda_Page_HERO', '*') }
   # the newspaper only as mockups (the flat page scans press/page_01-19 are left out): the cover on
   # the grass, the two reading photos, then the spreads in the mockup folder's order
   @{ slug = 'dada-newspaper'; dir = 'DADA newspaper'; also = @('DADA newspaper\mockup')
@@ -98,7 +98,9 @@ $manifest = @(
       skip = @('FLORA-Untitled-de7abda2.mp4', '追设计样机.png', 'UI_computer_2.png', 'UI_computer_3.png', 'UI_computer_4.png', 'App_phone_1.png', 'App_phone_2.png') }  # exact duplicates of FLORA-final.mp4 and App_phone_2.png
   @{ slug = 'modular-typefaces'; dir = 'modular typefaces poster'; order = @('*') }
   @{ slug = 'allodox'; dir = 'Allodox'; order = @('*') }
-  @{ slug = 'ungreen-shop'; dir = 'Ungreeen Shop'; order = @('*') }
+  # the films added on 2026-10-25 (the five product films and the machine film youxiji 2, 10-55 MB) are not on the site yet
+  @{ slug = 'ungreen-shop'; dir = 'Ungreeen Shop'; order = @('*')
+     skip = @('fruits-final.mp4', 'meet-fianl.mp4', 'milk-fianl.mp4', 'suda water- fianl.mp4', 'sweets-final.mp4', 'youxiji 2.mp4') }
   @{ slug = 'yiwugo'; dir = 'Yiwugo'; order = @('*') }
   @{ slug = 'nuclear-tide'; dir = 'Zhangyu'; order = @('*') }
   # the final renders replace the older renders (123, 图层 14, 图层 16); the floor plan stays
