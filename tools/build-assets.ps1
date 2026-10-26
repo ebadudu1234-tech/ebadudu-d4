@@ -1,7 +1,7 @@
 ﻿# Copies each work's web-ready files (press/ version when one exists) into website/D4/assets/work/<slug>/
 # and writes media.js with sizes, so the site never touches the multi-MB originals.
 $Work = "E:\Homework\NB web\MY WORK"
-$Site = "E:\Homework\NB web\website\D4"
+$Site = Split-Path -Parent $PSScriptRoot   # this site (D4 2): the folder above tools
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $m = [System.WindowsRuntimeSystemExtensions].GetMethods()
@@ -72,7 +72,10 @@ $manifest = @(
       'Image 14', 'Feishu20261009-235200',
       # merch
       'Image Expansion') }
-  @{ slug = 'after-dada'; dir = 'After dada'; order = @('After_Dadda_Page_HERO', '*'); skip = @('After_Dadda_Page_HERO.png') }
+  # the zine only as mockups (the flat pages After_Dadda_Page_01-17 are left out): the cover on the blue
+  # stones, then the spreads 黑盒素材(01-15) in the mockup folder's order (2026-10-25)
+  @{ slug = 'after-dada'; dir = 'After dada'; also = @('After dada\mockup')
+     skip = @(@('After_Dadda_Page_HERO.png', 'After_Dadda_Page_010.jpg') + (1..17 | ForEach-Object { 'After_Dadda_Page_{0:D2}.jpg' -f $_ })); order = @('After_Dadda_Page_HERO', '*') }
   # the newspaper only as mockups (the flat page scans press/page_01-19 are left out): the cover on
   # the grass, the two reading photos, then the spreads in the mockup folder's order
   @{ slug = 'dada-newspaper'; dir = 'DADA newspaper'; also = @('DADA newspaper\mockup')

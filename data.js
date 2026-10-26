@@ -141,6 +141,8 @@ const PROJECTS = [
   },
   {
     slug: 'after-dada', title: 'The Eye That Dreams', year: 2025, tags: ['EDITORIAL', 'ZINE'], cover: 0, color: '#0a3648', ink: '#fbfdc7',
+    // the second paragraph beside the single portrait page (Breton, 黑盒素材(10)), so the spreads around it stay whole
+    words: [1, 10],
     subtitle: 'Editorial design, zine',
     text: [
       `A zine about what came after Dada: Surrealism. It goes through an overview, the Manifestoes of Surrealism and Surrealism and the ballet, and it ends with the line "The imagination is on the verge of reclaiming its rights."`,
