@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The toy box of Zihe Wang, Graphic Designer. Grab the toys, throw them, then open the work.">
+<meta name="theme-color" content="#ffffff">
+<title>Zihe Wang, Graphic Designer — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono&family=Metrophobic&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/sticky.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home" class="is-home">
+<a class="skip-link" href="#go-work" data-i18n="skip.work">Skip to the work</a>
+
+<nav class="nav" aria-label="Main" data-i18n-label="nav.main">
+  <a class="logo" href="work.html" aria-label="Zihe Wang, Graphic Designer, back to the work" data-i18n-label="nav.logo"><img src="assets/logo-zihe-wang.png" width="2730" height="517" alt=""><span class="logo-title" data-i18n="nav.title">Graphic Designer</span></a>
+  <ul>
+    <li><a href="work.html" data-i18n="nav.work">WORK</a></li>
+    <li><a aria-disabled="true" title="Coming soon" data-i18n="nav.play" data-i18n-title="nav.soon">PLAY AREA</a></li>
+    <li><a href="about.html" data-i18n="nav.about">ABOUT ME</a></li>
+  </ul>
+</nav>
+
+<!-- home (D3): a toy box, one screen, for play only. Every work's small object falls in, bumps the
+     others, and can be picked up and thrown (Matter.js). The way on is the yellow sticker. The
+     wordmark spans the four columns of the grid exactly. -->
+<main class="g box" id="box">
+  <h1 class="wordmark" id="wordmark" aria-label="Zihe Wang">ZIHE WANG</h1>
+  <a class="sticker retro go-work" id="go-work" href="work.html" data-i18n="home.sticker">VIEW ALL MY WORK</a>
+  <div class="toys" id="toys" aria-hidden="true"></div>
+  <div class="box-tools">
+    <p class="mono box-hint" data-i18n="home.hint">GRAB A TOY · THROW IT</p>
+    <button class="btn" id="shake" type="button" data-i18n="home.shake">SHAKE THE BOX ↯</button>
+  </div>
+</main>
+
+<!-- begin (D3): a capsule-toy machine. The counter runs to 100, the capsule wobbles and pops, and the
+     toys drop into the box. Once per visit; SKIP INTRO, a click or any key skips it. -->
+<div class="intro" id="intro">
+  <button class="mono skip" id="skip" type="button" data-i18n="home.skip">SKIP INTRO →</button>
+  <div class="capsule" id="capsule" aria-hidden="true"><span class="cap-top"></span><span class="cap-bottom"></span></div>
+  <p class="retro intro-count" aria-hidden="true"><span id="count">0</span><span data-i18n="home.energy">% TOY ENERGY</span></p>
+</div>
+
+<!-- shared on every page: the lid between pages, the grid guides (press G) -->
+<div class="lid" id="lid" aria-hidden="true"><span class="lid-word">ZIHE WANG</span></div>
+<div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script src="media.js"></script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

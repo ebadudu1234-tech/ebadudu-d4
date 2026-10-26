@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Work by Zihe Wang, Graphic Designer, from 2023 to 2026: six works shown big, or all 20 in a table.">
+<meta name="theme-color" content="#ffffff">
+<title>Work — Zihe Wang, Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono&family=Metrophobic&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/sticky.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="work">
+<a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+
+<nav class="nav" aria-label="Main" data-i18n-label="nav.main">
+  <a class="logo" href="work.html" aria-label="Zihe Wang, Graphic Designer, back to the work" data-i18n-label="nav.logo"><img src="assets/logo-zihe-wang.png" width="2730" height="517" alt=""><span class="logo-title" data-i18n="nav.title">Graphic Designer</span></a>
+  <ul>
+    <li><a href="work.html" aria-current="page" data-i18n="nav.work">WORK</a></li>
+    <li><a aria-disabled="true" title="Coming soon" data-i18n="nav.play" data-i18n-title="nav.soon">PLAY AREA</a></li>
+    <li><a href="about.html" data-i18n="nav.about">ABOUT ME</a></li>
+  </ul>
+</nav>
+
+<!-- WORK, D1's main page layout on the grid: the headline in columns 1–2, the switch in column 4, then
+     GALLERY (the big-picture mode: six works, small · large / large · small) or INDEX (every work in
+     a table) -->
+<main class="g work" id="main">
+  <h1 class="headline">
+    <span class="line"><span class="reveal" data-i18n="work.hi">Hiiiiiii,</span></span>
+    <span class="line"><span class="reveal" style="--d:.08s" data-i18n="work.name">I'm Zihe Wang</span></span>
+  </h1>
+  <div class="views reveal" id="views" role="group" aria-label="View" data-i18n-label="work.view" style="--d:.12s">
+    <button class="btn-secondary" type="button" data-view="gallery" aria-pressed="true" data-i18n="work.gallery">GALLERY</button>
+    <button class="btn-secondary" type="button" data-view="index" aria-pressed="false" data-i18n="work.index">INDEX</button>
+  </div>
+  <section class="gallery-view" id="gallery-view" aria-label="Six works" data-i18n-label="work.six"></section>
+  <section class="index-view" id="index-view" role="table" aria-label="All work" data-i18n-label="work.all" hidden></section>
+</main>
+
+<div class="lid" id="lid" aria-hidden="true"><span class="lid-word">ZIHE WANG</span></div>
+<div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<script src="media.js"></script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

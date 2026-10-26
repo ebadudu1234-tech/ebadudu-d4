@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A project by Zihe Wang, Graphic Designer.">
+<meta name="theme-color" content="#ffffff">
+<title>Project — Zihe Wang, Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono&family=Metrophobic&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/sticky.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="project">
+<a class="skip-link" href="#project" data-i18n="skip.content">Skip to content</a>
+
+<!-- the project page's bar, in place of the site nav: on the left (where the logo is elsewhere) back
+     to WORK (or Esc); on the right (where the page links are) this work's name, number and year
+     (main.js fills it), and the language switch is added after them -->
+<nav class="nav p-nav" aria-label="Project" data-i18n-label="nav.project">
+  <a class="p-back" href="work.html" data-i18n="project.back">← WORK</a>
+  <ul>
+    <li class="p-nav-name" id="p-nav-name" hidden></li>
+  </ul>
+</nav>
+
+<!-- project.html?p=<slug> — Figma "GRID SYSTEM": the cover across all four columns, the name and
+     tags, then rows of pictures and words that snap to the four columns -->
+<main class="project" id="project"></main>
+
+<div class="lid" id="lid" aria-hidden="true"><span class="lid-word">ZIHE WANG</span></div>
+<div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- Flickr's justified-layout (github.com/flickr/justified-layout) decides the picture rows -->
+<script src="https://cdn.jsdelivr.net/npm/justified-layout@4.1.0/dist/justified-layout.min.js"></script>
+<script src="media.js"></script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

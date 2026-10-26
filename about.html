@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="About Zihe Wang, a Graphic Designer who runs on toy energy. Email: ebadudu1234@gmail.com">
+<meta name="theme-color" content="#ffffff">
+<title>About Me — Zihe Wang, Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono&family=Metrophobic&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/sticky.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="about">
+<a class="skip-link" href="#about" data-i18n="skip.content">Skip to content</a>
+
+<nav class="nav" aria-label="Main" data-i18n-label="nav.main">
+  <a class="logo" href="work.html" aria-label="Zihe Wang, Graphic Designer, back to the work" data-i18n-label="nav.logo"><img src="assets/logo-zihe-wang.png" width="2730" height="517" alt=""><span class="logo-title" data-i18n="nav.title">Graphic Designer</span></a>
+  <ul>
+    <li><a href="work.html" data-i18n="nav.work">WORK</a></li>
+    <li><a aria-disabled="true" title="Coming soon" data-i18n="nav.play" data-i18n-title="nav.soon">PLAY AREA</a></li>
+    <li><a href="about.html" aria-current="page" data-i18n="nav.about">ABOUT ME</a></li>
+  </ul>
+</nav>
+
+<!-- About Me, after the split page on alexandregellard.studio: text only on the left (columns 1–2),
+     the toys on the right (from column 3 to the edge of the screen), in a full-height panel that
+     stays while the text scrolls; they float and dodge the mouse, as before. Every sentence is the
+     statement's own, word for word (rewritten 2026-10-19). The email is the only link. -->
+<main class="g about ab-split" id="about">
+  <div class="ab-text">
+    <div class="ab-top">
+      <h1 class="ab-title reveal" data-i18n="about.title">Warning: I Run on Toy Energy</h1>
+      <p class="ab-intro reveal" style="--d:.08s" data-i18n="about.intro">My shelves have always been full of toys. They have never been just toys to me. They are my friends, and every time I look at them, they give me a special, happy energy. My love for toys and video games brought me to graphic design. When I could not find the part I wanted, I designed and built it with a 3D printer.</p>
+    </div>
+    <div class="ab-bottom">
+      <p class="ab-small reveal" style="--d:.16s" data-i18n="about.small">I used to think graphic design was mostly about making things look better. I cared about effects and how to make an image look cooler. Now I care more about what happens before the image is made: how to frame it and add emotion to it. A good toy does not need a manual to make someone smile. It speaks without a word, and people just feel it. That is what I want people to experience from my work.</p>
+      <p class="ab-closing reveal" style="--d:.2s" data-i18n="about.closing">I hope everything I design earns a place on someone’s shelf.</p>
+      <p class="mono ab-contact reveal" style="--d:.24s"><a class="ab-mail" href="mailto:ebadudu1234@gmail.com">ebadudu1234@gmail.com</a></p>
+    </div>
+  </div>
+  <!-- my photo in the middle of the panel; the toys float around it on their own beat, slip away from
+       the mouse (or a finger) and drift home -->
+  <div class="ab-panel">
+    <img class="ab-portrait" src="assets/zihe.jpg" width="1080" height="1440" alt="Zihe Wang, sitting on a cliff above the sea in sunglasses" data-i18n-alt="about.portrait">
+    <div class="ab-toys" id="ab-toys" aria-hidden="true"></div>
+  </div>
+</main>
+
+<div class="lid" id="lid" aria-hidden="true"><span class="lid-word">ZIHE WANG</span></div>
+<div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<script src="media.js"></script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,615 @@
+/* =========================================================
+   D4 — ZIHE WANG. D1 and D3 together, on one grid.
+   Home is D3: the capsule intro and the toy box. WORK is D1's main page layout (GALLERY, six
+   big works) or a table (INDEX). From D1: the white page, Sticky (was Margarine) / Metrophobic / Intel One
+   Mono, black outline tag pills, the cards that wipe open. From D3: the buttons, toy yellow in
+   small doses, the lid between pages, springy hops.
+
+   THE GRID (Figma "GRID SYSTEM", 1512px frame, updated 2026-10-17): 48px side margins, 4 columns
+   of 345px, 12px gutters (content 1416 wide); the content starts at 130px; rows sit 20px apart. Every block on every
+   page starts and ends on a column edge. All sizes scale with the screen width (--u = one
+   Figma px). Phones (≤720px): 2 columns, 16px margins. Press G to see the columns.
+   ========================================================= */
+/* Sticky: the hand-drawn display face, served from the site (typefaces/sticky.ttf) */
+@font-face { font-family: 'Sticky'; src: url('assets/fonts/sticky.ttf') format('truetype'); font-display: swap; }
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --muted: #6c6c6c;
+  --faint: #b7b7b7;
+  --soft: #cccccc;
+  --line: #e4e4e4;
+  --block: #d9d9d9;
+  --accent: #ffd84d;            /* toy yellow (D3), only in small doses */
+  --photo-radius: 4px;           /* every rectangular photo / film gets 4px corners */
+  --shadow: 0 2px 6px rgba(0, 0, 0, .06), 0 24px 60px rgba(0, 0, 0, .12);
+
+  --font-display: 'Sticky', 'Comic Sans MS', cursive;   /* the hand-drawn display face (typefaces/sticky.ttf) */
+  --font-ui: 'Metrophobic', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Intel One Mono', ui-monospace, Menlo, monospace;
+  --font-pixel: 'Silkscreen', ui-monospace, monospace;
+
+  /* the grid */
+  --u: calc(100vw / 1512);
+  --m: max(16px, calc(48 * var(--u)));      /* side margin */
+  --g: max(8px, calc(12 * var(--u)));       /* gutter */
+  --row: max(12px, calc(20 * var(--u)));    /* space between rows */
+  --top: max(92px, calc(130 * var(--u)));   /* where the content starts */
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-wipe: cubic-bezier(.77, 0, .18, 1);
+  --ease-settle: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* CH (i18n.js sets <html lang="zh-CN">): Chinese letters fall back to the system's Chinese face;
+   the display and pixel faces (Sticky, Silkscreen) have none, so Fusion Pixel stands in for them */
+:root:lang(zh) {
+  --font-ui: 'Metrophobic', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-display: 'Sticky', 'Fusion Pixel 12px Monospaced Simplified Chinese', 'PingFang SC', 'Microsoft YaHei', cursive;
+  --font-mono: 'Intel One Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-monospace, monospace;
+  --font-pixel: 'Silkscreen', 'Fusion Pixel 12px Monospaced Simplified Chinese', 'PingFang SC', monospace;
+}
+/* Chinese reads better with more room between the lines */
+:root:lang(zh) :is(.ab-intro, .ab-small, .ab-closing, .p-text) { line-height: 1.7; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+::selection { background: var(--accent); }
+.mono { margin: 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.retro { font-family: var(--font-pixel); letter-spacing: .02em; text-transform: uppercase; }
+
+/* ---------- the grid: four columns between the margins ---------- */
+.g {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--g);
+  padding-inline: var(--m);
+}
+/* press G: the four columns, the gutters and the 130px start line */
+.guides {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--g);
+  padding-inline: var(--m);
+  pointer-events: none;
+}
+.guides i { background: rgba(255, 40, 90, .05); box-shadow: inset 1px 0 rgba(255, 40, 90, .45), inset -1px 0 rgba(255, 40, 90, .45); }
+.guides::after { content: ''; position: absolute; left: 0; right: 0; top: var(--top); height: 1px; background: rgba(255, 40, 90, .45); }
+body.show-grid .guides { display: grid; }
+
+/* ============ Nav (D3's form): a logo pill and a pill of numbered links, frosted ============
+   Figma: ZIHE WANG at x 71 (the pill starts on the margin, 23px of padding), the links end on the
+   right margin; the current page is black; words roll over on hover */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(16px, calc(36 * var(--u))) var(--m) 0;
+  pointer-events: none;
+}
+.nav > * { pointer-events: auto; }
+.logo, .nav ul, .p-back {
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 4px 14px rgba(14, 14, 14, .06);
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  height: 44px;
+  padding: 0 max(16px, calc(23 * var(--u)));
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  transition: transform .4s var(--ease-spring);
+}
+/* the logo: the pixel ZIHE WANG (LOGO/6x/Asset 20@6x), sized by its height; it rolls over on hover
+   like the page links (main.js puts the picture in twice, the copy slides up) */
+.logo { --logo-h: 15px; }
+.logo img { display: block; height: var(--logo-h); width: auto; max-width: none; }
+.logo .roll { height: var(--logo-h); line-height: 0; }
+.logo:hover .roll > span { transform: translateY(-100%); }
+/* the title beside the name, in one row: who this is, at a glance */
+.logo-title { font-family: var(--font-mono); font-size: 12px; line-height: 1; letter-spacing: .04em; color: var(--muted); }
+.logo:active { transform: scale(.95); transition-duration: .1s; }
+.nav ul { display: flex; gap: 2px; margin: 0; padding: 4px; border-radius: 999px; list-style: none; }
+.nav ul a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: background .2s, color .2s, transform .3s var(--ease-spring);
+}
+.nav ul a:hover { background: rgba(14, 14, 14, .06); }
+.nav ul a:not([aria-disabled]):active { transform: scale(.95); transition-duration: .1s; }
+.nav ul a[aria-current="page"] { background: var(--ink); color: #fff; }
+.nav ul a[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.nav .no { margin-right: 6px; font-family: var(--font-mono); font-size: 11px; opacity: .5; }
+/* the word rolls over: written twice, the copy slides up on hover */
+.roll { display: inline-block; height: 1.25em; overflow: hidden; line-height: 1.25; }
+.roll > span { display: block; transition: transform .5s var(--ease-settle); }
+.nav ul a:hover .roll > span { transform: translateY(-100%); }
+/* the language switch (i18n.js), last in the pill after a hairline: only the language it switches
+   to (中文 / EN), in the numbers' monospace, black; the word only, no background and no motion */
+.nav .lang { display: flex; align-items: center; }
+.nav .lang::before { content: ''; width: 1px; height: 16px; margin: 0 4px; background: rgba(14, 14, 14, .15); }
+/* the project page's bar, two pills like the site nav: on the left "← WORK" (it turns over to BACK
+   TO WORK, like the logo), on the right the work's name with its № and year in small grey
+   monospace, then the language switch; a long name is cut short with …, the arrow always shows */
+.p-back {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 44px;
+  padding: 0 max(16px, calc(23 * var(--u)));
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: transform .4s var(--ease-spring);
+}
+.p-back .roll { text-align: center; }
+.p-back:hover .roll > span { transform: translateY(-100%); }
+.p-back:active { transform: scale(.95); transition-duration: .1s; }
+.p-nav ul { min-width: 0; align-items: center; margin-left: 12px; }
+.p-nav li { flex: none; }
+.p-nav .p-nav-name { display: flex; align-items: baseline; gap: 10px; flex: 0 1 auto; min-width: 0; padding: 0 12px 0 16px; }
+.p-nav-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.p-nav-meta { flex: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.nav .lang button { height: 36px; padding: 0 14px 0 12px; border: 0; background: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink); cursor: pointer; }
+
+/* ============ Parts ============ */
+.tags { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tags li, .chip {
+  display: inline-flex;
+  align-items: center;
+  height: 23px;
+  padding: 0 13px;
+  border: 1px solid var(--ink);
+  border-radius: 12.5px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chip { background: none; color: var(--ink); cursor: pointer; transition: background .25s, color .25s, scale .3s var(--ease-out); }
+.chip:hover { background: #f2f2f2; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chip:active { scale: .94; transition-duration: .1s; }
+/* buttons, D3's way: a white pill on a soft shadow that lifts on hover and gives under a press;
+   the pressed / chosen one turns black. The dark one carries the yellow dot */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 4px 14px rgba(14, 14, 14, .06);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .4s var(--ease-spring), box-shadow .3s, background .2s, color .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn:active { transform: scale(.96); transition-duration: .1s; }
+.btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.btn-dark { background: var(--ink); color: #fff; height: 52px; padding: 0 24px; }
+.btn-dark::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+/* secondary buttons (GALLERY / INDEX): the word only, no pill and no motion; the chosen one is
+   black, the other grey until the mouse is on it */
+.btn-secondary { padding: 8px 0; border: 0; background: none; font-family: var(--font-ui); font-size: 14px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+.btn-secondary:hover, .btn-secondary[aria-pressed="true"] { color: var(--ink); }
+.btn-secondary[aria-pressed="true"] { cursor: default; }
+/* a group of choices (LIST / SHELF): the pills sit together in one white capsule */
+.segmented { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg); box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 4px 14px rgba(14, 14, 14, .06); }
+.segmented .btn { height: 32px; box-shadow: none; }
+.segmented .btn:hover { transform: none; }
+.segmented .btn:not([aria-pressed="true"]):hover { background: rgba(14, 14, 14, .06); }
+.segmented .btn:active { transform: scale(.95); }
+/* the yellow sticker (D3), set in the pixel face */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: .77em;
+  padding: .7em 1.08em;
+  border-radius: .62em;
+  background: var(--accent);
+  font-size: clamp(16px, calc(30 * var(--u)), 30px);
+  white-space: nowrap;
+  rotate: -3deg;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 6px 18px rgba(0, 0, 0, .1);
+  transition: rotate .5s var(--ease-spring), scale .5s var(--ease-spring), box-shadow .3s;
+}
+.sticker::before { content: ''; width: .62em; height: .62em; border-radius: 50%; background: var(--ink); }
+.sticker:hover { rotate: 0deg; scale: 1.06; box-shadow: var(--shadow); }
+.sticker:active { scale: .97; transition-duration: .1s; }
+
+/* ============ Home (D3): the toy box, one screen, no scrolling ============ */
+body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
+.box {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  align-content: start;
+  background: var(--bg);
+}
+/* a soft shade along the floor where the toys land */
+.box::after { content: ''; position: absolute; inset: auto 0 0; height: 28%; background: linear-gradient(to top, rgba(0, 0, 0, .045), transparent); pointer-events: none; }
+/* the wordmark spans columns 1–4 exactly (main.js sets its size), each letter bobbing on its own beat */
+.wordmark {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+  padding-top: max(150px, 24vh);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.wordmark .ch { display: inline-block; animation: bob-letter 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -.45s); }
+@keyframes bob-letter { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.035em; } }
+/* the one way on: the yellow sticker under the wordmark, above the toys */
+.go-work { grid-column: 1 / -1; justify-self: center; position: relative; z-index: 4; margin-top: max(18px, calc(28 * var(--u))); }
+.toys { position: absolute; inset: 0; z-index: 2; }
+.toy { position: absolute; left: 0; top: 0; max-width: none; cursor: grab; -webkit-user-drag: none; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .16)); will-change: transform; }
+.toy.is-held { cursor: grabbing; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .22)); }
+/* the hint and SHAKE end on the right margin, at the foot of column 4 */
+.box-tools { position: absolute; right: var(--m); bottom: 22px; z-index: 3; display: flex; align-items: center; gap: 14px; }
+
+/* ============ Home intro (D3): the capsule-toy machine ============ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 30px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: opacity .4s ease;
+}
+.intro.is-gone { opacity: 0; pointer-events: none; }
+.skip { position: absolute; top: max(20px, calc(47 * var(--u))); right: var(--m); padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.skip:active { opacity: .55; }
+.capsule { position: relative; width: clamp(140px, 15vw, 210px); aspect-ratio: 1; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .18)); }
+.cap-top, .cap-bottom { position: absolute; left: 0; width: 100%; height: 50%; transition: transform .8s var(--ease-spring), opacity .5s ease; }
+.cap-top { top: 0; border-radius: 999px 999px 0 0; background: radial-gradient(circle at 32% 30%, #fff6c9 0%, var(--accent) 38%, #f2b705 100%); }
+.cap-bottom { bottom: 0; border-radius: 0 0 999px 999px; background: radial-gradient(circle at 40% 10%, #ffffff 0%, #e9e7e1 90%); box-shadow: inset 0 2px 0 rgba(0, 0, 0, .08); }
+.capsule.is-shaking { animation: wobble .5s ease-in-out 2; }
+@keyframes wobble { 0%, 100% { rotate: 0deg; } 25% { rotate: -9deg; } 75% { rotate: 9deg; } }
+.capsule.is-open .cap-top { transform: translate(-40%, -150%) rotate(-38deg); opacity: 0; }
+.capsule.is-open .cap-bottom { transform: translate(30%, 130%) rotate(24deg); opacity: 0; }
+.intro-count { margin: 0; font-size: clamp(14px, 1.3vw, 18px); font-variant-numeric: tabular-nums; }
+
+/* ============ Work (D1's main page layout): GALLERY and INDEX ============ */
+.work { padding-top: max(110px, calc(163 * var(--u))); padding-bottom: 140px; align-items: end; }
+/* the headline in columns 1–2 (Figma main page: 60 / 163, display face 72) */
+.headline {
+  grid-column: 1 / 3;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(44px, calc(72 * var(--u)), 72px);
+  line-height: 1.2;
+}
+.headline .line { display: block; overflow: hidden; }
+.headline .line > span { display: inline-block; }
+/* the GALLERY / INDEX switch ends on the right margin, level with the foot of the headline */
+.views { grid-column: 4; justify-self: end; display: flex; gap: 24px; margin-bottom: .5em; }
+.gallery-view, .index-view { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(40px, calc(75 * var(--u)), 75px); }
+.gallery-view[hidden], .index-view[hidden] { display: none; }
+/* GALLERY: two works a row, 1 + 3 columns then 3 + 1; the cards line up at the top */
+.gallery-view { row-gap: calc(var(--row) * 1.5); align-items: start; }
+.card { display: block; grid-column: var(--start) / span var(--span); transition: scale .35s var(--ease-out); }
+.card:active { scale: .985; transition-duration: .12s; }
+.card-media { position: relative; aspect-ratio: var(--ar); background: var(--block); overflow: hidden; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card:hover .card-media img { transform: scale(1.035); filter: brightness(.96); }
+.card:hover .card-media video { transform: scale(1.035); }
+.card-title { margin: 16px 0 8px; font-size: 18px; }
+.hover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease, transform .9s var(--ease-out); }
+.is-playing > .hover-video { opacity: 1; }
+/* the hover icon (main.js setupTrinkets): the touched work's small object trails the mouse inside
+   its card; 64px, about half the size D1 used */
+.trinket { position: fixed; left: 0; top: 0; z-index: 45; pointer-events: none; will-change: transform; }
+.trinket img {
+  display: block;
+  max-width: 64px;
+  max-height: 64px;
+  translate: -50% -50%;
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 6px 10px rgba(0, 0, 0, .22));
+  opacity: 0;
+  scale: .3;
+  transition: opacity .2s ease, scale .45s var(--ease-spring);
+}
+.trinket.is-on img { opacity: 1; scale: 1; }
+/* INDEX: a table on the grid. № and name over columns 1–2, disciplines column 3, year column 4 */
+.index-view { align-items: start; }
+.index-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background .2s;
+}
+.index-head { padding: 0 0 12px; border-bottom-color: var(--ink); cursor: default; }
+.index-row:not(.index-head):hover { background: #f5f5f3; }
+.index-row:not(.index-head):active { background: #ececea; }
+.i-name { grid-column: 1 / 3; display: flex; align-items: baseline; gap: 20px; font-size: clamp(17px, calc(21 * var(--u)), 21px); }
+.i-name .no { flex: none; width: 2.6em; font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-row:hover .no { color: var(--ink); }
+.i-name a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease-out); }
+.index-row:hover .i-name a { background-size: 100% 1px; }
+.index-head > :nth-child(1) { grid-column: 1 / 3; }
+.index-head > :nth-child(2), .i-tags { grid-column: 3; }
+.i-tags .tags { gap: 6px 8px; }
+.yr { grid-column: 4; justify-self: end; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* ============ Project (Figma "GRID SYSTEM") ============ */
+.project { padding-top: var(--top); padding-bottom: 140px; }
+/* the cover across all four columns, 1416 × 660 */
+.p-hero { position: relative; grid-column: 1 / -1; margin: 0; aspect-ratio: 1416 / 660; }
+.p-hero .wipe { background: var(--block); }
+.p-hero .wipe img, .p-hero .wipe video { width: 100%; height: 100%; object-fit: cover; }
+.p-hero.contain .wipe { background: #f3f3f3; }
+.p-hero.contain .wipe img { object-fit: contain; }
+/* a film at the top is never cropped: the frame takes the film's own shape (--har) and shows all of it,
+   with no parallax zoom */
+.p-hero.vid { aspect-ratio: var(--har); }
+.p-hero.vid .wipe video { object-fit: contain; }
+/* the name (36px under the cover), its tags 19px under the name, 54px to the first row */
+.p-head { margin-top: max(20px, calc(36 * var(--u))); }
+.p-title {
+  grid-column: 1 / 4;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(40px, calc(72 * var(--u)), 72px);
+  line-height: 1.125;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.p-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: max(12px, calc(19 * var(--u))); }
+.p-sub { margin: 0; font-size: 16px; color: var(--muted); }
+.p-body { display: grid; row-gap: var(--row); margin-top: max(32px, calc(54 * var(--u))); }
+/* a row of the grid: every cell starts on a column and spans whole columns (--start, --span);
+   empty columns are left as they fall. In a row of pictures, the widest one sets the height
+   (.dom keeps its own proportions) and the others fill that height, cropped at the edges */
+.p-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); padding-inline: var(--m); align-items: start; }
+.p-row > * { grid-column: var(--start) / span var(--span); grid-row: 1; }
+.p-row.pics { align-items: stretch; }
+.cell { position: relative; margin: 0; min-height: 0; }
+.cell.dom { aspect-ratio: var(--r); }
+/* a row of several pictures: one height for all of them, from the row's own width (--hr = one
+   column's shape at that height), so they always line up exactly; each fills it, cropped at the edges */
+.p-row.same { container-type: inline-size; }
+.p-row.same .cell { aspect-ratio: auto; height: calc((100cqw - 3 * var(--g)) / 4 / var(--hr)); }
+.cell .wipe { position: absolute; inset: 0; background: var(--block); overflow: hidden; }
+.cell img, .cell video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* `frame`: only part of the film shows; the film is enlarged and moved so that part fills the cell */
+.cell video.framed { inset: auto; max-width: none; left: calc(-100% * var(--fx) / var(--fw)); top: calc(-100% * var(--fy) / var(--fh)); width: calc(100% / var(--fw)); height: calc(100% / var(--fh)); }
+.cell.span4 { max-height: 88vh; }
+.p-text { margin: 6px 0 0; font-size: 18px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.p-text.first { color: var(--ink); }
+/* several paragraphs beside one picture */
+.p-words .p-text + .p-text { margin-top: 1em; }
+/* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
+.cell.seq .wipe, .cell.swap .wipe { background: #fff; }
+.cell.seq img, .cell.swap img { object-fit: contain; opacity: 0; transition: opacity .6s ease; }
+.cell.seq img.is-on, .cell.swap img.is-on { opacity: 1; }
+/* next work: a line across the four columns, the toy of the next work beside its name */
+.p-next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); align-items: center; margin: clamp(80px, 9vw, 140px) var(--m) 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.p-next .mono { grid-column: 1; }
+.p-next a { grid-column: 2 / -1; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: clamp(24px, 3.17vw, 48px); transition: transform .5s var(--ease-out); }
+.p-next a img { width: clamp(60px, calc(100 * var(--u)), 100px); transition: transform .6s var(--ease-spring); }
+.p-next a:hover { transform: translateX(8px); }
+.p-next a:hover img { transform: rotate(-10deg) scale(1.08); }
+.p-next a:active { transform: translateX(8px) scale(.98); transition-duration: .1s; }
+.p-missing { grid-column: 1 / -1; padding-top: 30vh; text-align: center; color: var(--muted); }
+.p-missing a { color: var(--ink); text-decoration: underline; }
+
+/* ============ About: split page (after alexandregellard.studio) ============
+   Left, columns 1–2: text only, the title and the first paragraph at the top, "More about me"
+   and the rest at the foot of the screen. Right, from column 3 to the edge of the screen: a
+   full-height panel that stays while the text scrolls, with the toys floating in it. */
+.ab-split { --ab-foot: max(24px, calc(64 * var(--u)));   /* the foot line: 36pt, moved up another 36pt, then down 8pt (2026-10-19) */ --ab-title: clamp(40px, calc(72 * var(--u)), 72px); --ab-cap: calc(var(--ab-title) * .125); min-height: 100vh; min-height: 100svh; align-items: stretch; }
+.ab-text {
+  grid-column: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* the text stops 60pt short of the column-2 line (24 + 36), so it keeps clear of the toys' panel */
+  padding: var(--top) calc(60 * var(--u)) var(--ab-foot) 0;
+}
+/* the title and the first paragraph sit 28pt above the content line (36pt up, then everything down 8pt) */
+.ab-top { display: grid; gap: max(16px, calc(24 * var(--u))); margin-top: calc(-28 * var(--u)); }
+.ab-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--ab-title); line-height: 1.05; text-wrap: balance; }
+/* all three paragraphs share one size (2026-10-19) */
+.ab-intro, .ab-small, .ab-closing { margin: 0; font-size: clamp(14px, calc(16 * var(--u)), 16px); line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+/* the text at the foot fills columns 1–2 like the paragraph above, ending on the same grid line */
+.ab-bottom { display: grid; gap: 14px; }
+.ab-closing { margin-top: 6px; }
+.ab-contact { margin-top: 10px; color: var(--ink); }
+.ab-mail { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
+.ab-mail:hover { background-size: 100% 1px; }
+.ab-mail:active { opacity: .6; }
+/* the toys' panel, on the grid: columns 3–4, from the 130px content line down to the same foot
+   line as the text; it stays put while the text scrolls */
+.ab-panel {
+  grid-column: 3 / -1;
+  position: sticky;
+  /* like the text on the left: 28pt above the content line, its top level with the top of the
+     title's capitals (Sticky's capitals start 0.125 of the font size below the line's top: --ab-cap),
+     and 36pt narrower on its left side */
+  top: calc(var(--top) - 28 * var(--u) + var(--ab-cap));
+  align-self: start;
+  margin-top: calc(var(--top) - 28 * var(--u) + var(--ab-cap));
+  margin-left: calc(36 * var(--u));
+  height: calc(100vh - var(--top) + 28 * var(--u) - var(--ab-cap) - var(--ab-foot));    /* still ends on the text's foot line */
+  height: calc(100svh - var(--top) + 28 * var(--u) - var(--ab-cap) - var(--ab-foot));
+  border-radius: var(--photo-radius);
+  overflow: hidden;
+  touch-action: pan-y;
+  background: linear-gradient(to bottom, #0e0e0e 0%, #0e0e0e 22%, #4a4a32 48%, #c9b64a 74%, var(--accent) 100%);
+}
+/* my photo in the middle of the panel (3:4), under the toys: some toys cut into it, some don't */
+.ab-portrait {
+  position: absolute;
+  left: 50%;
+  top: 50%;   /* the photo always sits in the very centre of the panel */
+  z-index: 1;
+  width: min(calc((100% - var(--g)) / 2), calc((100svh - var(--top) - var(--ab-foot)) * .6));   /* about one grid column wide (3:4), smaller on short screens */
+  height: auto;
+  translate: -50% -50%;
+  border-radius: var(--photo-radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+  pointer-events: none;
+}
+.ab-toys { position: absolute; inset: 0; z-index: 2; }
+.ab-toy { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; user-select: none; will-change: transform; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .35)); }
+
+/* ============ Shared (D3): the lid between pages ============ */
+.lid {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(-101%);
+  transition: transform .38s cubic-bezier(.7, 0, .2, 1);
+  pointer-events: none;
+}
+.lid.is-shut { transform: none; }
+.lid-word { font-family: var(--font-display); font-size: clamp(44px, 9vw, 130px); }
+/* on the way to a work the lid shows the work's name: smaller, centred, wrapping onto balanced lines */
+.lid-word.is-work { max-width: 86vw; font-size: clamp(30px, 6vw, 96px); line-height: 1.1; text-align: center; text-wrap: balance; }
+
+/* ============ Appear on scroll (D1, Apple-style) ============ */
+.work-in .card-media, .work-in > .wipe { clip-path: inset(100% 0 0 0 round var(--photo-radius)); transition: clip-path 1.1s var(--ease-wipe) var(--d, 0s); }
+.wipe { height: 100%; overflow: hidden; }
+/* 4px corners on every rectangular photo and film: the card pictures, the project cover, the gallery cells */
+.card-media, .wipe { border-radius: var(--photo-radius); }
+.work-in :is(.card-media, .wipe) > :is(img, video) { scale: calc(var(--rest, 1) * 1.18); filter: blur(6px); transition: scale 1.8s var(--ease-settle) var(--d, 0s), filter 1s ease var(--d, 0s), transform .9s var(--ease-out); }
+.parallax { --rest: 1.1; }
+.parallax :is(.card-media, .wipe) > :is(img, video) { translate: 0 var(--py, 0px); }
+.work-in.is-in .card-media, .work-in.is-in > .wipe { clip-path: inset(0 0 0 0 round var(--photo-radius)); }
+.work-in.is-in :is(.card-media, .wipe) > :is(img, video) { scale: var(--rest, 1); filter: none; }
+.card.work-in .card-title, .card.work-in .tags { opacity: 0; translate: 0 14px; transition: opacity .7s ease, translate .9s var(--ease-settle); transition-delay: calc(var(--d, 0s) + .45s); }
+.card.work-in .tags { transition-delay: calc(var(--d, 0s) + .55s); }
+.card.work-in.is-in .card-title, .card.work-in.is-in .tags { opacity: 1; translate: none; }
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+.headline .line > span.reveal { transform: translateY(105%); opacity: 1; }
+.headline .line > span.reveal.is-in { transform: none; }
+
+/* ============ Access ============ */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.card:focus-visible { outline-offset: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; left: var(--m); top: 12px; z-index: 100; padding: 8px 14px; background: var(--ink); color: var(--bg); font-size: 14px; translate: 0 -200%; transition: translate .25s var(--ease-out); }
+.skip-link:focus { translate: none; }
+
+/* ============ Phones: two columns ============ */
+@media (max-width: 720px) {
+  :root { --u: calc(100vw / 700); }
+  .g, .guides, .p-row, .p-next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logo { gap: 12px; height: 38px; padding: 0 12px; font-size: 14px; }
+  .logo { --logo-h: 12px; }
+  .logo-title { font-size: 11px; }
+  .nav ul { padding: 3px; }
+  .nav ul a { height: 32px; padding: 0 9px; font-size: 12px; }
+  .nav .no { display: none; }
+  .nav .lang::before { margin: 0 2px; }
+  .nav .lang button { height: 32px; padding: 0 9px; font-size: 11px; }
+  .p-nav-title { font-size: 12px; }
+  .p-back { height: 38px; padding: 0 12px; font-size: 12px; }
+  .p-nav ul { margin-left: 8px; }
+  .p-nav .p-nav-name { gap: 8px; padding: 0 8px 0 10px; }
+  .p-nav-meta { font-size: 11px; }
+  /* HOME: the hint makes room; SHAKE sits bottom right */
+  .wordmark { padding-top: 26vh; }
+  .box-hint { display: none; }
+  /* WORK */
+  .headline { grid-column: 1 / -1; }
+  .views { grid-column: 1 / -1; justify-self: start; margin: 24px 0 0; }
+  .gallery-view, .index-view { margin-top: 32px; }
+  .card { grid-column: 1 / -1; }
+  .card .card-media { aspect-ratio: 4 / 3; }
+  .i-name { grid-column: 1 / -1; }
+  .index-head > :nth-child(2) { display: none; }
+  .i-tags { grid-column: 1; margin-top: 10px; }
+  .index-head > .yr, .index-row .yr { grid-column: 2; align-self: end; }
+  .index-head > :nth-child(1) { grid-column: 1; }
+  /* PROJECT: every cell keeps its own proportions; wide ones take both columns */
+  .p-title, .p-meta { grid-column: 1 / -1; }
+  .p-row > * { grid-column: auto / span var(--mspan); grid-row: auto; }
+  .p-row { row-gap: var(--row); }
+  .cell, .cell.dom { aspect-ratio: var(--rn, var(--r)); }   /* on a phone every picture keeps its own shape */
+  /* pictures side by side on a phone (one column each) share the row's shape too */
+  .p-row.same .cell { height: auto; aspect-ratio: var(--rn); }
+  .p-row.same .cell.m1 { aspect-ratio: var(--r); }
+  .p-next .mono, .p-next a { grid-column: 1 / -1; }
+  .p-next a { margin-top: 10px; }
+  /* ABOUT: the text first, then the toys' panel below it at full width */
+  .ab-text { grid-column: 1 / -1; min-height: 0; padding-right: 0; padding-bottom: 40px; }
+  .ab-top { margin-top: 0; }
+  .ab-panel { grid-column: 1 / -1; position: relative; top: auto; margin: 0; height: 70svh; }
+  .ab-portrait { width: min(calc((100% - var(--g)) / 2), 46svh); }
+}
+
+/* narrow phones: the logo with its title and the page links do not fit one row, so the page links
+   take a second row under the logo, and the content starts lower to make room (not on a project page,
+   whose bar is one row) */
+@media (max-width: 520px) {
+  .nav { flex-wrap: wrap; row-gap: 8px; }
+  .p-nav { flex-wrap: nowrap; }
+  body:not([data-page="project"]) { --top: 124px; }
+  .work { padding-top: calc(var(--top) + 8px); }
+}
+
+/* reduced motion: only the background drift stops (cover parallax, bobbing letters and toys);
+   the intro, the falling toys and the hops still play */
+@media (prefers-reduced-motion: reduce) {
+  .parallax :is(.card-media, .wipe) > :is(img, video) { translate: none; }
+  .wordmark .ch { animation: none; }
+}
