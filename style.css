@@ -133,7 +133,7 @@ body.show-grid .guides { display: grid; }
 .logo img.logo-mark { height: var(--logo-roll); }
 .logo:hover .roll > span { transform: translateY(-100%); }
 /* the title beside the name, in one row: who this is, at a glance */
-.logo-title { font-family: var(--font-mono); font-size: 12px; line-height: 1; letter-spacing: .04em; color: var(--muted); }
+.logo-title { font-family: var(--font-ui); font-size: 15px; line-height: 1; color: var(--muted); }   /* the same face and size as the page links */
 .logo:active { transform: scale(.95); transition-duration: .1s; }
 .nav ul { display: flex; gap: 2px; margin: 0; padding: 4px; border-radius: 999px; list-style: none; }
 .nav ul a {
@@ -623,7 +623,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   .g, .guides, .p-row, .p-next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logo { gap: 12px; height: 38px; padding: 0 12px; font-size: 14px; }
   .logo { --logo-h: 12px; --logo-roll: 22px; }
-  .logo-title { font-size: 11px; }
+  .logo-title { font-size: 12px; }
   .nav ul { padding: 3px; }
   .nav ul a { height: 32px; padding: 0 9px; font-size: 12px; }
   .nav .no { display: none; }
