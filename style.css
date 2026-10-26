@@ -509,88 +509,66 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .ab-toys { position: absolute; inset: 0; z-index: 2; }
 .ab-toy { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; user-select: none; will-change: transform; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .35)); }
 
-/* ============ PLAY AREA: the vending machine (columns 1–3) and MY SHELF (column 4) ============
-   Drawn after the Ungreen Shop machine (MY WORK/Ungreeen Shop/youxiji 2.mp4): flat panels, thick
-   outlines, the glass in a double frame, small windows with diagonal glare lines, a wide PUSH flap
-   with a ▽. In the site's colours: white body, black lines, toy yellow only where something is
-   chosen or lit. Its side column (DRINKS, coin slot, keypad) is left out. */
-.play { padding-top: var(--top); padding-bottom: var(--m); row-gap: var(--row); }
-.vend {
-  --line-w: 3px;
-  --glare: linear-gradient(118deg, transparent 0 62%, rgba(0, 0, 0, .05) 62% 70%, transparent 70% 74%, rgba(0, 0, 0, .05) 74% 77%, transparent 77%);
+/* ============ PLAY AREA: the toy aisle ============
+   As quiet as the other pages: white, the four columns, no lines. Every work is a plain card in its
+   own colour (--c) with a hanging hole and its small object in a clear bubble, two cards to a grid
+   column; its name and number under it like the captions on WORK. The play is in the movement:
+   the cards swing on their holes, and one taken down turns over to show its back. */
+.aisle { padding-top: var(--top); padding-bottom: calc(var(--m) * 2); row-gap: max(28px, calc(48 * var(--u))); }
+.aisle-head { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.aisle-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, calc(72 * var(--u)), 72px); line-height: 1; }
+.aisle-hint { max-width: 24em; text-align: right; }
+.wall { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--g); row-gap: max(32px, calc(56 * var(--u))); margin: 0; padding: 0; list-style: none; }
+.pack { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.pack.is-out .pack-face { visibility: hidden; }
+/* the card: it hangs from its hole and swings about it (--a, set by play.js) */
+.pack-face {
   position: relative;
-  grid-column: 1 / span 3;
   display: grid;
-  grid-template-rows: 60px minmax(0, 1fr) auto;
-  height: max(600px, calc(100svh - var(--top) - var(--m)));
-  padding: 0 18px 18px;
-  border: var(--line-w) solid var(--ink);
-  border-radius: 18px;
-  background: var(--bg);
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+  padding: 22% 12% 12%;
+  border-radius: var(--photo-radius);
+  background: var(--c, var(--block));
+  box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 8px 22px rgba(14, 14, 14, .09);   /* a faint shadow behind every card */
+  transform: rotate(var(--a, 0rad));
+  transform-origin: 50% 7%;
+  transition: scale .45s var(--ease-spring), box-shadow .3s;
 }
-/* the name across the top, between two rows of bulbs */
-.vend-top { display: flex; align-items: center; justify-content: center; gap: 18px; }
-.vend-name { font-family: var(--font-display); font-size: 30px; line-height: 1; white-space: nowrap; }
-.vend-bulbs { flex: 1; height: 10px; background: radial-gradient(circle, var(--ink) 0 3.4px, var(--accent) 3.6px 4.4px, transparent 4.6px) 0 0 / 18px 10px repeat-x; animation: bulbs 1.2s steps(2) infinite; }
-.vend-bulbs:last-child { animation-delay: -.6s; }
-@keyframes bulbs { 50% { background-position: 9px 0; } }
-/* the glass: a thick frame with a thin line inside it, flat glare stripes across the front */
-.vend-glass { position: relative; min-height: 0; overflow: hidden; border: var(--line-w) solid var(--ink); border-radius: 8px; background: var(--bg); box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 7.5px var(--ink); }
-.vend-glass::after { content: ''; position: absolute; top: 0; right: 6%; z-index: 3; width: 18%; height: 54%; background: linear-gradient(118deg, transparent 0 30%, rgba(0, 0, 0, .045) 30% 44%, transparent 44% 54%, rgba(0, 0, 0, .045) 54% 60%, transparent 60%); pointer-events: none; }
-.vend-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); height: 100%; padding: 14px 18px 10px; column-gap: 10px; }
-/* a slot: the toy standing on its coil, the shelf under it, the code and the name on the shelf edge */
-.slot { display: grid; grid-template-rows: minmax(0, 1fr) 10px auto; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; transition: opacity .3s; }
-.slot-toy { position: relative; min-height: 0; }
-/* pinned to the slot so every toy fits it, standing on the coil */
-.slot-toy img { position: absolute; left: 50%; bottom: 3px; width: auto; height: auto; max-width: 82%; max-height: calc(100% - 10px); object-fit: contain; translate: -50% 0; -webkit-user-drag: none; transition: translate .45s var(--ease-spring), scale .45s var(--ease-spring); }
-.slot:hover .slot-toy img, .slot:focus-visible .slot-toy img { translate: -50% -6px; scale: 1.06; }
-.slot-toy img.is-refill { animation: refill .55s var(--ease-spring); }
-@keyframes refill { from { scale: .4; opacity: 0; translate: -50% -12px; } }
-.slot-coil { margin: 0 12%; border-radius: 5px; background: repeating-linear-gradient(110deg, var(--ink) 0 2px, transparent 2px 8px); }
-.slot.is-turning .slot-coil { animation: coil .3s linear infinite; }
-@keyframes coil { to { background-position: 16px 0; } }
-.slot-tag { display: flex; align-items: center; gap: 6px; min-width: 0; padding-top: 5px; border-top: var(--line-w) solid var(--ink); font-family: var(--font-mono); font-size: 11px; line-height: 1.2; white-space: nowrap; }
-.slot-tag b { flex: none; padding: 2px 5px 1px; border-radius: 3px; background: var(--ink); color: var(--bg); font-family: var(--font-pixel); font-size: 10px; font-weight: 400; transition: background .2s, color .2s; }
-.slot-tag span { overflow: hidden; text-overflow: ellipsis; }
-.slot.is-off { opacity: .2; }
-.is-filtered .slot:not(.is-off) .slot-tag b, .slot:hover .slot-tag b, .slot:focus-visible .slot-tag b { background: var(--accent); color: var(--ink); }
-.slot:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-/* the deck: the small window, the keys for the kinds of work, the PUSH tray */
-.vend-deck { display: grid; grid-template-columns: minmax(0, 1fr) auto 220px; gap: 14px; align-items: stretch; padding-top: 16px; }
-.vend-screen { display: flex; align-items: center; min-width: 0; min-height: 56px; margin: 0; padding: 0 16px; border: var(--line-w) solid var(--ink); border-radius: 6px; background: var(--glare), var(--bg); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vend-keys { display: grid; grid-template-columns: repeat(3, auto); align-content: center; gap: 6px; }
-.vend-key { height: 36px; padding: 0 12px; border: var(--line-w) solid var(--ink); border-radius: 6px; background: var(--bg); color: var(--ink); font-size: 11px; cursor: pointer; box-shadow: inset 0 4px 0 var(--line); transition: background .15s; }
-.vend-key:hover { background: #f6f6f6; }
-.vend-key[aria-pressed="true"] { background: var(--accent); box-shadow: inset 0 4px 0 rgba(0, 0, 0, .14); }
-.vend-key:active { translate: 0 2px; }
-.vend-tray { position: relative; display: grid; place-items: end center; min-height: 92px; padding: 0 0 8px; border: var(--line-w) solid var(--ink); border-radius: 6px; background: var(--glare), var(--bg); color: var(--ink); cursor: pointer; box-shadow: inset 0 10px 0 var(--line); }
-.vend-push { position: relative; z-index: 1; font-size: 13px; }
-.tray-toy { position: absolute; left: 50%; top: 44%; max-width: none; height: auto; translate: -50% -50%; pointer-events: none; }
-.vend-fly { position: absolute; z-index: 20; max-width: none; object-fit: contain; pointer-events: none; }
-.vend-key:focus-visible, .vend-tray:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-/* the prize card, in the work's own colours (--c behind, the ink set by play.js) */
-.prize { position: absolute; left: 50%; top: 50%; z-index: 30; width: min(360px, calc(100% - 40px)); padding: 22px 22px 20px; border: var(--line-w) solid var(--ink); border-radius: 12px; background: var(--c, var(--accent)); text-align: center; translate: -50% -50%; rotate: -3deg; scale: .6; opacity: 0; transition: scale .5s var(--ease-spring), opacity .2s, rotate .5s var(--ease-spring); }
-.prize.is-on { scale: 1; opacity: 1; rotate: -1.5deg; }
-.prize[hidden] { display: none; }
-.prize-got { margin: 0; font-size: 13px; }
-.prize-img { width: auto; height: 150px; max-width: 100%; margin: 12px auto 8px; object-fit: contain; animation: prize-bob 2.4s ease-in-out infinite; }
-@keyframes prize-bob { 50% { translate: 0 -6px; rotate: 3deg; } }
-.prize-title { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.05; }
-.prize-meta { margin: 8px 0 18px; color: inherit; opacity: .75; font-size: 12px; }
-.prize-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.prize-actions .btn-dark { height: 44px; }
-/* column 4: how to use it, MY SHELF */
-.play-side { grid-column: 4; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.play-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, calc(44 * var(--u)), 44px); line-height: 1; }
-.play-how { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
-.play-shelf-head { display: flex; justify-content: space-between; width: 100%; margin-top: 10px; color: var(--ink); }
-.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
-.shelf li { aspect-ratio: 1; border: 1.5px dashed var(--soft); border-radius: 8px; }
-.shelf li.has { border: 0; }
-.shelf a { display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid var(--ink); border-radius: 8px; background: var(--c); transition: scale .4s var(--ease-spring); }
-.shelf a:hover { scale: 1.08; }
-.shelf img { width: 72%; height: 72%; object-fit: contain; }
-.shelf-reset[hidden] { display: none; }
+.pack:hover .pack-face, .pack:focus-visible .pack-face { scale: 1.04; box-shadow: var(--shadow); }
+.pack:focus-visible { outline: none; }
+.pack:focus-visible .pack-face { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* the hanging hole: a white slot near the top */
+.pack-hole { position: absolute; top: 5%; left: 50%; width: 28%; height: 5.5%; border-radius: 99px; background: var(--bg); translate: -50% 0; }
+/* the clear bubble: a soft white window with a little glare; the toy inside */
+.pack-bubble { position: relative; width: 100%; height: 100%; min-height: 0; border-radius: 26% 26% 18% 18% / 22% 22% 14% 14%; background: rgba(255, 255, 255, .28); }
+.pack-bubble::after { content: ''; position: absolute; top: 9%; left: 12%; width: 9%; height: 28%; border-radius: 99px; background: rgba(255, 255, 255, .6); rotate: 22deg; }
+/* pinned inside the bubble, so a tall toy never stretches its card */
+.pack-bubble img { position: absolute; left: 10%; top: 10%; width: 80%; height: 80%; max-width: none; object-fit: contain; -webkit-user-drag: none; transition: translate .45s var(--ease-spring); }
+.pack:hover .pack-bubble img { translate: 0 -4%; }
+/* under the card: the name, then the number and year */
+.pack-cap { display: grid; gap: 4px; margin-top: 12px; }
+.pack-name { overflow: hidden; font-size: 15px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.pack-cap .mono { font-size: 11px; }
+/* taken down: the card in the middle of the screen, the page faded behind it */
+.held-veil { position: fixed; inset: 0; z-index: 70; background: rgba(255, 255, 255, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); transition: background .4s, backdrop-filter .4s; }
+.held-veil.is-on { background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.held-veil[hidden] { display: none; }
+.held { position: fixed; left: 50%; top: 50%; z-index: 71; width: min(420px, calc(100vw - 2 * var(--m)), calc((100svh - 120px) * .75)); aspect-ratio: 3 / 4; translate: -50% -50%; perspective: 1600px; }
+.held-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.held-inner > * { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: var(--shadow); }
+.held-front { pointer-events: none; transform: none; }
+/* the back: white, the work's colour as a band along the top, the words in the site's own type */
+.pack-back { display: flex; flex-direction: column; gap: 12px; padding: 34px 28px 26px; overflow: hidden; border-radius: var(--photo-radius); background: var(--bg); transform: rotateY(180deg); }
+.pack-back::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: var(--c, var(--block)); }
+.pack-back > * { margin: 0; }
+.pb-title { font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.05; }
+.pb-sub { font-size: 14px; color: var(--muted); }
+.pb-text { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.5; }
+.pack-back .tags { gap: 8px; }
+.pb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: auto; }
+.pb-actions .btn-dark { height: 44px; }
 
 /* ============ Shared (D3): the lid between pages ============ */
 .lid {
@@ -637,18 +615,15 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 
 /* ============ Phones: two columns ============ */
 @media (max-width: 720px) {
-  /* PLAY AREA: the machine across both columns (four slots a row, as tall as it needs), the shelf below it */
-  .vend { grid-column: 1 / -1; grid-template-rows: 50px auto auto; height: auto; padding: 0 12px 12px; border-radius: 14px; }
-  .vend-name { font-size: 22px; }
-  .vend-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 116px; height: auto; padding: 12px 10px 8px; column-gap: 6px; row-gap: 6px; }
-  .slot-tag { gap: 4px; font-size: 9px; }
-  .slot-tag b { font-size: 9px; padding: 1px 3px; }
-  .vend-deck { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 12px; }
-  .vend-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .vend-key { padding: 0 6px; }
-  .vend-tray { min-height: 84px; }
-  .play-side { grid-column: 1 / -1; }
-  .shelf { grid-template-columns: repeat(5, 1fr); }
+  /* PLAY AREA: two cards to a column, so four to a row; the hint under the title */
+  .aisle-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .aisle-hint { text-align: left; }
+  .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 26px; }
+  .pack-name { font-size: 12px; }
+  .pack-cap .mono { font-size: 10px; }
+  .pack-back { padding: 26px 20px 20px; gap: 10px; }
+  .pb-title { font-size: 24px; }
+  .pb-text { font-size: 14px; -webkit-line-clamp: 5; }
   :root { --u: calc(100vw / 700); }
   .g, .guides, .p-row, .p-next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logo { gap: 12px; height: 38px; padding: 0 12px; font-size: 14px; }

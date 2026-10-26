@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The vending machine of Zihe Wang, Graphic Designer: pick a toy, open its work.">
+<meta name="description" content="The toy aisle of Zihe Wang, Graphic Designer: every work packed as a toy. Take one down, read the back, open the work.">
 <meta name="theme-color" content="#ffffff">
 <title>Play Area — Zihe Wang, Graphic Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="play" class="is-play">
-<a class="skip-link" href="#vend" data-i18n="skip.content">Skip to content</a>
+<a class="skip-link" href="#wall" data-i18n="skip.content">Skip to content</a>
 
 <nav class="nav" aria-label="Main" data-i18n-label="nav.main">
   <a class="logo" href="work.html" aria-label="Zihe Wang, Graphic Designer, back to the work" data-i18n-label="nav.logo"><img src="assets/logo-zihe-wang.png" width="2730" height="517" alt=""><span class="logo-title" data-i18n="nav.title">Graphic Designer</span></a>
@@ -24,43 +24,16 @@
   </ul>
 </nav>
 
-<!-- PLAY AREA: a vending machine on the grid (columns 1–3), the shelf beside it (column 4), drawn
-     after the Ungreen Shop machine (flat panels, thick outlines, windows with glare lines) without
-     its side column. Every work's small object stands in its own slot (A1 … D5) on a coil, with its
-     name. The keys on the deck light up the slots of one kind of work; the small window says what
-     is under the mouse. Picking a slot turns its coil: the toy drops into the PUSH tray and a card in
-     the work's colours opens with the way to the work. Picked works go onto MY SHELF. -->
-<main class="g play" id="play">
-  <section class="vend" id="vend" aria-label="Vending machine" data-i18n-label="play.machine">
-    <div class="vend-top" aria-hidden="true"><i class="vend-bulbs"></i><span class="vend-name">ZIHE'S VENDING</span><i class="vend-bulbs"></i></div>
-    <div class="vend-glass">
-      <div class="vend-slots" id="vend-slots"></div>
-    </div>
-    <div class="vend-deck">
-      <p class="vend-screen retro" id="vend-screen" aria-live="polite"></p>
-      <div class="vend-keys" id="vend-keys" role="group" aria-label="Kinds of work" data-i18n-label="play.kinds"></div>
-      <button class="vend-tray" id="vend-tray" type="button" aria-label="Take the toy" data-i18n-label="play.take"><span class="retro vend-push"><span data-i18n="play.push">PUSH</span> ▽</span></button>
-    </div>
-
-    <div class="prize" id="prize" role="dialog" aria-labelledby="prize-title" hidden>
-      <p class="retro prize-got" data-i18n="play.got">YOU GOT</p>
-      <img class="prize-img" alt="">
-      <h2 class="prize-title" id="prize-title"></h2>
-      <p class="mono prize-meta"></p>
-      <div class="prize-actions">
-        <a class="btn btn-dark prize-open" href="work.html" data-i18n="play.open">OPEN THE WORK →</a>
-        <button class="btn prize-keep" type="button" data-i18n="play.keep">KEEP PLAYING</button>
-      </div>
-    </div>
-  </section>
-
-  <aside class="play-side">
-    <h1 class="play-title" data-i18n="play.title">Pick a work</h1>
-    <p class="play-how" data-i18n="play.how">Choose a kind of work on the machine, then pick the toy you like. It drops out with the way to its work.</p>
-    <h2 class="mono play-shelf-head"><span data-i18n="play.shelf">MY SHELF</span> <span id="shelf-count">0 / 20</span></h2>
-    <ol class="shelf" id="shelf"></ol>
-    <button class="btn-secondary shelf-reset" id="shelf-reset" type="button" data-i18n="play.empty">EMPTY THE SHELF</button>
-  </aside>
+<!-- PLAY AREA: the toy aisle. Every work is packed like a toy in a pack, a plain card in its own colour,
+     two to each of the four columns, with no lines, as quiet as the other pages. The mouse moving
+     through sets them swinging. A click takes one down: it comes forward and turns over to its back
+     (number, year, discipline, the first lines about the work, its tags), with OPEN THE WORK →; PUT IT BACK (or Esc, or a click beside it) hangs it up again. -->
+<main class="g play aisle" id="aisle">
+  <header class="aisle-head">
+    <h1 class="aisle-title" data-i18n="play.title">Toy Aisle</h1>
+    <p class="mono aisle-hint" data-i18n="play.hint">Move through them to swing · click one to take it down</p>
+  </header>
+  <ul class="wall" id="wall" aria-label="Every work, packed as a toy" data-i18n-label="play.wall"></ul>
 </main>
 
 <!-- shared on every page: the lid between pages, the grid guides (press G) -->

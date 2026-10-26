@@ -1,179 +1,138 @@
 /* =========================================================
-   PLAY AREA: the vending machine (play.html). Loaded after main.js and uses its helpers (ORDER,
-   toyOf, projectUrl, t, tagName, esc, STILL).
-   - Every work's small object stands in its own slot (A1 …) on a coil, with its name, so the
-     visitor chooses; nothing is left to luck.
-   - The keys on the deck light up one kind of work (BRAND, EDITORIAL, MOTION, SPACE, DIGITAL);
-     the other slots dim. The small window says what is under the mouse (or the keyboard focus).
-   - Picking a slot turns its coil: the toy tips forward and drops into the PUSH tray, a card in
-     the work's colours (data.js color / ink) opens with the way to the work, the slot fills up
-     again, and the work goes onto MY SHELF (localStorage 'd4-shelf'). PUSH opens the last card again.
+   PLAY AREA: the toy aisle (play.html). Loaded after main.js and uses its helpers (ORDER, toyOf,
+   projectUrl, numberOf, seeded, t, tagsHtml, esc).
+   Kept as quiet as the other pages; the play is in how the packs move. It moves even with "reduce
+   motion" on, like the rest of the site (only the background drift stops there).
+   - Every work is a toy in a pack: a plain card in the work's own colour (data.js color) with a
+     hanging hole and its small object in a clear bubble, on a thin hook. Its name and number sit
+     under it, like the captions on WORK.
+   - The packs swing like packs on a hook: the mouse moving through gives each card it crosses a
+     push (a damped pendulum per card); when the page opens they settle with a small wobble.
+   - A click takes one down: it comes to the middle and turns over to its back (number and year,
+     name, discipline, the first lines about the work, its tags) with OPEN THE WORK →. PUT IT BACK,
+     Esc or a click beside it turns it round and hangs it back on its hook.
    ========================================================= */
-function setupVending(root) {
-  const slotsEl = root.querySelector('#vend-slots');
-  const screen = root.querySelector('#vend-screen');
-  const keysEl = root.querySelector('#vend-keys');
-  const tray = root.querySelector('#vend-tray');
-  const prize = root.querySelector('#prize');
-  const shelfEl = document.getElementById('shelf');
-  const countEl = document.getElementById('shelf-count');
-  const resetBtn = document.getElementById('shelf-reset');
+function setupAisle(root) {
+  const wall = root.querySelector('#wall');
+  const face = (p) => `<span class="pack-hole" aria-hidden="true"></span><span class="pack-bubble"><img src="${toyOf(p)}" alt="" draggable="false"></span>`;
+  const back = (p) => `
+    <p class="mono pb-no">№ ${numberOf(p)} · ${p.year}</p>
+    <h2 class="pb-title">${esc(p.title)}</h2>
+    ${p.subtitle ? `<p class="pb-sub">${esc(p.subtitle.split('|')[0].trim())}</p>` : ''}
+    <p class="pb-text">${esc((p.text || [])[0] || '')}</p>
+    ${tagsHtml(p.tags)}
+    <div class="pb-actions">
+      <a class="btn btn-dark" href="${projectUrl(p)}">${esc(t('play.open', 'OPEN THE WORK →'))}</a>
+      <button class="btn-secondary pb-put" type="button">${esc(t('play.back', 'PUT IT BACK'))}</button>
+    </div>`;
 
-  // MY SHELF: the works picked so far, kept in this browser
-  const KEY = 'd4-shelf';
-  let shelf = [];
-  try { shelf = JSON.parse(localStorage.getItem(KEY) || '[]').filter((s) => bySlug(s)); } catch (e) { shelf = []; }
-  const saveShelf = () => { try { localStorage.setItem(KEY, JSON.stringify(shelf)); } catch (e) {} };
-  const renderShelf = () => {
-    shelfEl.innerHTML = ORDER.map((p) => (shelf.includes(p.slug)
-      ? `<li class="has"><a href="${projectUrl(p)}" style="--c:${p.color || 'var(--accent)'}" aria-label="${esc(p.title)}" title="${esc(p.title)}"><img src="${toyOf(p)}" alt=""></a></li>`
-      : '<li aria-hidden="true"></li>')).join('');
-    countEl.textContent = `${shelf.length} / ${ORDER.length}`;
-    resetBtn.hidden = !shelf.length;
-  };
-  renderShelf();
-  resetBtn.addEventListener('click', () => { shelf = []; saveShelf(); renderShelf(); });
+  wall.innerHTML = ORDER.map((p) => `
+    <li class="hook" style="--c:${p.color || 'var(--block)'}">
+      <button class="pack" type="button" data-slug="${p.slug}" aria-haspopup="dialog">
+        <i class="peg" aria-hidden="true"></i>
+        <span class="pack-face">${face(p)}</span>
+        <span class="pack-cap"><span class="pack-name">${esc(p.title)}</span><span class="mono">№ ${numberOf(p)} · ${p.year}</span></span>
+      </button>
+    </li>`).join('');
 
-  // the kinds of work: each key lights up the works carrying any of its tags
-  const KINDS = [
-    { key: 'all', en: 'ALL', tags: null },
-    { key: 'brand', en: 'BRAND', tags: ['BRAND', 'PACKAGING', 'MERCH', 'PRODUCT', 'EVENT'] },
-    { key: 'editorial', en: 'EDITORIAL', tags: ['EDITORIAL', 'ZINE', 'NEWSPAPER', 'TYPOGRAPHY', 'POSTER', 'INFORMATION'] },
-    { key: 'motion', en: 'MOTION', tags: ['MOTION', '3D'] },
-    { key: 'space', en: 'SPACE', tags: ['SPACE', 'EXHIBITION', 'STREETSCAPE', 'ENVIRONMENTAL', 'INTERIOR', 'WAYFINDING'] },
-    { key: 'digital', en: 'DIGITAL', tags: ['UI', 'WEB', 'GAME', 'INTERACTIVE', 'DEVICE'] },
-  ];
-  const fits = (p, k) => !k.tags || p.tags.some((tag) => k.tags.includes(tag));
-  let kind = KINDS[0];
-  keysEl.innerHTML = KINDS.map((k) => `<button class="vend-key retro" type="button" data-kind="${k.key}" aria-pressed="${k === kind}">${esc(t(`play.kind.${k.key}`, k.en))}</button>`).join('');
-
-  // the slots, row by row: A1 … (five to a row on a computer, four on a phone)
-  slotsEl.innerHTML = ORDER.map((p) => `<button class="slot" type="button" data-slug="${p.slug}"><span class="slot-toy"><img src="${toyOf(p)}" alt="" draggable="false"></span><i class="slot-coil" aria-hidden="true"></i><span class="slot-tag" aria-hidden="true"><b></b><span>${esc(p.title)}</span></span></button>`).join('');
-  const slots = [...slotsEl.children];
-  // the codes follow the columns the grid really has (counted, so they stay right at any width)
-  const label = () => {
-    const cols = getComputedStyle(slotsEl).gridTemplateColumns.split(' ').filter(Boolean).length || 5;
-    slots.forEach((s, i) => {
-      const code = `${'ABCDEFGH'[Math.floor(i / cols)]}${(i % cols) + 1}`;
-      const p = bySlug(s.dataset.slug);
-      s.dataset.code = code;
-      s.querySelector('.slot-tag b').textContent = code;
-      s.setAttribute('aria-label', `${code}, ${p.title}`);
+  // the swing: each card is a damped pendulum hanging from its hole
+  const packs = [...wall.querySelectorAll('.pack')].map((el, i) => ({ el, card: el.querySelector('.pack-face'), a: 0, w: 0, i }));
+  const K = 0.009, DAMP = 0.04, MAX = 0.4;
+  let running = false;
+  const tick = () => {
+    let moving = false;
+    packs.forEach((pk) => {
+      pk.w += -K * pk.a - DAMP * pk.w;
+      pk.a = Math.max(-MAX, Math.min(MAX, pk.a + pk.w));
+      if (Math.abs(pk.a) < 0.0005 && Math.abs(pk.w) < 0.0005) { pk.a = 0; pk.w = 0; } else moving = true;
+      pk.card.style.setProperty('--a', `${pk.a.toFixed(4)}rad`);
     });
+    if (moving) requestAnimationFrame(tick); else running = false;
   };
-  label();
-  addEventListener('resize', label);
-
-  // the small window: what is under the mouse, or how many works the key lights up
-  const idle = () => {
-    const n = ORDER.filter((p) => fits(p, kind)).length;
-    return kind.tags ? `${n} ${t('play.works', 'WORKS')} · ${t(`play.kind.${kind.key}`, kind.en)}` : t('play.pick', 'PICK A WORK');
+  const kick = (pk, dw) => {
+    pk.w += dw;
+    if (!running) { running = true; requestAnimationFrame(tick); }
   };
-  let busy = false;
-  const show = (text) => { screen.textContent = text; };
-  show(idle());
-  const point = (s) => { if (!busy) show(`${s.dataset.code} · ${bySlug(s.dataset.slug).title}`); };
-  slots.forEach((s) => {
-    s.addEventListener('pointerenter', () => point(s));
-    s.addEventListener('focus', () => point(s));
-    s.addEventListener('pointerleave', () => { if (!busy) show(idle()); });
-    s.addEventListener('blur', () => { if (!busy) show(idle()); });
-    s.addEventListener('click', () => pick(s));
+  // the mouse passing through pushes each card it crosses, harder the faster it moves
+  let px = null;
+  wall.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const vx = px == null ? 0 : e.clientX - px;
+    px = e.clientX;
+    if (!vx) return;
+    packs.forEach((pk) => {
+      const r = pk.card.getBoundingClientRect();
+      if (e.clientX < r.left - 6 || e.clientX > r.right + 6 || e.clientY < r.top || e.clientY > r.bottom) return;
+      const low = (e.clientY - r.top) / r.height;   // pushed low, it swings more
+      kick(pk, Math.max(-0.035, Math.min(0.035, vx * 0.0008 * (0.4 + low))));
+    });
   });
-  keysEl.addEventListener('click', (e) => {
-    const b = e.target instanceof Element && e.target.closest('.vend-key');
-    if (!b) return;
-    kind = KINDS.find((k) => k.key === b.dataset.kind) || KINDS[0];
-    keysEl.querySelectorAll('.vend-key').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    slots.forEach((s) => s.classList.toggle('is-off', !fits(bySlug(s.dataset.slug), kind)));
-    slotsEl.classList.toggle('is-filtered', !!kind.tags);   // the lit slots' codes turn yellow
-    if (!busy) show(idle());
-  });
+  wall.addEventListener('pointerleave', () => { px = null; });
+  // the aisle settles when it opens: every card wobbles a little on its hook
+  const rand = seeded('toy-aisle');
+  packs.forEach((pk) => setTimeout(() => kick(pk, (rand() - 0.5) * 0.04), 150 + pk.i * 40));
 
-  // the prize card, in the work's own colours
-  const inkOf = (p) => {
-    const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : '');
-    if (hex(p.ink)) return p.ink;
-    const c = hex(p.color);
-    if (!c) return 'var(--ink)';
-    const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5 ? 'var(--ink)' : '#fff';
+  // take one down: it comes to the middle and turns over; put it back: the same way home
+  let held = null;
+  const veil = document.createElement('div');
+  veil.className = 'held-veil';
+  veil.hidden = true;
+  document.body.append(veil);
+  const moveTo = (pk, box) => {
+    const from = pk.card.getBoundingClientRect(), to = box.getBoundingClientRect();
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    return `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${(from.width / to.width).toFixed(3)})`;
   };
-  let open = false, last = null, lastSlot = null;
-  const showPrize = (p) => {
-    open = true;
-    prize.style.setProperty('--c', p.color || 'var(--accent)');
-    prize.style.color = inkOf(p);
-    prize.querySelector('.prize-img').src = toyOf(p);
-    prize.querySelector('.prize-title').textContent = p.title;
-    prize.querySelector('.prize-meta').textContent = [p.year, ...p.tags.map(tagName)].join(' · ');
-    prize.querySelector('.prize-open').href = projectUrl(p);
-    prize.hidden = false;
-    requestAnimationFrame(() => prize.classList.add('is-on'));
-    prize.querySelector('.prize-open').focus({ preventScroll: true });
+  const open = (pk) => {
+    if (held) return;
+    const p = bySlug(pk.el.dataset.slug);
+    const box = document.createElement('div');
+    box.className = 'held';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', p.title);
+    box.style.setProperty('--c', p.color || 'var(--block)');
+    box.innerHTML = `<div class="held-inner"><div class="pack-face held-front" aria-hidden="true">${face(p)}</div><div class="pack-back">${back(p)}</div></div>`;
+    veil.hidden = false;
+    document.body.append(box);
+    const from = `${moveTo(pk, box)} rotate(${pk.a.toFixed(3)}rad)`;
+    pk.el.classList.add('is-out');
+    held = { pk, box };
+    requestAnimationFrame(() => veil.classList.add('is-on'));
+    box.animate([{ transform: from }, { transform: 'translateY(-16px) scale(1.02)', offset: 0.55 }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    box.querySelector('.held-inner').animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(0deg)', offset: 0.3 }, { transform: 'rotateY(180deg)' }], { duration: 820, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' });
+    box.querySelector('.pb-put').addEventListener('click', close);
+    setTimeout(() => box.querySelector('.btn-dark')?.focus({ preventScroll: true }), 520);
   };
-  const hidePrize = () => {
-    if (!open) return;
-    open = false;
-    prize.classList.remove('is-on');
-    setTimeout(() => { if (!open) prize.hidden = true; }, 300);
-    lastSlot?.focus({ preventScroll: true });
-  };
-  prize.querySelector('.prize-keep').addEventListener('click', hidePrize);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') hidePrize(); });
-  tray.addEventListener('click', () => {
-    if (busy) return;
-    if (last) showPrize(last);
-    else show(t('play.first', 'PICK A TOY FIRST'));
-  });
-
-  // a pick: the coil turns, the toy tips forward and falls into the PUSH tray
-  function pick(s) {
-    if (busy || open) return;
-    busy = true;
-    const p = bySlug(s.dataset.slug);
-    lastSlot = s;
-    show(`${s.dataset.code} · ${t('play.drop', 'DROPPING…')}`);
-    const img = s.querySelector('.slot-toy img');
-    const R = root.getBoundingClientRect(), r = img.getBoundingClientRect(), T = tray.getBoundingClientRect();
-    const fly = img.cloneNode();
-    fly.className = 'vend-fly';
-    Object.assign(fly.style, { left: `${r.left - R.left}px`, top: `${r.top - R.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-    root.append(fly);
-    img.style.visibility = 'hidden';
-    s.classList.add('is-turning');
-    const k = Math.min(1, (T.height * 0.7) / Math.max(1, r.height), (T.width * 0.4) / Math.max(1, r.width));
-    const dx = T.left + T.width / 2 - (r.left + r.width / 2);
-    const dy = T.top + T.height * 0.55 - (r.top + r.height / 2);
-    const tilt = (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 18);
-    const at = (x, y, sc, rot) => `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
-    const anim = fly.animate([
-      { transform: at(0, 0, 1, 0) },
-      { transform: at(0, 0, 1.12, 0), offset: 0.32 },
-      { transform: at(dx * 0.08, 14, 1.1, tilt * 0.3), offset: 0.42, easing: 'cubic-bezier(.55, 0, 1, .45)' },
-      { transform: at(dx, dy, k, tilt), offset: 0.86, easing: 'ease-out' },
-      { transform: at(dx, dy - 12, k, tilt * 0.8), offset: 0.93, easing: 'ease-in' },
-      { transform: at(dx, dy, k, tilt) },
-    ], { duration: STILL ? 1 : 1400, fill: 'forwards' });
-    anim.onfinish = () => {
-      // the toy stays in the tray until the next one comes down
-      tray.querySelector('.tray-toy')?.remove();
-      const kept = img.cloneNode();
-      kept.className = 'tray-toy';
-      kept.style.cssText = `width:${(r.width * k).toFixed(1)}px;rotate:${tilt.toFixed(1)}deg`;
-      tray.append(kept);
-      fly.remove();
-      s.classList.remove('is-turning');
-      // the slot fills up again
-      setTimeout(() => { img.style.visibility = ''; img.classList.remove('is-refill'); img.offsetWidth; img.classList.add('is-refill'); }, 500);
-      last = p;
-      if (!shelf.includes(p.slug)) { shelf.push(p.slug); saveShelf(); renderShelf(); }
-      show(t('play.enjoy', 'ENJOY!'));
-      busy = false;
-      setTimeout(() => showPrize(p), STILL ? 0 : 220);
+  function close() {
+    if (!held) return;
+    const { pk, box } = held;
+    held = null;
+    veil.classList.remove('is-on');
+    box.querySelector('.held-inner').animate([{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }], { duration: 480, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' });
+    // aim at where the hook is now (the page may have scrolled)
+    const home = box.animate([{ transform: 'none' }, { transform: moveTo(pk, box) }], { duration: 560, delay: 240, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'forwards' });
+    home.onfinish = () => {
+      box.remove();
+      veil.hidden = true;
+      pk.el.classList.remove('is-out');
+      kick(pk, 0.035);   // hung back on its hook, it swings
+      pk.el.focus({ preventScroll: true });
     };
   }
+  packs.forEach((pk) => pk.el.addEventListener('click', () => open(pk)));
+  veil.addEventListener('click', close);
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+    // the keyboard stays with the pack while it is down
+    if (e.key === 'Tab' && held) {
+      const f = [...held.box.querySelectorAll('a, button')];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
 }
 
-const vendRoot = document.getElementById('vend');
-if (vendRoot) setupVending(vendRoot);
+const aisleRoot = document.getElementById('aisle');
+if (aisleRoot) setupAisle(aisleRoot);
