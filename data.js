@@ -8,7 +8,7 @@
 
    slug      : folder name under assets/work/
    title     : first line of the description
-   subtitle  : second line (discipline | course)
+   subtitle  : second line (discipline; no course names, e.g. "| Spring 2026 Graduate Studio")
    year      : groups / orders the WORK page (newest first)
    tags      : pills on cards and project page, and the WORK filter. They follow the category
                line of each description (2nd line, before '|'); VIDEO is added by main.js to every work with a film
@@ -42,7 +42,7 @@ const PROJECTS = [
     together: [[11, 12, 13]],
     // 14 + 15: the enamel pins and the takeaway bag, side by side with the last paragraph
     withWords: [[14, 15]],
-    subtitle: 'Brand identity, space, packaging, web | Spring 2026 Graduate Studio',
+    subtitle: 'Brand identity, space, packaging, web',
     text: [
       `Most boba and desserts are too sweet. Online, many people call traditional boba "cloyingly sweet" or even "gross." At the same time, brown sugar is usually seen as an ingredient, not a snack. I wanted to change that. 5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day. It offers warm, balanced milk tea and small bites, not loud, over-sweet boba. The visit is simple: walk in, choose your brown sugar, pair it with a bite and take a seat.`,
       `The whole system comes from eight flavours: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavour became a small flower-like icon with its own shape and color, and the icons repeat into pattern tiles. The logo is simple: a soft yellow circle with one small dark dot, and the name 5:50 in a curvy display type. The palette has six names: Still, Caramel, Fuji Apples, Freshness, Sun Light and Warm Light.`,
@@ -52,7 +52,7 @@ const PROJECTS = [
   {
     // sequence: hand sketch → line drawing → labelled render, taking turns under the intro
     slug: 'switchback', title: 'Switchback', year: 2026, tags: ['PRODUCT', 'BRAND'], cover: 5, sequence: [1, 2, 3], color: '#060a06', ink: '#adb82d',
-    subtitle: 'Product design, brand | Spring 2026 Graduate Studio',
+    subtitle: 'Product design, brand',
     text: [
       `Most mistakes with a dog happen in small moments: leaving a building, crossing the street, getting into a car. I started from these moments and asked: how might we design pet gear that feels comfortable, is easy to use and works as one system, so owners don't have to "manage the chaos"?`,
       `I interviewed three dog owners, and they said the same things. "Smart" means comfort, fit and materials, not more tech. They judge everything as a system, not as single products. And they don't like harnesses with extra material. A strap-heavy harness looks protective, but the dog resists wearing it. So the missing thing is not more features. It is a harness the dog will actually wear.`,
@@ -99,7 +99,7 @@ const PROJECTS = [
   },
   {
     slug: 'lotus', title: 'Lotus Cigarette', year: 2026, tags: ['3D', 'MOTION'], cover: 0, start: 6.5, color: '#ca87a8', ink: '#2e4804',
-    subtitle: '3D motion graphics | 3D Motion class',
+    subtitle: '3D motion graphics',
     text: [
       `My project is a creative commercial for Lotus cigarettes, a popular Chinese brand that shares its name with the lotus flower. The animation starts by showing the cigarette being built from tobacco, paper and a filter in a technological way. After it is lit, a lotus grows from the cigarette and turns the scene into a lotus pond, where the pack is finally revealed. By putting an industrial object together with a natural and meaningful symbol, I want to give the brand a more elegant and unexpected image.`,
       `My moodboard words were purity, growth, transformation, vitality, ripple and ethereal. The palette is pink, coral, two greens, soft yellow and teal. I sketched the storyboard by hand, built and lit the scenes in Cinema 4D with Redshift, made the water light in After Effects, and made the petal textures with an AI-assisted UV workflow.`,
@@ -107,14 +107,14 @@ const PROJECTS = [
   },
   {
     slug: 'ocupus', title: 'Artificial Octopus', year: 2026, tags: ['3D', 'MOTION'], cover: 0, start: 5.6, color: '#050869', ink: '#ba7699',
-    subtitle: '3D motion title sequence | 3D Motion Graphics, Summer 2026, Faculty: Maruyama',
+    subtitle: '3D motion title sequence',
     text: [
       `A short 3D title sequence about an octopus that is made, not born. The tentacle is built like a machine: white mechanical segments, with clear blue-violet rings stacked along it like suckers and soft pink parts inside. The camera starts very close and slides along the rings, then pulls back so you see the whole tentacle curl into a spiral above a white mechanical base. The colors are violet, blue and pink on a dark background, and the rings look like glass with light passing through them.`,
     ],
   },
   {
     slug: 'leviairab', title: 'Leviathan Absinthe', year: 2026, tags: ['PACKAGING', 'BRAND'], cover: 0, hoverVideo: 1, color: '#251b16', ink: '#d9b9a4',
-    subtitle: 'Packaging, brand | Spring 2026 Graduate Studio',
+    subtitle: 'Packaging, brand',
     text: [
       `Dream Recovery Department is a fictional organization. It collects and keeps the dreams people forget after they wake up. Each bottle is a recovered dream sample: when you open it, you open a sealed memory and step for a moment into a strange world between reality and the subconscious.`,
       `The idea mixes two things. Cthulhu, from H. P. Lovecraft, is about the fear of the unknown, in a world that feels dreamlike and unstable. Absinthe, once called "The Green Fairy," was linked to artists, hallucinations and madness. So the first product is Leviathan, an absinthe supérieure with grand wormwood, green anise and fennel, 68% alc./vol., 700 ml. It is for urban creatives and dreamcore and Cthulhu fans, and my keywords were mysterious, refined, ethereal, ceremonial and surreal.`,
@@ -210,7 +210,7 @@ const PROJECTS = [
   },
   {
     slug: 'old-street', title: 'Old Walls, New Life: Chayang Old Street Renewal', year: 2023, tags: ['STREETSCAPE', 'ENVIRONMENTAL'], cover: 0, big: [1], pairs: [[2, 3]], color: '#e19c4b', ink: '#381a05',
-    subtitle: 'Streetscape renewal, environmental design | Undergraduate graduation project, 2023',
+    subtitle: 'Streetscape renewal, environmental design',
     text: [
       `Chayang Old Street is in Yangtou, Fu'an, in Fujian. In the Ming and Qing dynasties, Yangtou was an important trading place on the inland rivers of eastern Fujian, and today it is a Fujian provincial historic and cultural district. The street is about 260 meters long and only about 4 meters wide. It still keeps an old dock and houses from the Ming, Qing and Republic periods, and together with six small lanes it forms a "one street, six lanes" layout.`,
       `But today the street feels tired. The facades are all different styles and don't match the old character anymore. Walls are bare and worn, roofs have illegal add-ons, and air conditioners, cables and shop signs hang everywhere. The street is narrow, people and cars share it, and there is nowhere to sit and rest. Most shops are the same kind, so the street has little life.`,

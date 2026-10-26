@@ -323,6 +323,17 @@
 - 作品名不再只有黑或白：每个作品在 `data.js` 里除了底色 `color`，还有字色 **`ink`**，两个都取自作品自己的图，按作品本来的搭配挑（例如 Daily Sprout 绿底黄字、Switchback 黑底荧光青柠、DADA! DADA! 纸色底红字、Lotus 莲花粉底深绿、5:50 Cafe 红糖棕底阳光黄、Nuclear Tide 深色底发光绿、Old Walls 橙墙底深木色）。20 个作品都配了，字和底的对比度都在 3:1 以上（大字看得清的标准）。
 - 没写 `ink` 的作品自动用黑或白。`tools/work-colors.js` 现在列出最多 14 个候选色（包括接近黑和白的），还带一个 `contrast(底色, 字色)` 算对比度。
 
+## 3AU. 2026-10-25：从这里开始只改 D4 2；网站上去掉所有课程信息
+
+- 以后所有修改只做在 **`website/D4 2/D4`**（预览：launch.json 里的 `d4-2`，端口 8785）。D1–D4 都不再改。
+- 作品副标题去掉课程信息（中英文都去掉）：
+  - Switchback、5:50 Cafe、Leviathan Absinthe：去掉 "| Spring 2026 Graduate Studio"（2026 年春季研究生工作室课）
+  - Lotus：去掉 "| 3D Motion class"（3D Motion 课）
+  - Ocupus：去掉 "| 3D Motion Graphics, Summer 2026, Faculty: Maruyama"（2026 年夏季，指导老师：Maruyama）
+  - Old Walls（察阳老街）：去掉 "| Undergraduate graduation project, 2023"（本科毕业设计，2023）
+- 保留：Restaurant 的 "| My role: CAD floor plans and colored floor plans"（这是我的分工，不是课程）。正文里的 "class" 说的是作品本身（Code For Fun 的编程课、字体海报的"课堂笔记"灵感），不改。
+- 检查：20 个作品页中英文的副标题和页面描述里都没有课程信息，没有报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
