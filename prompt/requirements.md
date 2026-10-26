@@ -443,3 +443,4 @@
 | `ca97ff3` | 鼠标碰到 ZIHE WANG 翻转出我的 logo |
 | `7e7a6b1` | PLAY AREA 抓娃娃机：抓到作品的小物件，打开作品；我的架子 |
 | `c78bb2d` | The Eye That Dreams 只用样机照片（换掉 17 张平面页） |
+| `372018b` | 抓娃娃机改成 Ungreen Shop 游戏机的平面描边画法 |
