@@ -1026,7 +1026,8 @@ function setupTrinkets(selector, frameOf) {
 // a word that rolls over on hover: `over` is the word that slides up in its place (the same word by default)
 const rollHtml = (word, over = word) => `<span class="roll"><span>${esc(word)}</span><span aria-hidden="true">${esc(over)}</span></span>`;
 function setupNav(nav) {
-  // the logo rolls over like the page links: the picture twice, the copy slides up on hover
+  // the logo rolls over like the page links: under the mouse ZIHE WANG slides up and the mark
+  // (assets/logo-mark.png, from LOGO/personal logo.ai) comes up in its place
   const logoImg = nav.querySelector('.logo img');
   if (logoImg) {
     const roll = document.createElement('span');
@@ -1034,7 +1035,11 @@ function setupNav(nav) {
     roll.innerHTML = '<span></span><span aria-hidden="true"></span>';
     logoImg.replaceWith(roll);
     roll.firstChild.append(logoImg);
-    roll.lastChild.append(logoImg.cloneNode());
+    const mark = new Image();
+    mark.className = 'logo-mark';
+    mark.src = 'assets/logo-mark.png';
+    mark.alt = '';
+    roll.lastChild.append(mark);
   }
   nav.querySelectorAll('ul a:not(.p-back)').forEach((a, i) => {
     a.innerHTML = `<span class="no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${rollHtml(a.textContent.trim())}`;

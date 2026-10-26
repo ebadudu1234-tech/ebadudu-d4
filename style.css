@@ -123,11 +123,14 @@ body.show-grid .guides { display: grid; }
   font-size: 18px;
   transition: transform .4s var(--ease-spring);
 }
-/* the logo: the pixel ZIHE WANG (LOGO/6x/Asset 20@6x), sized by its height; it rolls over on hover
-   like the page links (main.js puts the picture in twice, the copy slides up) */
-.logo { --logo-h: 15px; }
+/* the logo: the pixel ZIHE WANG (LOGO/6x/Asset 20@6x), sized by its height. Under the mouse it rolls
+   over like the page links, and the mark (assets/logo-mark.png) comes up in its place: the roll is
+   taller than the name (--logo-roll) so the mark reads; both sit centred in it */
+.logo { --logo-h: 15px; --logo-roll: 26px; }
 .logo img { display: block; height: var(--logo-h); width: auto; max-width: none; }
-.logo .roll { height: var(--logo-h); line-height: 0; }
+.logo .roll { height: var(--logo-roll); line-height: 0; }
+.logo .roll > span { display: flex; align-items: center; justify-content: center; height: var(--logo-roll); }
+.logo img.logo-mark { height: var(--logo-roll); }
 .logo:hover .roll > span { transform: translateY(-100%); }
 /* the title beside the name, in one row: who this is, at a glance */
 .logo-title { font-family: var(--font-mono); font-size: 12px; line-height: 1; letter-spacing: .04em; color: var(--muted); }
@@ -554,7 +557,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   :root { --u: calc(100vw / 700); }
   .g, .guides, .p-row, .p-next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logo { gap: 12px; height: 38px; padding: 0 12px; font-size: 14px; }
-  .logo { --logo-h: 12px; }
+  .logo { --logo-h: 12px; --logo-roll: 22px; }
   .logo-title { font-size: 11px; }
   .nav ul { padding: 3px; }
   .nav ul a { height: 32px; padding: 0 9px; font-size: 12px; }

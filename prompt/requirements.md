@@ -334,6 +334,13 @@
 - 保留：Restaurant 的 "| My role: CAD floor plans and colored floor plans"（这是我的分工，不是课程）。正文里的 "class" 说的是作品本身（Code For Fun 的编程课、字体海报的"课堂笔记"灵感），不改。
 - 检查：20 个作品页中英文的副标题和页面描述里都没有课程信息，没有报错。
 
+## 3AV. 2026-10-25：鼠标碰到 ZIHE WANG，翻转出我的 logo
+
+- 左上角 logo 胶囊：鼠标碰到时 ZIHE WANG 往上滑走，下面翻上来的是**我的 logo 标记**（栅栏形的 H），不再是同一个 ZIHE WANG。Graphic Designer 不动。
+- 标记文件：`assets/logo-mark.png`，从 `Downloads/personal logo.ai` 第 9 个画板导出（黑色、透明背景、671×872）。以后有 SVG 可以直接换。
+- 翻转框比名字高（桌面 26px，手机 22px），标记才看得清；名字仍是 15px（手机 12px），两者都在框里居中。胶囊高度不变（44 / 38）。
+- 首页、Work、About 都有；作品页顶部是 ← WORK，不受影响。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
