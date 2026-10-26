@@ -3,7 +3,7 @@
    toyOf, toyOutline, projectUrl, t, tagName, esc).
    - The prizes are the works' small objects, piled in the glass (Matter.js, the same outlines as
      the toy box). The ones already on MY SHELF are not in the machine.
-   - Move the claw (← → / A D, the stick, the arrow buttons), GRAB (button, space, ↓): it opens,
+   - Move the claw (← → / A D, the two arrow buttons), GRAB (button, space, ↓): it opens,
      goes down until it touches a toy or the floor, closes and comes up. The nearer the middle of a
      toy it closes, the likelier it holds; a loose one can slip on the way up.
    - A held toy is carried to the PRIZE chute on the left and let go. A toy that falls down the
@@ -22,7 +22,6 @@ function setupClaw(root) {
   const msg = root.querySelector('#claw-msg');
   const triesEl = root.querySelector('#claw-tries');
   const grabBtn = root.querySelector('#claw-grab');
-  const stick = root.querySelector('#claw-stick');
   const prize = root.querySelector('#prize');
   const coinBtn = document.getElementById('claw-coin');
   const shelfEl = document.getElementById('shelf');
@@ -294,7 +293,7 @@ function setupClaw(root) {
   };
   grabBtn.addEventListener('click', grab);
 
-  // moving: the arrow keys (or A / D), the two arrow buttons, or dragging the stick
+  // moving: the arrow keys (or A / D) or the two arrow buttons on the deck
   const setDir = (d) => {
     claw.dir = prizeOpen ? 0 : d;
     root.style.setProperty('--tilt', claw.dir);
@@ -322,14 +321,6 @@ function setupClaw(root) {
     b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); setDir(d); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => b.addEventListener(n, () => setDir(0)));
   });
-  let sx = null;
-  stick.addEventListener('pointerdown', (e) => { sx = e.clientX; stick.setPointerCapture(e.pointerId); });
-  stick.addEventListener('pointermove', (e) => {
-    if (sx == null) return;
-    const dx = e.clientX - sx;
-    setDir(dx < -8 ? -1 : dx > 8 ? 1 : 0);
-  });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => stick.addEventListener(n, () => { sx = null; setDir(0); }));
 
   // a fixed step keeps the physics and the claw steady whatever the screen's frame rate
   const STEP = 1000 / 60;

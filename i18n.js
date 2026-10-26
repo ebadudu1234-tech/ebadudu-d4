@@ -36,7 +36,7 @@ const ZH = {
 
     'play.machine': '抓娃娃机',
     'play.title': '抓一个作品',
-    'play.how': '用 ← → 键（或摇杆）移动爪子，再按 GRAB（或空格）抓。每抓到一个玩具，就打开我的一个作品。',
+    'play.how': '用 ← → 键（或下面的箭头按钮）移动爪子，再按 GRAB（或空格）抓。每抓到一个玩具，就打开我的一个作品。',
     'play.coin': '投币',
     'play.shelf': '我的架子',
     'play.empty': '清空架子',
