@@ -509,6 +509,88 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .ab-toys { position: absolute; inset: 0; z-index: 2; }
 .ab-toy { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; user-select: none; will-change: transform; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .35)); }
 
+/* ============ PLAY AREA: the claw machine (columns 1–3) and MY SHELF (column 4) ============ */
+.play { padding-top: var(--top); padding-bottom: var(--m); row-gap: var(--row); }
+.claw {
+  position: relative;
+  grid-column: 1 / span 3;
+  display: grid;
+  grid-template-rows: 64px 1fr 96px;
+  height: max(520px, calc(100svh - var(--top) - var(--m)));
+  border-radius: 22px;
+  background: var(--ink);
+  box-shadow: var(--shadow);
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* the marquee: the name in Sticky, toy yellow, between two rows of blinking bulbs */
+.claw-top { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 0 22px; color: var(--accent); }
+.claw-name { font-family: var(--font-display); font-size: 30px; line-height: 1; white-space: nowrap; }
+.claw-bulbs { flex: 1; height: 8px; background: radial-gradient(circle, var(--accent) 3px, transparent 3.6px) 0 0 / 16px 8px repeat-x; animation: bulbs 1.2s steps(2) infinite; }
+.claw-bulbs:last-child { animation-delay: -.6s; }
+@keyframes bulbs { 50% { background-position: 8px 0; opacity: .55; } }
+/* the glass: white, a soft shade on the floor, a glare across the front */
+.claw-glass { position: relative; margin: 0 10px; overflow: hidden; border-radius: 12px; background: var(--bg); touch-action: none; }
+.claw-glass::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .05), transparent 30%); pointer-events: none; }
+.claw-glass::after { content: ''; position: absolute; inset: 0; z-index: 6; background: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, .5) 19%, rgba(255, 255, 255, .5) 24%, transparent 25%, transparent 28%, rgba(255, 255, 255, .35) 29%, rgba(255, 255, 255, .35) 31%, transparent 32%); pointer-events: none; }
+.claw-rail { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 4; height: 8px; border-radius: 4px; background: var(--ink); }
+.claw-toys { position: absolute; inset: 0; z-index: 2; }
+.claw-toy { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .16)); will-change: transform; }
+/* the PRIZE chute: a clear box in the left corner; what falls in drops out of the machine */
+.claw-chute { position: absolute; left: 0; bottom: 0; z-index: 3; display: grid; place-items: end center; width: var(--chute-w, 18%); height: var(--chute-h, 34%); padding-bottom: 12px; border: solid var(--ink); border-width: 2px 2px 0 0; border-radius: 0 10px 0 0; background: rgba(255, 216, 77, .22); pointer-events: none; }
+.claw-chute span { font-size: 12px; }
+.claw-carriage { position: absolute; left: 0; top: 0; z-index: 5; width: 40px; height: 16px; border-radius: 5px; background: var(--ink); }
+.claw-cable { position: absolute; left: 0; top: 0; z-index: 4; width: 2px; background: var(--ink); }
+.claw-head { position: absolute; left: 0; top: 0; z-index: 5; width: var(--claw-w, 110px); height: var(--claw-w, 110px); overflow: visible; }
+.claw-head .arm path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.claw-head .hub { fill: var(--ink); }
+.claw-head .hub-dot { fill: var(--accent); }
+.claw-msg { position: absolute; top: 34px; left: 50%; z-index: 7; margin: 0; padding: 8px 14px; border-radius: 8px; background: var(--ink); color: var(--accent); font-size: 14px; white-space: nowrap; translate: -50% 0; opacity: 0; scale: .9; transition: opacity .25s, scale .4s var(--ease-spring); pointer-events: none; }
+.claw-msg.is-on { opacity: 1; scale: 1; }
+/* the deck: the stick between two arrow buttons, the tries counter, the big yellow GRAB */
+.claw-deck { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 28px; }
+.claw-move { display: flex; align-items: center; gap: 10px; }
+.claw-arrow { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #2b2b2b; color: #fff; font-size: 14px; cursor: pointer; touch-action: none; transition: background .2s, scale .15s; }
+.claw-arrow:hover { background: #3d3d3d; }
+.claw-arrow:active { scale: .92; background: var(--accent); color: var(--ink); }
+.claw-stick { position: relative; width: 58px; height: 58px; border-radius: 50%; background: #2b2b2b; cursor: grab; touch-action: none; }
+.claw-stick::before { content: ''; position: absolute; left: 50%; bottom: 50%; width: 6px; height: 26px; margin-left: -3px; border-radius: 3px; background: #9a9a9a; transform-origin: 50% 100%; rotate: calc(var(--tilt, 0) * 24deg); transition: rotate .18s var(--ease-out); }
+.claw-stick i { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -38px 0 0 -13px; border-radius: 50%; background: var(--accent); box-shadow: inset -3px -4px 0 rgba(0, 0, 0, .18); translate: calc(var(--tilt, 0) * 11px) calc(var(--tilt, 0) * var(--tilt, 0) * 3px); transition: translate .18s var(--ease-out); }
+.claw-lcd { display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 10px 14px; border-radius: 8px; background: #161616; color: var(--accent); font-size: 12px; box-shadow: inset 0 0 0 1px #333; }
+.claw-lcd b { font-size: 26px; font-weight: 400; line-height: 1; }
+.is-coin .claw-lcd { animation: coin .6s steps(2) 3; }
+@keyframes coin { 50% { color: #fff; } }
+.claw-grab { width: 76px; height: 76px; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 16px; cursor: pointer; box-shadow: 0 6px 0 #c9a000, 0 10px 18px rgba(0, 0, 0, .4); transition: translate .1s, box-shadow .1s; }
+.claw-grab:active { translate: 0 5px; box-shadow: 0 1px 0 #c9a000, 0 4px 8px rgba(0, 0, 0, .4); }
+.claw-grab.is-empty { background: #6b6b6b; box-shadow: 0 6px 0 #444, 0 10px 18px rgba(0, 0, 0, .4); }
+.claw-arrow:focus-visible, .claw-grab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+/* the prize card, in the work's own colours (--c behind, the ink set by play.js) */
+.prize { position: absolute; left: 50%; top: 50%; z-index: 10; width: min(360px, calc(100% - 40px)); padding: 22px 22px 20px; border-radius: 18px; background: var(--c, var(--accent)); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); text-align: center; translate: -50% -50%; rotate: -3deg; scale: .6; opacity: 0; transition: scale .5s var(--ease-spring), opacity .2s, rotate .5s var(--ease-spring); }
+.prize.is-on { scale: 1; opacity: 1; rotate: -1.5deg; }
+.prize[hidden] { display: none; }
+.prize-got { margin: 0; font-size: 13px; }
+.prize-img { width: auto; height: 150px; max-width: 100%; margin: 12px auto 8px; object-fit: contain; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .25)); animation: prize-bob 2.4s ease-in-out infinite; }
+@keyframes prize-bob { 50% { translate: 0 -6px; rotate: 3deg; } }
+.prize-title { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.05; }
+.prize-meta { margin: 8px 0 18px; color: inherit; opacity: .75; font-size: 12px; }
+.prize-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.prize-actions .btn-dark { height: 44px; }
+/* column 4: how to play, the free coin, MY SHELF */
+.play-side { grid-column: 4; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.play-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, calc(44 * var(--u)), 44px); line-height: 1; }
+.play-how { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.play-coin { border: 0; color: var(--ink); font-size: 16px; cursor: pointer; }
+.play-coin.is-wanted { animation: wanted 1s var(--ease-spring) infinite; }
+@keyframes wanted { 50% { scale: 1.08; rotate: 2deg; } }
+.play-shelf-head { display: flex; justify-content: space-between; width: 100%; margin-top: 10px; color: var(--ink); }
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.shelf li { aspect-ratio: 1; border: 1.5px dashed var(--soft); border-radius: 12px; }
+.shelf li.has { border: 0; }
+.shelf a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 12px; background: var(--c); transition: scale .4s var(--ease-spring); }
+.shelf a:hover { scale: 1.08; }
+.shelf img { width: 72%; height: 72%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .2)); }
+.shelf-reset[hidden] { display: none; }
+
 /* ============ Shared (D3): the lid between pages ============ */
 .lid {
   position: fixed;
@@ -554,6 +636,17 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 
 /* ============ Phones: two columns ============ */
 @media (max-width: 720px) {
+  /* PLAY AREA: the machine across both columns, the shelf below it */
+  .claw { grid-column: 1 / -1; grid-template-rows: 52px 1fr 84px; height: max(440px, 68svh); border-radius: 18px; }
+  .claw-name { font-size: 22px; }
+  .claw-deck { padding: 0 14px; gap: 10px; }
+  .claw-move { gap: 6px; }
+  .claw-stick { width: 46px; height: 46px; }
+  .claw-lcd { padding: 8px 10px; }
+  .claw-lcd b { font-size: 20px; }
+  .claw-grab { width: 64px; height: 64px; font-size: 14px; }
+  .play-side { grid-column: 1 / -1; }
+  .shelf { grid-template-columns: repeat(5, 1fr); }
   :root { --u: calc(100vw / 700); }
   .g, .guides, .p-row, .p-next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logo { gap: 12px; height: 38px; padding: 0 12px; font-size: 14px; }

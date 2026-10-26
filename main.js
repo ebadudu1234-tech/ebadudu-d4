@@ -272,6 +272,35 @@ function setupWork() {
   show(saved === 'index' ? 'index' : 'gallery');
 }
 
+/* A toy picture's outline: the convex hull of its opaque pixels, in px around its centre, for its
+   collision shape (the toy box and the claw machine) */
+function toyOutline(img, w, h) {
+  const S = 72, k = S / Math.max(img.naturalWidth, img.naturalHeight);
+  const cw = Math.max(2, Math.round(img.naturalWidth * k)), ch = Math.max(2, Math.round(img.naturalHeight * k));
+  const c = document.createElement('canvas');
+  c.width = cw;
+  c.height = ch;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0, cw, ch);
+  let data = null;
+  try { data = g.getImageData(0, 0, cw, ch).data; } catch (e) { data = null; }
+  const pts = [];
+  if (data) {
+    for (let y = 0; y < ch; y++) {
+      let a = -1, b = -1;
+      for (let x = 0; x < cw; x++) if (data[(y * cw + x) * 4 + 3] > 80) { if (a < 0) a = x; b = x; }
+      if (a >= 0) pts.push([a, y], [b + 1, y], [a, y + 1], [b + 1, y + 1]);
+    }
+  }
+  if (pts.length < 3) return [{ x: -w / 2, y: -h / 2 }, { x: w / 2, y: -h / 2 }, { x: w / 2, y: h / 2 }, { x: -w / 2, y: h / 2 }];
+  pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [], upper = [];
+  pts.forEach((p) => { while (lower.length > 1 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); });
+  [...pts].reverse().forEach((p) => { while (upper.length > 1 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); });
+  return lower.slice(0, -1).concat(upper.slice(0, -1)).map(([x, y]) => ({ x: (x / cw - 0.5) * w, y: (y / ch - 0.5) * h }));
+}
+
 /* ============ Home: the toy box (D3) ============
    One screen, no scrolling. Physics by Matter.js: each toy's collision shape is the convex
    outline of its own picture, so toys touch where they look like they touch, stack and stop.
@@ -283,33 +312,7 @@ function setupToyBox(box) {
   let W = box.clientWidth, H = box.clientHeight;
   const unit = () => Math.max(0.55, Math.min(1, W / 1440, H / 900));
 
-  // the outline of a picture: the convex hull of its opaque pixels, in px around its centre
-  const outline = (img, w, h) => {
-    const S = 72, k = S / Math.max(img.naturalWidth, img.naturalHeight);
-    const cw = Math.max(2, Math.round(img.naturalWidth * k)), ch = Math.max(2, Math.round(img.naturalHeight * k));
-    const c = document.createElement('canvas');
-    c.width = cw;
-    c.height = ch;
-    const g = c.getContext('2d', { willReadFrequently: true });
-    g.drawImage(img, 0, 0, cw, ch);
-    let data = null;
-    try { data = g.getImageData(0, 0, cw, ch).data; } catch (e) { data = null; }
-    const pts = [];
-    if (data) {
-      for (let y = 0; y < ch; y++) {
-        let a = -1, b = -1;
-        for (let x = 0; x < cw; x++) if (data[(y * cw + x) * 4 + 3] > 80) { if (a < 0) a = x; b = x; }
-        if (a >= 0) pts.push([a, y], [b + 1, y], [a, y + 1], [b + 1, y + 1]);
-      }
-    }
-    if (pts.length < 3) return [{ x: -w / 2, y: -h / 2 }, { x: w / 2, y: -h / 2 }, { x: w / 2, y: h / 2 }, { x: -w / 2, y: h / 2 }];
-    pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-    const lower = [], upper = [];
-    pts.forEach((p) => { while (lower.length > 1 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); });
-    [...pts].reverse().forEach((p) => { while (upper.length > 1 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); });
-    return lower.slice(0, -1).concat(upper.slice(0, -1)).map(([x, y]) => ({ x: (x / cw - 0.5) * w, y: (y / ch - 0.5) * h }));
-  };
+  const outline = toyOutline;
 
   const toys = ORDER.map((p) => {
     const img = new Image();
