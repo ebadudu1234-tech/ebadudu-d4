@@ -465,3 +465,4 @@
 | `c78bb2d` | The Eye That Dreams 只用样机照片（换掉 17 张平面页） |
 | `372018b` | 抓娃娃机改成 Ungreen Shop 游戏机的平面描边画法 |
 | `9be6d7a` | After Dada 删掉 Breton 单页，每行两张跨页 |
+| `88ad2b5` | PLAY AREA 改成自动售货机：按类别亮灯，自己挑作品 |
