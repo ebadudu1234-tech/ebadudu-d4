@@ -515,9 +515,6 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
    column; its name and number under it like the captions on WORK. The play is in the movement:
    the cards swing on their holes, and one taken down turns over to show its back. */
 .aisle { padding-top: var(--top); padding-bottom: calc(var(--m) * 2); row-gap: max(28px, calc(48 * var(--u))); }
-.aisle-head { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
-.aisle-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, calc(72 * var(--u)), 72px); line-height: 1; }
-.aisle-hint { max-width: 24em; text-align: right; }
 .wall { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--g); row-gap: max(32px, calc(56 * var(--u))); margin: 0; padding: 0; list-style: none; }
 .pack { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
 .pack.is-out .pack-face { visibility: hidden; }
@@ -615,9 +612,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 
 /* ============ Phones: two columns ============ */
 @media (max-width: 720px) {
-  /* PLAY AREA: two cards to a column, so four to a row; the hint under the title */
-  .aisle-head { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .aisle-hint { text-align: left; }
+  /* PLAY AREA: two cards to a column, so four to a row */
   .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 26px; }
   .pack-name { font-size: 12px; }
   .pack-cap .mono { font-size: 10px; }

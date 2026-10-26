@@ -34,8 +34,6 @@ const ZH = {
     'home.skip': '跳过开场 →',
     'home.energy': '% 玩具能量',
 
-    'play.title': '玩具货架',
-    'play.hint': '划过它们会晃 · 点一个把它取下来',
     'play.wall': '每个作品都包装成一个玩具',
     'play.open': '打开作品 →',
     'play.back': '挂回去',
