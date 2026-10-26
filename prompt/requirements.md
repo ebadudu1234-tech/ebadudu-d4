@@ -399,3 +399,4 @@
 | `8fecf13` | Code For Fun 去掉 AR 眼镜里的画面 |
 | `650d807` | D4 2 加入 git（D4 + 3AD–3AT，按 D4 2.zip 原样） |
 | `bbea9e4` | 去掉网站上所有课程信息（副标题 \| 后面的课程名，中英文） |
+| `ca97ff3` | 鼠标碰到 ZIHE WANG 翻转出我的 logo |
