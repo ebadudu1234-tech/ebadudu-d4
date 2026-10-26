@@ -37,7 +37,7 @@ function setupAisle(root) {
 
   // the swing: each card is a damped pendulum hanging from its hole
   const packs = [...wall.querySelectorAll('.pack')].map((el, i) => ({ el, card: el.querySelector('.pack-face'), a: 0, w: 0, i }));
-  const K = 0.009, DAMP = 0.04, MAX = 0.4;
+  const K = 0.009, DAMP = 0.045, MAX = 0.14;   // MAX: the furthest a card tips, about 8 degrees
   let running = false;
   const tick = () => {
     let moving = false;
@@ -64,13 +64,13 @@ function setupAisle(root) {
       const r = pk.card.getBoundingClientRect();
       if (e.clientX < r.left - 6 || e.clientX > r.right + 6 || e.clientY < r.top || e.clientY > r.bottom) return;
       const low = (e.clientY - r.top) / r.height;   // pushed low, it swings more
-      kick(pk, Math.max(-0.035, Math.min(0.035, vx * 0.0008 * (0.4 + low))));
+      kick(pk, Math.max(-0.014, Math.min(0.014, vx * 0.00035 * (0.4 + low))));
     });
   });
   wall.addEventListener('pointerleave', () => { px = null; });
   // the aisle settles when it opens: every card wobbles a little on its hook
   const rand = seeded('toy-aisle');
-  packs.forEach((pk) => setTimeout(() => kick(pk, (rand() - 0.5) * 0.04), 150 + pk.i * 40));
+  packs.forEach((pk) => setTimeout(() => kick(pk, (rand() - 0.5) * 0.018), 150 + pk.i * 40));
 
   // take one down: it comes to the middle and turns over; put it back: the same way home
   let held = null;
@@ -116,7 +116,7 @@ function setupAisle(root) {
       box.remove();
       veil.hidden = true;
       pk.el.classList.remove('is-out');
-      kick(pk, 0.035);   // hung back on its hook, it swings
+      kick(pk, 0.014);   // hung back on its hook, it swings
       pk.el.focus({ preventScroll: true });
     };
   }
