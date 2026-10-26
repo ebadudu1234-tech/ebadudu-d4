@@ -3,6 +3,7 @@
    projectUrl, numberOf, seeded, t, tagsHtml, esc).
    Kept as quiet as the other pages; the play is in how the packs move. It moves even with "reduce
    motion" on, like the rest of the site (only the background drift stops there).
+   - The aisle goes on for ever: near the end the same twenty works hang on again.
    - Every work is a toy in a pack: a plain card in the work's own colour (data.js color) with a
      hanging hole and its small object in a clear bubble, on a thin hook. Its name and number sit
      under it, like the captions on WORK.
@@ -26,31 +27,60 @@ function setupAisle(root) {
       <button class="btn-secondary pb-put" type="button">${esc(t('play.back', 'PUT IT BACK'))}</button>
     </div>`;
 
-  wall.innerHTML = ORDER.map((p) => `
-    <li class="hook" style="--c:${p.color || 'var(--block)'}">
-      <button class="pack" type="button" data-slug="${p.slug}" aria-haspopup="dialog">
-        <i class="peg" aria-hidden="true"></i>
+  // the aisle never ends: the twenty works hang in order, and when the end comes near the same
+  // twenty hang on after them (they go on in the same rows, so nothing moves). Only the first
+  // twenty are in the keyboard's and the screen reader's way; the copies are for the mouse
+  const card = (p, copy) => `
+    <li class="hook"${copy ? ' aria-hidden="true"' : ''} style="--c:${p.color || 'var(--block)'}">
+      <button class="pack" type="button" data-slug="${p.slug}" aria-haspopup="dialog"${copy ? ' tabindex="-1"' : ''}>
         <span class="pack-face">${face(p)}</span>
         <span class="pack-cap"><span class="pack-name">${esc(p.title)}</span><span class="mono">№ ${numberOf(p)} · ${p.year}</span></span>
       </button>
-    </li>`).join('');
+    </li>`;
+  const packs = [];
+  const onScreen = new Set();   // the cards the mouse can reach now
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) onScreen.add(e.target.__pk); else onScreen.delete(e.target.__pk);
+  }));
+  const hang = (copy) => {
+    const from = wall.children.length;
+    wall.insertAdjacentHTML('beforeend', ORDER.map((p) => card(p, copy)).join(''));
+    [...wall.children].slice(from).forEach((li) => {
+      const el = li.querySelector('.pack');
+      const pk = { el, card: el.querySelector('.pack-face'), a: 0, w: 0, i: packs.length };
+      el.__pk = pk;
+      packs.push(pk);
+      seen.observe(el);
+      el.addEventListener('click', () => open(pk));
+    });
+  };
+  hang(false);
+  const end = document.createElement('div');
+  end.className = 'wall-end';
+  end.setAttribute('aria-hidden', 'true');
+  wall.after(end);
+  // keep at least two and a half screens of aisle below the bottom of the screen
+  const more = () => { for (let n = 0; n < 6 && end.getBoundingClientRect().top < innerHeight * 3.5; n++) hang(true); };
+  addEventListener('scroll', more, { passive: true });
+  addEventListener('resize', more);
+  more();
 
-  // the swing: each card is a damped pendulum hanging from its hole
-  const packs = [...wall.querySelectorAll('.pack')].map((el, i) => ({ el, card: el.querySelector('.pack-face'), a: 0, w: 0, i }));
+  // the swing: each card is a damped pendulum hanging from its hole; only the moving ones are worked
   const K = 0.009, DAMP = 0.045, MAX = 0.14;   // MAX: the furthest a card tips, about 8 degrees
+  const live = new Set();
   let running = false;
   const tick = () => {
-    let moving = false;
-    packs.forEach((pk) => {
+    live.forEach((pk) => {
       pk.w += -K * pk.a - DAMP * pk.w;
       pk.a = Math.max(-MAX, Math.min(MAX, pk.a + pk.w));
-      if (Math.abs(pk.a) < 0.0005 && Math.abs(pk.w) < 0.0005) { pk.a = 0; pk.w = 0; } else moving = true;
+      if (Math.abs(pk.a) < 0.0005 && Math.abs(pk.w) < 0.0005) { pk.a = 0; pk.w = 0; live.delete(pk); }
       pk.card.style.setProperty('--a', `${pk.a.toFixed(4)}rad`);
     });
-    if (moving) requestAnimationFrame(tick); else running = false;
+    if (live.size) requestAnimationFrame(tick); else running = false;
   };
   const kick = (pk, dw) => {
     pk.w += dw;
+    live.add(pk);
     if (!running) { running = true; requestAnimationFrame(tick); }
   };
   // the mouse passing through pushes each card it crosses, harder the faster it moves
@@ -60,7 +90,7 @@ function setupAisle(root) {
     const vx = px == null ? 0 : e.clientX - px;
     px = e.clientX;
     if (!vx) return;
-    packs.forEach((pk) => {
+    onScreen.forEach((pk) => {
       const r = pk.card.getBoundingClientRect();
       if (e.clientX < r.left - 6 || e.clientX > r.right + 6 || e.clientY < r.top || e.clientY > r.bottom) return;
       const low = (e.clientY - r.top) / r.height;   // pushed low, it swings more
@@ -120,7 +150,6 @@ function setupAisle(root) {
       pk.el.focus({ preventScroll: true });
     };
   }
-  packs.forEach((pk) => pk.el.addEventListener('click', () => open(pk)));
   veil.addEventListener('click', close);
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') close();
