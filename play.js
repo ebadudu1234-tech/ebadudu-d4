@@ -5,16 +5,18 @@
    (assets/3d/floor-shadow.png).
    - Lit as in Blender: its studio image (assets/3d/studio.exr) for reflections, the sun and point
      lights from the GLB (turned back from the exporter's photometric units), no tone curve. A soft
-     bloom on what glows (the sign).
+     bloom on what glows: the SMILE sign, the lit buttons and coin slot.
    - Physics (cannon-es): every ball is a body; the box's walls, the glass, the chute, the prize door
-     and the curved slope are taken from the model as colliders. Nothing passes through anything: the
-     claw is a moving (kinematic) body too, it opens wider than a ball before it goes down and closes
-     only until its prongs touch the ball; a ball it brushes is pushed aside.
-   - COIN ME: a silver coin flies on a gravity arc into the coin slot (a real opening), the sign
-     flashes, the claw's gantry moves over the ball in sunglasses, goes down, closes and lifts it,
-     carries it over the chute and lets go. The ball drops down the chute, comes out of the prize door,
-     rolls down the curved slope and slows to a stop on the floor. The page stays here; COIN ME comes
-     back, and the next round first drops that ball back into the machine.
+     and its curve are taken from the model as colliders. Nothing passes through anything: the claw is
+     a moving (kinematic) body too, it opens wider than a ball before it goes down and closes only
+     until its prongs touch the ball.
+   - COIN ME, a round in steps: a silver coin flies on a gravity arc into the slot (the slot lights);
+     the machine wakes (the sign flashes, the two buttons light one after the other); the claw draws
+     up its cable, travels over the ball in sunglasses (the joystick leans the way it goes), opens,
+     goes down, closes, lifts it, carries it over the chute and lets go. The ball drops down the
+     chute into the prize door, rolls down the curve and out, and comes to rest on the floor. Every
+     round succeeds: the claw goes to wherever the ball really is, and the next round first puts that
+     ball back in its place on the pile. The page stays here; COIN ME comes back.
    ========================================================= */
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
@@ -46,7 +48,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.append(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 50);
 const pmrem = new THREE.PMREMGenerator(renderer);
 new EXRLoader().load('assets/3d/studio.exr', (tex) => {
   tex.mapping = THREE.EquirectangularReflectionMapping;
@@ -55,12 +57,12 @@ new EXRLoader().load('assets/3d/studio.exr', (tex) => {
 });
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.35, 0.5, 1.0);   // only what is brighter than white
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.4, 0.5, 1.0);   // only what is brighter than white
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 // the floor: white; the machine's baked soft shadow on it, and live shadows of what moves (a ball, the coin)
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.14 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.07 }));
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
 scene.add(floor);
@@ -68,7 +70,7 @@ new THREE.TextureLoader().load('assets/3d/floor-shadow.png', (tex) => {
   tex.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }));
   m.rotation.x = -Math.PI / 2;
-  m.position.set(0, 0.0015, 0.15);   // under the machine, as baked in Blender
+  m.position.set(0, 0.0015, 0.15);   // under the machine, as baked in Blender (a 2.6 m plane at y −0.15)
   scene.add(m);
 });
 
@@ -78,10 +80,12 @@ const plain = (o) => o.name.replace(/_/g, ' ');
 const byName = (root, name) => { let hit = null; root.traverse((o) => { if (!hit && plain(o) === name) hit = o; }); return hit; };
 const allNamed = (root, re) => { const out = []; root.traverse((o) => { if (re.test(plain(o))) out.push(o); }); return out; };
 const world = (o) => o.getWorldPosition(new THREE.Vector3());
+const boxOf = (list) => list.reduce((b, o) => b.union(new THREE.Box3().setFromObject(o)), new THREE.Box3());
 
 // ---------- physics ----------
 const phys = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.81, 0) });
-phys.broadphase = new CANNON.SAPBroadphase(phys);
+// every pair checked: the sweep-and-prune broadphase missed ball-to-floor pairs (a ball fell through)
+phys.broadphase = new CANNON.NaiveBroadphase();
 phys.allowSleep = true;
 phys.solver.iterations = 20;
 const ballMat = new CANNON.Material('ball'), wallMat = new CANNON.Material('wall');
@@ -92,7 +96,7 @@ const ground = new CANNON.Body({ mass: 0, material: wallMat, shape: new CANNON.P
 ground.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
 phys.addBody(ground);
 const v3 = (v) => new CANNON.Vec3(v.x, v.y, v.z);
-const R = 0.068;   // the balls' radius (as in Blender)
+const R = 0.085;   // the balls' radius (as in Blender)
 
 // a collider from a box-shaped part of the model; a thin one is thickened outwards (away from `inside`),
 // so its inner face stays where the model has it
@@ -119,19 +123,21 @@ function boxCollider(mesh, inside) {
 }
 // a curved surface (the quarter circle at the back of the prize door): a box under each short piece of
 // its curve, on its solid side, so the ball rolls on the very surface that shows
-function curveColliders(obj, rails = false) {
+function curveColliders(obj) {
   const pts = obj.userData.curve, w = obj.userData.width;
   if (!pts) return;
+  const x = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3()).x;
   const P = [];
-  for (let i = 0; i < pts.length; i += 2) P.push(new THREE.Vector3(0, pts[i + 1], -pts[i]));   // Blender (y, z) → here (z = -y, y = z)
+  for (let i = 0; i < pts.length; i += 2) P.push(new THREE.Vector3(x, pts[i + 1], -pts[i]));   // Blender (y, z) → here (z = -y, y = z)
   for (let i = 0; i < P.length - 1; i++) {
     const a = P[i], b = P[i + 1], d = b.clone().sub(a), len = d.length();
     const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.clone().normalize());
     const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
-    const mid = a.clone().add(b).multiplyScalar(0.5);
-    const add = (half, pos) => { const body = new CANNON.Body({ mass: 0, material: wallMat, shape: new CANNON.Box(v3(half)) }); body.position.copy(v3(pos)); body.quaternion.set(q.x, q.y, q.z, q.w); phys.addBody(body); };
-    add(new THREE.Vector3(w / 2, 0.016, len / 2 + 0.004), mid.clone().addScaledVector(up, -0.016));
-    if (rails) [-1, 1].forEach((s) => add(new THREE.Vector3(0.006, 0.02, len / 2 + 0.004), mid.clone().addScaledVector(up, 0.02).add(new THREE.Vector3(s * (w / 2 + 0.006), 0, 0))));
+    const mid = a.clone().add(b).multiplyScalar(0.5).addScaledVector(up, -0.016);
+    const body = new CANNON.Body({ mass: 0, material: wallMat, shape: new CANNON.Box(new CANNON.Vec3(w / 2, 0.016, len / 2 + 0.004)) });
+    body.position.copy(v3(mid));
+    body.quaternion.set(q.x, q.y, q.z, q.w);
+    phys.addBody(body);
   }
 }
 
@@ -147,18 +153,34 @@ const tween = (ms, fn, e = ease.inOut) => new Promise((res) => tweens.add({ t0: 
 const wait = (ms) => tween(ms, () => {});
 const until = (test, maxMs = 15000) => new Promise((res) => { const t0 = performance.now(); const f = () => (test() || performance.now() - t0 > maxMs ? res() : requestAnimationFrame(f)); f(); });
 
-// SMILE in the site's face, drawn for the head's display (brighter than white, so the bloom takes it)
+// SMILE in the site's face, for the black-glass sign: all caps, spaced 8 % wider, about 70 % of the
+// panel wide, warm white with a warm yellow haze behind (brighter than white, so the bloom takes it)
+const SIGN_W = 0.71, SIGN_H = 0.10;
 const signTexture = async () => {
   try { await document.fonts.load('200px Sticky'); } catch (e) { /* the fallback face draws it */ }
   const c = document.createElement('canvas');
-  c.width = 1024;
-  c.height = 256;
+  c.width = 2048;
+  c.height = Math.round((2048 * SIGN_H) / SIGN_W);
   const g = c.getContext('2d');
-  g.font = `190px Sticky, 'Comic Sans MS', cursive`;
-  g.textAlign = 'center';
+  const word = 'SMILE', face = (px) => `${px}px Sticky, 'Comic Sans MS', cursive`;
+  // the size that makes the spaced word 70 % of the width (and no taller than the panel allows)
+  let px = 200;
+  g.font = face(px);
+  const widthAt = () => [...word].reduce((w, ch) => w + g.measureText(ch).width, 0) + 0.08 * px * (word.length - 1);
+  px = Math.min(c.height * 0.72, px * ((c.width * 0.7) / widthAt()));
+  g.font = face(px);
+  const gap = 0.08 * px;
+  let x = (c.width - widthAt()) / 2;
   g.textBaseline = 'middle';
-  g.fillStyle = '#fff6dc';
-  g.fillText('SMILE', 512, 136);
+  const draw = (blur, color, fill) => {
+    g.shadowBlur = blur;
+    g.shadowColor = color;
+    g.fillStyle = fill;
+    let cx = x;
+    [...word].forEach((ch) => { g.fillText(ch, cx, c.height * 0.54); cx += g.measureText(ch).width + gap; });
+  };
+  draw(px * 0.45, '#ffc83d', 'rgba(255, 200, 61, 0.55)');   // the haze
+  draw(px * 0.18, '#ffc83d', '#fff6dc');                   // the letters, with a tight glow
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
@@ -167,90 +189,111 @@ const signTexture = async () => {
 
 let ready = false, busy = false, signMat = null, inner = null, innerBase = 0;
 const glows = [];
-const balls = [];   // { mesh, body }
+const balls = [];   // { mesh, body, home }
 let prize = null;   // the ball in sunglasses
-const claw = { rig: new THREE.Group(), head: new THREE.Group(), rail: null, cable: null, pivots: [], q0: [], sign: 1, h0: 0, home: new THREE.Vector3(), open: 0, shut: 0, g: 0, parts: [], hub: null, held: null };
-const HOLD = 0.12;   // a held ball's centre, below the hub
-let chute = null, spot = null, slot = null, coin = null, shaftBottom = 0.85;
-const limits = { x: 0.18, zMin: -0.17, zMax: 0.1 };
+const claw = { rig: new THREE.Group(), head: new THREE.Group(), rail: null, cable: null, pivots: [], q0: [], sign: 1, h0: 0, travel: 0, top: 0, hubHalf: 0.015, home: new THREE.Vector3(), open: 0, shut: 0, idle: 0, release: 0, g: 0, parts: [], hub: null, held: null, heldAt: new THREE.Vector3() };
+// a held ball's centre below the hub's centre (the prongs are made for it: see PRONG)
+const HOLD = 0.11;
+let chute = null, spot = null, slot = null, coin = null, joystick = null, chuteHalf = 0.1;
+let floorTop = 0.975, doorBox = null;
+const caps = [], slotGlow = [];
+const limits = { x: 0.2, zMin: -0.16, zMax: 0.16 };
 
 new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
   const model = gltf.scene;
   model.traverse((o) => {
     if (o.isLight) {
       o.intensity /= 683;   // the exporter's photometric units back to Blender's own
-      if (o.isPointLight) { inner = o; innerBase = o.intensity; }
       return;
     }
     if (!o.isMesh) return;
     const name = plain(o);
-    o.castShadow = /^(Claw|Ball)/.test(name);   // the machine's own shadow is baked
-    o.receiveShadow = true;
     const m = o.material;
+    // everything solid casts a shadow: the balls and the claw inside are then shadowed by the body (no
+    // shadow of theirs leaks out through it onto the floor), and the machine throws its own soft shadow
+    o.castShadow = !m.transparent && !/^(Shelf cover|Sign)/.test(name);
+    o.receiveShadow = true;
+    // the studio's reflections, held back on paint and plastic (metal is nothing but its reflections)
+    if (m.envMapIntensity !== undefined) m.envMapIntensity = m.metalness > 0.5 ? 1 : 0.65;
+    if (/^Button cap/.test(m.name)) { o.material = m.clone(); o.material.emissive.set(0xffc83d); o.material.emissiveIntensity = 0; caps.push(o.material); return; }
+    if (/^Slot glow/.test(m.name)) { m.emissive.set(0xffc83d); m.emissiveIntensity = 0; if (!slotGlow.includes(m)) slotGlow.push(m); return; }
     if (m.emissive && m.emissiveIntensity > 0 && m.emissive.getHex() !== 0) glows.push({ m, base: m.emissiveIntensity });
     if (/Glass/.test(name)) m.depthWrite = false;
+    // the shelf's frosted plastic: really frosted (it blurs what is behind it)
+    if (name === 'Shelf cover') o.material = new THREE.MeshPhysicalMaterial({ color: 0xe8e4da, roughness: 0.55, transmission: 0.85, thickness: 0.004, ior: 1.45 });
   });
   machine.add(model);
   machine.updateMatrixWorld(true);
+  caps.sort(() => 0);
+  inner = byName(model, 'Inner light');
+  if (inner && !inner.isLight) inner = inner.children.find((c) => c.isLight) || null;
+  if (inner) innerBase = inner.intensity;
 
   const key = byName(model, 'Key light');
-  if (key) {
-    const dir = world(key.target).sub(world(key)).normalize();
-    key.position.copy(new THREE.Vector3(0, 1, 0).addScaledVector(dir, -5));
-    key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
-    Object.assign(key.shadow.camera, { left: -1.4, right: 1.4, top: 1.8, bottom: -1.8, near: 0.5, far: 12 });
-    key.shadow.bias = -0.0004;
-    key.shadow.radius = 6;
+  const keyLight = key && (key.isLight ? key : key.children.find((c) => c.isLight));
+  if (keyLight) {
+    const dir = world(keyLight.target).sub(world(keyLight)).normalize();
+    keyLight.position.copy(new THREE.Vector3(0, 1, 0).addScaledVector(dir, -5));
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    Object.assign(keyLight.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 14 });   // the whole shadow, to its soft end
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.radius = 10;
+    keyLight.shadow.blurSamples = 16;
   }
 
-  // the head's display
+  // the sign
   const letters = byName(model, 'SMILE');
   if (letters) letters.visible = false;
   const anchor = byName(model, 'Sign anchor');
   if (anchor) {
-    signMat = new THREE.MeshBasicMaterial({ map: await signTexture(), transparent: true, toneMapped: false });
+    signMat = new THREE.MeshBasicMaterial({ map: await signTexture(), transparent: true, toneMapped: false, depthWrite: false });
     signMat.color.setScalar(1.25);
-    anchor.add(new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.155), signMat));
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(SIGN_W, SIGN_H), signMat);
+    plate.position.z = 0.0015;
+    anchor.add(plate);
   }
-  const top = byName(model, 'In top');
-  if (top && inner) { const b = new THREE.Box3().setFromObject(top); inner.position.set((b.min.x + b.max.x) / 2, b.min.y - 0.06, (b.min.z + b.max.z) / 2); }
 
   // colliders from the model
-  const centreOf = (list) => list.reduce((a, o) => a.add(new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3())), new THREE.Vector3()).divideScalar(Math.max(1, list.length));
-  const box = allNamed(model, /^In (floor|back|top|left|right)/), glass = byName(model, 'Glass');
+  const centreOf = (list) => boxOf(list).getCenter(new THREE.Vector3());
+  const box = allNamed(model, /^In (floor|back|top|left|right)/).filter((o) => o.isMesh), glass = byName(model, 'Glass');
   const boxMid = centreOf(box);
   box.forEach((o) => boxCollider(o, boxMid));
   if (glass) boxCollider(glass, boxMid);
-  const walls = allNamed(model, /^Chute wall/);
+  floorTop = boxOf(allNamed(model, /^In floor/).filter((o) => o.isMesh)).max.y;
+  const inner3 = boxOf(box);
+  // how far the claw may go: its open prongs reach about 11 cm from its middle
+  Object.assign(limits, { x: inner3.max.x - 0.11, zMin: inner3.min.z + 0.11, zMax: inner3.max.z - 0.1 });
+  const walls = allNamed(model, /^Chute wall/).filter((o) => o.isMesh);
   const shaftMid = centreOf(walls);
   walls.forEach((o) => boxCollider(o, shaftMid));
-  if (walls.length) {
-    shaftBottom = Math.min(...walls.map((o) => new THREE.Box3().setFromObject(o).min.y));
-    // the chute has a bottom (inside the body, out of sight)
-    const b = new CANNON.Body({ mass: 0, material: wallMat, shape: new CANNON.Box(new CANNON.Vec3(0.1, 0.02, 0.1)) });
-    b.position.set(shaftMid.x, shaftBottom - 0.02, shaftMid.z);
-    phys.addBody(b);
-  }
-  const door = allNamed(model, /^Door (floor|back|top|left|right)/);
-  const doorMid = centreOf(door);
-  door.forEach((o) => boxCollider(o, doorMid));
+  const door = allNamed(model, /^Door (floor|back|top|left|right)/).filter((o) => o.isMesh);
+  door.forEach((o) => boxCollider(o, centreOf(door)));   // (they are thick: nothing is thickened)
+  doorBox = boxOf(door);
   const curve = byName(model, 'Door curve');
   if (curve) curveColliders(curve);
-  // the clear guard round the chute's hole
-  allNamed(model, /^Chute guard/).forEach((o) => { if (o.isMesh) boxCollider(o, shaftMid); });
+  // the clear guards round the chute's hole: thin, thickened toward the hole (never into the pile)
+  allNamed(model, /^Chute guard/).forEach((o) => {
+    if (!o.isMesh) return;
+    const g = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+    boxCollider(o, g.clone().multiplyScalar(2).sub(shaftMid).setY(g.y));
+  });
   chute = byName(model, 'Chute');
   spot = byName(model, 'Prize spot');
   slot = byName(model, 'Coin target');
+  joystick = byName(model, 'Joystick pivot');
+  if (walls.length) chuteHalf = (boxOf(walls).max.x - boxOf(walls).min.x) / 2;
 
   // the balls: real bodies
   allNamed(model, /^Ball /).forEach((mesh) => {
+    if (!mesh.isMesh && !mesh.children.length) return;
+    if (mesh.parent && /^Ball /.test(plain(mesh.parent))) return;
     machine.attach(mesh);
-    const body = new CANNON.Body({ mass: 0.12, material: ballMat, shape: new CANNON.Sphere(R), linearDamping: 0.04, angularDamping: 0.12, sleepSpeedLimit: 0.05, sleepTimeLimit: 0.6 });
+    const body = new CANNON.Body({ mass: 0.15, material: ballMat, shape: new CANNON.Sphere(R), linearDamping: 0.04, angularDamping: 0.12, sleepSpeedLimit: 0.05, sleepTimeLimit: 0.6 });
     body.position.copy(v3(mesh.position));
     body.quaternion.set(mesh.quaternion.x, mesh.quaternion.y, mesh.quaternion.z, mesh.quaternion.w);
     phys.addBody(body);
-    balls.push({ mesh, body });
+    balls.push({ mesh, body, home: null });
     if (plain(mesh) === 'Ball cool') prize = balls[balls.length - 1];
   });
 
@@ -269,11 +312,15 @@ new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
     h.attach(hub);
     claw.pivots.forEach((p) => h.attach(p));
     claw.q0 = claw.pivots.map((p) => p.quaternion.clone());
-    claw.h0 = h.position.y;
+    const cb = new THREE.Box3().setFromObject(carriage), hb = new THREE.Box3().setFromObject(hub);
+    claw.top = cb.min.y - g.position.y;                 // the cable leaves the carriage here
+    claw.hubHalf = (hb.max.y - hb.min.y) / 2;
+    claw.h0 = h.position.y;                             // waiting: the short cable from Blender
+    claw.travel = claw.top - 0.012 - claw.hubHalf;      // travelling: drawn up, clear of the pile
     claw.home.copy(g.position);
     if (claw.rail) machine.attach(claw.rail);
     if (cable) cable.visible = false;
-    claw.cable = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 1, 10).translate(0, -0.5, 0), new THREE.MeshStandardMaterial({ color: 0x1c1c1c, roughness: 0.5 }));
+    claw.cable = new THREE.Mesh(new THREE.CylinderGeometry(0.0032, 0.0032, 1, 10).translate(0, -0.5, 0), new THREE.MeshStandardMaterial({ color: 0x2b2b2e, metalness: 0.6, roughness: 0.4 }));
     claw.cable.castShadow = true;
     g.add(claw.cable);
     setupClawBodies();
@@ -285,9 +332,10 @@ new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
   coin.visible = false;
   machine.add(coin);
 
-  if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON };
-  // let the pile settle before it shows
+  if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON, play, limits, camera, view: null };
+  // let the pile settle before it shows; where each ball then lies is its place
   for (let i = 0; i < 600; i++) phys.step(1 / 120);
+  balls.forEach((b) => { b.home = b.body.position.clone(); b.homeQ = b.body.quaternion.clone(); });
   syncBalls();
   fit();
   ready = true;
@@ -295,17 +343,18 @@ new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
 }, undefined, () => label.classList.add('is-on', 'is-flat'));
 
 // ---------- the claw as bodies: a sphere for the hub, small spheres along every prong ----------
-// a prong in its pivot's frame (from the Blender script, turned into this page's axes): A at the
-// pivot, B where it bends, C its tip
-const PRONG = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.04, -0.06, 0), new THREE.Vector3(0.016, -0.118, 0)];
+// a prong in its pivot's frame (the Blender script's A, B, C, turned into this page's axes): A at the
+// pivot, B where the plate folds, C its tip
+const PRONG = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.06, -0.06, 0), new THREE.Vector3(0.03, -0.13, 0)];
+const PLATE = 0.004;   // half the plate's thickness, and a hair
 const SAMPLES = [];
-for (let s = 0; s < 2; s++) for (let i = 1; i <= 4; i++) SAMPLES.push(PRONG[s].clone().lerp(PRONG[s + 1], i / 4));
+for (let s = 0; s < 2; s++) for (let i = 1; i <= 5; i++) SAMPLES.push(PRONG[s].clone().lerp(PRONG[s + 1], i / 5));
 const turnAt = (i, a) => claw.q0[i].clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), a));
 function setupClawBodies() {
   const head = claw.head;
   claw.hub = new CANNON.Body({ type: CANNON.Body.KINEMATIC, shape: new CANNON.Sphere(0.04), material: wallMat });
   phys.addBody(claw.hub);
-  claw.pivots.forEach(() => SAMPLES.forEach(() => { const b = new CANNON.Body({ type: CANNON.Body.KINEMATIC, shape: new CANNON.Sphere(0.009), material: wallMat }); phys.addBody(b); claw.parts.push(b); }));
+  claw.pivots.forEach(() => SAMPLES.forEach(() => { const b = new CANNON.Body({ type: CANNON.Body.KINEMATIC, shape: new CANNON.Sphere(PLATE), material: wallMat }); phys.addBody(b); claw.parts.push(b); }));
   // where a prong's points are, relative to the hub, with the prong turned by `a`
   const pointsAt = (a) => {
     const out = [];
@@ -316,19 +365,33 @@ function setupClawBodies() {
     return out;
   };
   const ballCentre = new THREE.Vector3(0, -HOLD, 0);   // a held ball, in the head's frame
-  const gap = (a) => Math.min(...pointsAt(a).map((q) => q.distanceTo(ballCentre))) - 0.009;
+  const gap = (a) => Math.min(...pointsAt(a).map((q) => q.distanceTo(ballCentre))) - PLATE;
+  // how far the prongs keep from a ball they come down over: a point beside the ball keeps its sideways
+  // distance; a point above it, its height over the ball's top there
+  // (4 mm to spare beside it; 3 mm above it, by the hub, which stops 1 cm over the ball's top)
+  const clear = (a) => Math.min(...pointsAt(a).map((q) => {
+    const r = Math.hypot(q.x, q.z) - PLATE;
+    return r >= R ? r - R - 0.004 : q.y - PLATE - (-HOLD + Math.sqrt(R * R - r * r)) - 0.003;
+  }));
   // which way closes: the turn that brings the prongs nearer a held ball
   claw.sign = gap(0.2) < gap(-0.2) ? 1 : -1;
-  // open: wide enough that the prongs go down round a ball without touching it
+  // open: wide enough that the prongs go down round the ball without touching it
   let a = 0;
-  while (gap(a) < R + 0.02 && Math.abs(a) < 1.2) a -= 0.01 * claw.sign;
-  claw.open = a;
+  while (clear(a) < 0 && Math.abs(a) < 1.2) a -= 0.01 * claw.sign;
+  claw.open = a - 0.12 * claw.sign;   // and a little more, so it reads as open
   // shut: turned in until the prongs just touch the ball, and no further
   let b = a;
-  while (gap(b + 0.005 * claw.sign) > R + 0.002 && Math.abs(b) < 1.2) b += 0.005 * claw.sign;
+  while (gap(b + 0.004 * claw.sign) > R + 0.001 && Math.abs(b) < 1.2) b += 0.004 * claw.sign;
   claw.shut = b;
-  claw.g = claw.open;
-  setGrip(claw.open);
+  // waiting: hanging closed, empty. Letting go: opened, still holding, until every part of a prong that
+  // is under the ball's middle is clear of its side; only then is the ball let fall (it never sinks
+  // onto the tips). Not wider: the chute is close to the side wall
+  claw.idle = 0;
+  const free = (a) => Math.min(...pointsAt(a).filter((q) => q.y < -HOLD).map((q) => Math.hypot(q.x, q.z) - PLATE - R));
+  let f = claw.shut;
+  while (free(f) < 0.004 && Math.abs(f) < 1.2) f -= 0.004 * claw.sign;
+  claw.release = f;
+  setGrip(claw.idle);
   head.updateMatrixWorld(true);
   syncClaw(1 / 60, true);
 }
@@ -344,8 +407,8 @@ function syncClaw(dt, jump = false) {
   if (claw.hub) put(claw.hub, hubPos);
   let k = 0;
   claw.pivots.forEach((p) => SAMPLES.forEach((s) => { put(claw.parts[k++], tmp.copy(s).applyMatrix4(p.matrixWorld)); }));
-  // a held ball goes where the claw goes
-  if (claw.held) put(claw.held.body, tmp.set(0, -HOLD, 0).applyMatrix4(claw.head.matrixWorld));
+  // a held ball goes where the claw goes (where it was caught, in the claw's frame)
+  if (claw.held) put(claw.held.body, tmp.copy(claw.heldAt).applyMatrix4(claw.head.matrixWorld));
 }
 function syncBalls() {
   balls.forEach(({ mesh, body }) => {
@@ -354,19 +417,42 @@ function syncBalls() {
   });
 }
 
-// ---------- the claw's moves ----------
+// ---------- the claw's moves (the joystick leans the way the claw goes) ----------
 const clampX = (x) => Math.max(-limits.x, Math.min(limits.x, x));
 const clampZ = (z) => Math.max(limits.zMin, Math.min(limits.zMax, z));
+const lean = { x: 0, z: 0 };
 const moveTo = (x, z, ms) => {
   const x0 = claw.rig.position.x, z0 = claw.rig.position.z;
+  const d = Math.hypot(x - x0, z - z0) || 1;
+  lean.x = (x - x0) / d;
+  lean.z = (z - z0) / d;
   return tween(ms, (t) => {
     claw.rig.position.x = x0 + (x - x0) * t;
     claw.rig.position.z = z0 + (z - z0) * t;
     if (claw.rail) claw.rail.position.z = claw.rig.position.z;
-  });
+  }).then(() => { lean.x = 0; lean.z = 0; });
 };
 const moveY = (y, ms) => { const y0 = claw.head.position.y; return tween(ms, (t) => { claw.head.position.y = y0 + (y - y0) * t; }); };
 const gripTo = (a, ms) => { const a0 = claw.g; return tween(ms, (t) => setGrip(a0 + (a - a0) * t)); };
+const glowTo = (m, v, ms) => { const v0 = m.emissiveIntensity; return tween(ms, (t) => { m.emissiveIntensity = v0 + (v - v0) * t; }); };
+
+// a ball goes back to its place (shrinks away, comes back there, drops in the last few centimetres)
+async function putBack(b) {
+  if (b.back) return;
+  b.back = true;
+  await tween(260, (t) => b.mesh.scale.setScalar(1 - t), ease.in);
+  b.body.type = CANNON.Body.DYNAMIC;
+  b.body.position.set(b.home.x, b.home.y + 0.03, b.home.z);
+  b.body.quaternion.copy(b.homeQ);
+  b.body.velocity.set(0, 0, 0);
+  b.body.angularVelocity.set(0, 0, 0);
+  b.body.wakeUp();
+  b.chuted = false;
+  syncBalls();
+  await tween(300, (t) => b.mesh.scale.setScalar(t), ease.out);
+  await until(() => b.body.sleepState === CANNON.Body.SLEEPING, 2500);
+  b.back = false;
+}
 
 // ---------- one round ----------
 async function play() {
@@ -375,72 +461,89 @@ async function play() {
   label.classList.remove('is-on');
   document.body.classList.add('is-playing');
   const pb = prize.body;
-  // last round's ball goes back into the machine first: it drops in from above the pile
-  if (pb.position.y < 1.0) {
-    await tween(260, (t) => prize.mesh.scale.setScalar(1 - t), ease.in);
-    pb.type = CANNON.Body.DYNAMIC;
-    pb.position.set(0.04, 1.47, -0.05);
-    pb.velocity.set(0, 0, 0);
-    pb.angularVelocity.set(0, 0, 0);
-    pb.quaternion.set(0, 0, 0, 1);
-    pb.wakeUp();
-    await tween(300, (t) => prize.mesh.scale.setScalar(t), ease.out);
-    await until(() => pb.sleepState === CANNON.Body.SLEEPING, 3000);
-  }
+  // last round's ball goes back on the pile first
+  if (pb.position.distanceTo(prize.home) > 0.04) await putBack(prize);
 
-  // 1. a silver coin flies on a gravity arc into the coin slot, and drops in
+  // 1. a silver coin flies on a gravity arc into the slot, and drops in; the slot lights up
   if (coin && slot) {
     const end = world(slot), q = slot.getWorldQuaternion(new THREE.Quaternion());
-    const out = new THREE.Vector3(0, 0, 1).applyQuaternion(q);   // out of the coin door
+    const out = new THREE.Vector3(0, 0, 1).applyQuaternion(q);   // out of the slot
     const start = end.clone().add(new THREE.Vector3(0.5, 0.35, 0.9));
     const T = 0.9, g = new THREE.Vector3(0, -9.81, 0);
     const v0 = end.clone().sub(start).addScaledVector(g, -0.5 * T * T).divideScalar(T);
     coin.visible = true;
+    slotGlow.forEach((m) => glowTo(m, 0.8, 600));
     await tween(T * 1000, (t) => {
       const s = t * T;
       coin.position.copy(start).addScaledVector(v0, s).addScaledVector(g, 0.5 * s * s);
       coin.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (1 - t) * Math.PI * 6));
     }, ease.lin);
-    await tween(260, (t) => { coin.position.copy(end).addScaledVector(out, -0.07 * t); }, ease.in);   // through the slit
+    await tween(240, (t) => { coin.position.copy(end).addScaledVector(out, -0.07 * t); }, ease.in);   // through the slit
     coin.visible = false;
+    slotGlow.forEach((m) => { m.emissiveIntensity = 3; glowTo(m, 0, 900); });
   }
-  // the sign flashes: the machine wakes
-  if (signMat) await tween(700, (t) => { signMat.color.setScalar(1.25 + 0.7 * Math.abs(Math.sin(t * Math.PI * 3))); }, ease.lin);
+  // 2. the machine wakes: the sign flashes, the buttons light one after the other
+  const flash = signMat ? tween(700, (t) => { signMat.color.setScalar(1.25 + 0.7 * Math.abs(Math.sin(t * Math.PI * 3))); }, ease.lin) : wait(700);
+  for (const m of caps) { glowTo(m, 1.6, 180); await wait(220); }
+  await flash;
   if (signMat) signMat.color.setScalar(1.25);
 
-  // 2. over the ball, down round it, close, lift
+  // 3. cable up, over the ball (wherever it is now), open, down round it, close, lift
+  await moveY(claw.travel, 450);
   const target = world(prize.mesh);
   const x = clampX(target.x), z = clampZ(target.z);
-  await moveTo(x, z, 1200);
+  await Promise.all([moveTo(x, z, 1300), wait(500).then(() => gripTo(claw.open, 600))]);
   await moveY(target.y + HOLD - claw.rig.position.y, 1100);
   await gripTo(claw.shut, 500);
-  const offset = Math.hypot(target.x - x, target.z - z);
-  const caught = offset < 0.03 && Math.abs(world(prize.mesh).y - target.y) < 0.03;
-  if (caught) { claw.held = prize; pb.type = CANNON.Body.KINEMATIC; pb.velocity.set(0, 0, 0); pb.angularVelocity.set(0, 0, 0); }
+  claw.head.updateMatrixWorld(true);
+  claw.heldAt.copy(world(prize.mesh)).applyMatrix4(claw.head.matrixWorld.clone().invert());
+  claw.held = prize;
+  pb.type = CANNON.Body.KINEMATIC;
+  pb.velocity.set(0, 0, 0);
+  pb.angularVelocity.set(0, 0, 0);
+  caps.forEach((m) => { m.emissiveIntensity = 2.4; glowTo(m, 1.6, 400); });
   await wait(200);
-  await moveY(claw.h0, 1200);
-  // 3. back over the chute; let go
-  await moveTo(claw.home.x, claw.home.z, 1200);
+  await moveY(claw.travel, 1200);
+  // 4. back over the chute; let go
+  await moveTo(claw.home.x, claw.home.z, 1300);
   await wait(250);
-  if (claw.held) {
-    claw.held = null;
-    pb.type = CANNON.Body.DYNAMIC;
-    pb.velocity.set(0, 0, 0);
-    pb.wakeUp();
-  }
-  await gripTo(claw.open, 300);
-  // 4. the ball drops down the chute, out of the prize door, down the slope, onto the floor
-  if (caught) {
-    await until(() => pb.position.y < 0.11 && pb.velocity.length() < 0.02, 16000);
-  }
+  await gripTo(claw.release, 220);
+  claw.held = null;
+  pb.type = CANNON.Body.DYNAMIC;
+  pb.velocity.set(0, 0, 0);
+  pb.wakeUp();
+  // 5. the ball drops down the chute, through the prize door, onto the floor
+  caps.forEach((m) => glowTo(m, 0, 600));
+  await settleOut(pb);
+  moveY(claw.h0, 700);
+  gripTo(claw.idle, 700);
   busy = false;
   document.body.classList.remove('is-playing');
   if (touch || over) label.classList.add('is-on');
 }
+// wait for the prize to come out and stop; if it ever stalls on the way (it should not), give it the
+// push a real machine's chute would
+async function settleOut(pb) {
+  const t0 = performance.now();
+  let still = 0;
+  await until(() => {
+    const p = pb.position, v = pb.velocity.length();
+    if (p.y < R + 0.03 && v < 0.02) return true;
+    still = v < 0.03 ? still + 1 : 0;
+    if (still > 90) {
+      still = 0;
+      if (p.y > floorTop - 0.02) { p.set(chute.getWorldPosition(tmp).x, floorTop - R - 0.05, tmp.z); pb.velocity.set(0, -0.5, 0); }
+      else pb.velocity.set(0, 0.2, 0.9);   // in the door: out it goes
+      pb.wakeUp();
+    }
+    return performance.now() - t0 > 20000;
+  }, 21000);
+}
 
 // ---------- framing ----------
-const look = new THREE.Vector3(0, 0.95, 0.1);
-let base = { r: 4.4, h: 1.2 };
+const look = new THREE.Vector3(0, 0.9, 0.05);
+let base = { r: 5.5 };
+const WIN_MID = 1.21;   // the camera's height: the window's middle
 function fit() {
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h);
@@ -448,9 +551,9 @@ function fit() {
   bloom.setSize(w, h);
   camera.aspect = w / h;
   const vfov = THREE.MathUtils.degToRad(camera.fov);
-  const byH = 2.45 / (2 * Math.tan(vfov / 2) * 0.82);
-  const byW = 1.3 / (2 * Math.tan(vfov / 2) * camera.aspect * 0.8);
-  base = { r: Math.max(byH, byW), h: 1.2 };
+  const byH = 2.0 / (2 * Math.tan(vfov / 2) * 0.84);                    // the machine is 1.80 tall
+  const byW = 1.05 / (2 * Math.tan(vfov / 2) * camera.aspect * 0.8);    // the desk is 0.89 wide
+  base = { r: Math.max(byH, byW) };
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', fit);
@@ -476,11 +579,11 @@ const setOver = (v) => {
 label.addEventListener('click', (e) => { e.preventDefault(); play(); });
 stage.addEventListener('click', () => { if (over || touch) play(); });
 
-// COIN ME sits just right of the head (under the machine on a narrow screen)
+// COIN ME sits just right of the hood (under the machine on a narrow screen)
 const anchorPt = new THREE.Vector3();
 const place = () => {
   const narrow = stage.clientWidth < 720;
-  anchorPt.set(narrow ? 0 : 0.5, narrow ? 0.02 : 1.72, narrow ? 0.9 : 0).project(camera);
+  anchorPt.set(narrow ? 0 : 0.52, narrow ? 0.02 : 1.7, narrow ? 0.7 : 0).project(camera);
   label.style.left = `${((anchorPt.x + 1) / 2) * stage.clientWidth}px`;
   label.style.top = `${((1 - anchorPt.y) / 2) * stage.clientHeight}px`;
   label.classList.toggle('is-narrow', narrow);
@@ -502,42 +605,44 @@ renderer.setAnimationLoop(() => {
     claw.head.rotation.z = busy ? claw.head.rotation.z * 0.9 : Math.sin(t * 1.3) * 0.02;
     syncClaw(dt);
     phys.step(1 / 120, dt, 8);
+    const c = chute && world(chute), s = spot && world(spot);
     balls.forEach((b) => {
       const p = b.body.position;
-      // down the chute: at its bottom, inside the body, the ball comes in above the prize door's curve
-      if (spot && chute && p.y < shaftBottom + R + 0.02 && p.y > 0.6) {
-        const s = world(spot);
-        p.set(s.x, s.y, s.z);
-        b.body.velocity.set(0, -0.3, 0);
+      // down the chute: out of sight, the padded chute takes the speed out of the fall
+      if (c && s && !b.chuted && Math.abs(p.x - c.x) < chuteHalf && Math.abs(p.z - c.z) < chuteHalf && p.y < s.y && p.y > s.y - 0.1) {
+        b.chuted = true;
+        b.body.velocity.set(0, -0.4, 0);
         b.body.angularVelocity.set(0, 0, 0);
       }
-      // how it slows: settles in the pile, rolls freely down the curve and out, slows on the floor
-      const [lin, ang] = p.y > 1.1 ? [0.2, 0.45] : p.y > 0.11 ? [0.02, 0.05] : [0.45, 0.6];
+      if (p.y > floorTop) b.chuted = false;
+      // how it slows: settles in the pile, rolls out of the door on its felt, slows on the floor
+      const inDoor = doorBox && doorBox.containsPoint(tmp.set(p.x, p.y, p.z));
+      const [lin, ang] = p.y > floorTop - 0.02 ? [0.2, 0.45] : inDoor ? [0.35, 0.4] : p.y < R + 0.03 ? [0.75, 0.8] : [0.02, 0.05];
       b.body.linearDamping = lin;
       b.body.angularDamping = ang;
-      // a ball that is not this round's prize and ends up out on the floor goes back into the machine
-      if (b !== prize && p.y < 0.11 && !b.back) {
-        b.back = true;
-        tween(300, (k) => b.mesh.scale.setScalar(1 - k), ease.in).then(() => {
-          p.set(0.05 + (Math.random() - 0.5) * 0.12, 1.47, -0.08 + (Math.random() - 0.5) * 0.1);
-          b.body.velocity.set(0, 0, 0);
-          b.body.angularVelocity.set(0, 0, 0);
-          b.body.wakeUp();
-          return tween(300, (k) => b.mesh.scale.setScalar(k), ease.out);
-        }).then(() => { b.back = false; });
-      }
+      // a ball that is not this round's prize and ends up outside the box goes back to its place
+      if (b !== prize && p.y < floorTop - 0.05 && !b.back) putBack(b);
     });
     syncBalls();
     if (claw.cable) {
-      claw.cable.position.y = -0.015;
-      claw.cable.scale.y = Math.max(0.01, -0.015 - (claw.head.position.y + 0.025));
+      claw.cable.position.y = claw.top;
+      claw.cable.scale.y = Math.max(0.005, claw.top - (claw.head.position.y + claw.hubHalf));
     }
+    // the joystick leans the way the claw is going, and springs back
+    if (joystick) {
+      joystick.rotation.z += (-lean.x * 0.32 - joystick.rotation.z) * 0.12;
+      joystick.rotation.x += (lean.z * 0.32 - joystick.rotation.x) * 0.12;
+    }
+    // COIN ME waiting: the slot breathes when the mouse is on the machine
+    if (!busy) slotGlow.forEach((m) => { m.emissiveIntensity += ((over ? 0.5 + 0.35 * Math.sin(t * 4) : 0) - m.emissiveIntensity) * 0.15; });
   }
   cur.x += (aim.x - cur.x) * 0.05;
   cur.y += (aim.y - cur.y) * 0.05;
-  const turn = 0.32 + cur.x * 0.12;
-  camera.position.set(Math.sin(turn) * base.r, base.h + 0.3 + cur.y * 0.18, Math.cos(turn) * base.r);
+  const turn = 0.12 + cur.x * 0.12;
+  camera.position.set(Math.sin(turn) * base.r, WIN_MID + cur.y * 0.18, Math.cos(turn) * base.r);
   camera.lookAt(look);
+  const dv = window.__claw && window.__claw.view;   // ?debug: look from anywhere
+  if (dv) { camera.position.fromArray(dv.pos); camera.lookAt(new THREE.Vector3().fromArray(dv.look)); }
   ray.setFromCamera(ndc, camera);
   setOver(ready && ray.intersectObject(machine, true).length > 0);
   const k = over && !busy ? 1.5 : 1;
