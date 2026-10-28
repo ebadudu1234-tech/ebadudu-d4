@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The claw machine of Zihe Wang, Graphic Designer, full of smiles. Hover it, then see the work.">
+<meta name="description" content="The claw machine of Zihe Wang, Graphic Designer, full of smiles. Put a coin in and win one.">
 <meta name="theme-color" content="#ffffff">
 <title>Play Area — Zihe Wang, Graphic Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,8 @@
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
 } }
 </script>
 </head>
@@ -34,12 +35,13 @@
 <!-- PLAY AREA: a claw machine full of smiley balls, modelled in Blender (tools/blender/claw_machine.py →
      assets/3d/claw-machine.glb) and shown with three.js on a plain white floor, lit like the "SMILE"
      reference: a soft key light from above, a fill, the yellow box glowing from inside, the sign lit.
-     The camera follows the mouse a little; the claw sways. On the machine, SEE MY WORK pops up; a
-     click (or a tap) goes to WORK. -->
+     The camera follows the mouse a little; the claw sways. On the machine, COIN ME pops up; a click
+     (or a tap) drops a silver coin in the slot and the claw fetches a ball out of the prize door.
+     The page stays here. -->
 <main class="play-3d" id="play">
   <h1 class="sr-only" data-i18n="nav.play">PLAY AREA</h1>
   <div class="stage" id="stage" aria-hidden="true"></div>
-  <a class="see-work" id="see-work" href="work.html"><span data-i18n="play.see">SEE MY WORK</span> →</a>
+  <button class="see-work" id="see-work" type="button"><span data-i18n="play.coin">COIN ME</span></button>
 </main>
 
 <!-- shared on every page: the lid between pages, the grid guides (press G) -->

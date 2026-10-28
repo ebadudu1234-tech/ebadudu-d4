@@ -514,16 +514,21 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 
 /* ============ PLAY AREA: the claw machine in 3D ============
    One screen, white, the machine standing on the floor (three.js draws it, play.js). The only words
-   are SEE MY WORK, which pop up beside the machine when the mouse is on it. */
+   are COIN ME, which pop up beside the machine when the mouse is on it; the page never leaves. */
 body.is-play { height: 100vh; height: 100svh; overflow: hidden; }
 body.is-over-machine { cursor: pointer; }
 .play-3d { position: fixed; inset: 0; background: var(--bg); }
 .stage { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
 .stage.is-ready { opacity: 1; }
 .stage canvas { display: block; width: 100%; height: 100%; }
-/* SEE MY WORK: in Sticky, popping up beside the sign with a little bounce */
+/* COIN ME: a button in Sticky, popping up beside the head with a little bounce */
 .see-work {
   position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
   left: 0;
   top: 0;
   z-index: 2;
