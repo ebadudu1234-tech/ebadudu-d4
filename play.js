@@ -529,7 +529,7 @@ async function settleOut(pb) {
   let still = 0;
   await until(() => {
     const p = pb.position, v = pb.velocity.length();
-    if (p.y < R + 0.03 && v < 0.02) return true;
+    if (p.y < R + 0.03 && v < 0.08) return true;   // out and as good as still: the round is over
     still = v < 0.03 ? still + 1 : 0;
     if (still > 90) {
       still = 0;
@@ -612,13 +612,13 @@ renderer.setAnimationLoop(() => {
       // down the chute: out of sight, the padded chute takes the speed out of the fall
       if (c && s && !b.chuted && Math.abs(p.x - c.x) < chuteHalf && Math.abs(p.z - c.z) < chuteHalf && p.y < s.y && p.y > s.y - 0.1) {
         b.chuted = true;
-        b.body.velocity.set(0, -0.4, 0);
+        b.body.velocity.set(0, -0.9, 0);
         b.body.angularVelocity.set(0, 0, 0);
       }
       if (p.y > floorTop) b.chuted = false;
       // how it slows: settles in the pile, rolls out of the door on its felt, slows on the floor
       const inDoor = doorBox && doorBox.containsPoint(tmp.set(p.x, p.y, p.z));
-      const [lin, ang] = p.y > floorTop - 0.02 ? [0.2, 0.45] : inDoor ? [0.35, 0.4] : p.y < R + 0.03 ? [0.75, 0.8] : [0.02, 0.05];
+      const [lin, ang] = p.y > floorTop - 0.02 ? [0.2, 0.45] : inDoor ? [0.35, 0.4] : p.y < R + 0.03 ? [0.93, 0.95] : [0.02, 0.05];
       b.body.linearDamping = lin;
       b.body.angularDamping = ang;
       // a ball that is not this round's prize and ends up outside the box goes back to its place
