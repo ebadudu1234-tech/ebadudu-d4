@@ -149,7 +149,7 @@ const ease = {
   in: (t) => t * t,
   lin: (t) => t,
 };
-const PACE = 0.6;   // every timed move runs at this share of its written time (the round goes briskly)
+const PACE = 0.47;  // every timed move runs at this share of its written time (the round goes briskly)
 const tween = (ms, fn, e = ease.inOut) => new Promise((res) => tweens.add({ t0: performance.now(), ms: ms * PACE, fn, e, res }));
 const wait = (ms) => tween(ms, () => {});
 const until = (test, maxMs = 15000) => new Promise((res) => { const t0 = performance.now(); const f = () => (test() || performance.now() - t0 > maxMs ? res() : requestAnimationFrame(f)); f(); });
