@@ -149,7 +149,8 @@ const ease = {
   in: (t) => t * t,
   lin: (t) => t,
 };
-const tween = (ms, fn, e = ease.inOut) => new Promise((res) => tweens.add({ t0: performance.now(), ms, fn, e, res }));
+const PACE = 0.6;   // every timed move runs at this share of its written time (the round goes briskly)
+const tween = (ms, fn, e = ease.inOut) => new Promise((res) => tweens.add({ t0: performance.now(), ms: ms * PACE, fn, e, res }));
 const wait = (ms) => tween(ms, () => {});
 const until = (test, maxMs = 15000) => new Promise((res) => { const t0 = performance.now(); const f = () => (test() || performance.now() - t0 > maxMs ? res() : requestAnimationFrame(f)); f(); });
 
@@ -469,11 +470,11 @@ async function play() {
     const end = world(slot), q = slot.getWorldQuaternion(new THREE.Quaternion());
     const out = new THREE.Vector3(0, 0, 1).applyQuaternion(q);   // out of the slot
     const start = end.clone().add(new THREE.Vector3(0.5, 0.35, 0.9));
-    const T = 0.9, g = new THREE.Vector3(0, -9.81, 0);
+    const T = 0.6, g = new THREE.Vector3(0, -9.81, 0);   // a real gravity arc, 0.6 s long
     const v0 = end.clone().sub(start).addScaledVector(g, -0.5 * T * T).divideScalar(T);
     coin.visible = true;
     slotGlow.forEach((m) => glowTo(m, 0.8, 600));
-    await tween(T * 1000, (t) => {
+    await tween((T * 1000) / PACE, (t) => {
       const s = t * T;
       coin.position.copy(start).addScaledVector(v0, s).addScaledVector(g, 0.5 * s * s);
       coin.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (1 - t) * Math.PI * 6));

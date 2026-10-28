@@ -408,6 +408,17 @@ W, D = 0.80, 0.62
 FRONT = -D / 2                       # the body's front face (y)
 BODY_T = 1.60                        # the body's top; the hood sits on it, up to 1.80
 body = extrude('Body', rrect(W, D, 0.025, n=6), 'z', 0.0, BODY_T, M['body'], bevel_w=0.008)
+# the lower body: as wide as the control desk and flush with its front, from the floor up to under the
+# desk (so the desk does not jut out on its own); the prize door and the coin plate sit on its front.
+# Above the desk the body stays as it is
+DESK_T, DESK_H = 0.82, 0.07
+DESK_B = DESK_T - DESK_H
+CHIN_Y = FRONT - 0.06                # where the chin meets the desk
+FIL = 0.03
+DESK_W, DESK_Y0, DESK_Y1 = 0.89, CHIN_Y - FIL - 0.115, FRONT + 0.01
+LF = DESK_Y0                         # the lower body's front face (y)
+cut(body, span('body-foot', (-0.6, 0.6), (-0.6, 0.6), (-0.1, DESK_B + 0.002), None))
+base = extrude('Base', rrect(DESK_W, -FRONT - LF, 0.03, cy=(LF - FRONT) / 2), 'z', 0.0, DESK_B + 0.004, M['body'], bevel_w=0.008)
 
 # the window and the box behind it
 WIN_W, WIN_H, WIN_R = 0.61, 0.53, 0.06
@@ -418,18 +429,20 @@ cut(body, extrude('window-cut', rrect(WIN_W, WIN_H, WIN_R, cy=WIN_Z), 'y', FRONT
 cut(body, box('cavity', (IN_X * 2, IN_Y1 - IN_Y0, IN_T - IN_B), (0, (IN_Y0 + IN_Y1) / 2, (IN_B + IN_T) / 2), None, bevel_w=0.02))
 
 # the prize door: left of the middle, right under the chute, its top 5 cm under the desk
+# (the door's back stays under the chute; its opening is on the lower body's front, LF)
 DOOR_X, DOOR_W, DOOR_B, DOOR_T, DOOR_D = -0.12, 0.40, 0.41, 0.70, 0.26
 back_y = FRONT + DOOR_D
-cut(body, extrude('door-cut', rrect(DOOR_W + 0.004, DOOR_T - DOOR_B + 0.004, 0.042, cx=DOOR_X, cy=(DOOR_B + DOOR_T) / 2), 'y', FRONT - 0.05, FRONT + 0.03, None))
+cut(base, extrude('door-cut', rrect(DOOR_W + 0.004, DOOR_T - DOOR_B + 0.004, 0.042, cx=DOOR_X, cy=(DOOR_B + DOOR_T) / 2), 'y', LF - 0.05, LF + 0.03, None))
 # (cut half a wall bigger all round than the hollow: the cut's faces then lie inside the door's thick walls,
 # never on their visible faces, so nothing flickers)
-cut(body, span('hollow-cut', (DOOR_X - DOOR_W / 2 - 0.015, DOOR_X + DOOR_W / 2 + 0.015), (FRONT + 0.02, back_y + 0.015), (DOOR_B - 0.015, DOOR_T + 0.015), None))
+cut(base, span('hollow-cut', (DOOR_X - DOOR_W / 2 - 0.015, DOOR_X + DOOR_W / 2 + 0.015), (LF + 0.02, back_y + 0.015), (DOOR_B - 0.015, DOOR_T + 0.015), None))
 
 # the chute: a hole at the front left of the box floor and a dark shaft that runs straight down into
 # the prize door's hollow (the ball falls from the claw into the hole, down the shaft, into the door)
 CH_S = 0.21
 CH_X, CH_Y = -0.19, back_y - CH_S / 2         # the shaft's back wall in line with the door's back
 HX0, HX1, HY0, HY1 = CH_X - CH_S / 2, CH_X + CH_S / 2, CH_Y - CH_S / 2, CH_Y + CH_S / 2
+cut(base, span('shaft-cut-base', (HX0, HX1), (HY0, HY1), (DOOR_T - 0.01, DESK_B + 0.02), None))   # through the lower body's top too
 cut(body, span('shaft-cut', (HX0, HX1), (HY0, HY1), (DOOR_T - 0.01, IN_B + 0.02), None))
 
 # the display shelf under the ledge: a slot of a window, a shallow dark space behind it
@@ -440,7 +453,7 @@ cut(body, span('shelf-space', (-SH_W / 2, SH_W / 2), (FRONT + 0.005, FRONT + 0.1
 # the coin slot: one upright slit, through a small chrome plate and into a pocket in the body
 CP_X, CP_Z = 0.22, 0.555
 SLOT_Z, SLOT_H, SLOT_W = 0.565, 0.07, 0.009
-cut(body, span('slot-pocket', (CP_X - 0.007, CP_X + 0.007), (FRONT - 0.05, FRONT + 0.09), (SLOT_Z - 0.04, SLOT_Z + 0.04), None))
+cut(base, span('slot-pocket', (CP_X - 0.007, CP_X + 0.007), (LF - 0.05, LF + 0.09), (SLOT_Z - 0.04, SLOT_Z + 0.04), None))
 
 # ---------- the box's walls: every wall its own piece (named "In …"), the page makes colliders of them ----------
 def inside(o):
@@ -548,17 +561,12 @@ cut(shelf, span('shelf-hollow', (-SH_W / 2 + 0.006, SH_W / 2 - 0.006), (FRONT - 
 extrude('Shelf cover', rrect(SH_W, SH_T - SH_B, 0.004, cy=(SH_B + SH_T) / 2), 'y', FRONT + 0.006, FRONT + 0.009, M['cover'])
 
 # ---------- the white chin: from under the window, leaning out to the desk, a big round into it ----------
-DESK_T, DESK_H = 0.82, 0.07
-DESK_B = DESK_T - DESK_H
-CHIN_Y = FRONT - 0.06                # where the chin meets the desk
-FIL = 0.03
 chin = [(FRONT + 0.01, DESK_T - 0.004), (CHIN_Y - FIL, DESK_T - 0.004)]
 chin += [(CHIN_Y - FIL + FIL * math.cos(t), DESK_T + FIL + FIL * math.sin(t)) for t in (math.radians(-90 + 90 * i / 8) for i in range(9))]
 chin += [(FRONT, WIN_B + 0.006), (FRONT + 0.01, WIN_B + 0.006)]
 prism('Chin', chin, -W / 2, W / 2, M['body'], bevel_w=0.006)
 
 # ---------- the control desk: flat, wider than the body, a yellow top, a steel band round it ----------
-DESK_W, DESK_Y0, DESK_Y1 = 0.89, CHIN_Y - FIL - 0.115, FRONT + 0.01
 DESK_YC, DESK_D = (DESK_Y0 + DESK_Y1) / 2, DESK_Y1 - DESK_Y0
 extrude('Deck', rrect(DESK_W, DESK_D, 0.03, cy=DESK_YC), 'z', DESK_B + 0.004, DESK_T, M['deck'], bevel_w=0.004)
 band = extrude('Deck band', rrect(DESK_W + 0.02, DESK_D + 0.02, 0.04, cy=DESK_YC), 'z', DESK_B, DESK_T + 0.003, M['worn'], bevel_w=0.003, segs=2)
@@ -587,10 +595,10 @@ def door_wall(name, x, y, z):
 DX0, DX1 = DOOR_X - DOOR_W / 2, DOOR_X + DOOR_W / 2
 T3 = 0.03     # the walls are 3 cm thick, on their solid side, so the page's colliders are exactly them
 door_wall('Door back', (DX0 - T3, DX1 + T3), (back_y, back_y + T3), (DOOR_B - T3, DOOR_T + T3))
-door_wall('Door left', (DX0 - T3, DX0), (FRONT + 0.005, back_y), (DOOR_B - T3, DOOR_T + T3))
-door_wall('Door right', (DX1, DX1 + T3), (FRONT + 0.005, back_y), (DOOR_B - T3, DOOR_T + T3))
+door_wall('Door left', (DX0 - T3, DX0), (LF + 0.005, back_y), (DOOR_B - T3, DOOR_T + T3))
+door_wall('Door right', (DX1, DX1 + T3), (LF + 0.005, back_y), (DOOR_B - T3, DOOR_T + T3))
 # the ceiling, round the chute's opening
-door_wall('Door top front', (DX0, DX1), (FRONT + 0.005, HY0), (DOOR_T, DOOR_T + T3))
+door_wall('Door top front', (DX0, DX1), (LF + 0.005, HY0), (DOOR_T, DOOR_T + T3))
 door_wall('Door top right', (HX1, DX1), (HY0, back_y), (DOOR_T, DOOR_T + T3))
 door_wall('Door top left', (DX0, HX0), (HY0, back_y), (DOOR_T, DOOR_T + T3))
 # at the back, a quarter-circle curve from the back wall down to the floor: the ball that drops in
@@ -604,17 +612,17 @@ world_uv(curve, DX0, DX1, DOOR_B, DOOR_T + 0.5)
 curve['curve'] = [c for p in ARC for c in p]
 curve['width'] = DOOR_W
 # the floor in front of the curve, out to the opening, falling 2° to the front
-fl_back, fl_front = acy, FRONT + 0.005
+fl_back, fl_front = acy, LF + 0.005
 door_wall('Door floor', (DX0, DX1), (fl_front, fl_back + 0.01), (DOOR_B - T3, DOOR_B)).rotation_euler = (math.radians(2), 0, 0)
-ring('Prize door frame', DOOR_W, DOOR_T - DOOR_B, 0.04, 0.02, DOOR_X, (DOOR_B + DOOR_T) / 2, FRONT - 0.012, FRONT + 0.004, M['worn'])
+ring('Prize door frame', DOOR_W, DOOR_T - DOOR_B, 0.04, 0.02, DOOR_X, (DOOR_B + DOOR_T) / 2, LF - 0.012, LF + 0.004, M['worn'])
 
 # ---------- the coin plate: small, rounded, chrome, one upright slot (a real opening) ----------
-plate = extrude('Coin plate', rrect(0.10, 0.15, 0.02, cx=CP_X, cy=CP_Z), 'y', FRONT - 0.012, FRONT + 0.002, M['chrome'], bevel_w=0.003, segs=2)
-cut(plate, span('slit-cut', (CP_X - SLOT_W / 2, CP_X + SLOT_W / 2), (FRONT - 0.05, FRONT + 0.05), (SLOT_Z - SLOT_H / 2, SLOT_Z + SLOT_H / 2), None))
-span('Coin slit', (CP_X - 0.02, CP_X + 0.02), (FRONT + 0.085, FRONT + 0.095), (SLOT_Z - 0.045, SLOT_Z + 0.045), M['dark'])
+plate = extrude('Coin plate', rrect(0.10, 0.15, 0.02, cx=CP_X, cy=CP_Z), 'y', LF - 0.012, LF + 0.002, M['chrome'], bevel_w=0.003, segs=2)
+cut(plate, span('slit-cut', (CP_X - SLOT_W / 2, CP_X + SLOT_W / 2), (LF - 0.05, LF + 0.05), (SLOT_Z - SLOT_H / 2, SLOT_Z + SLOT_H / 2), None))
+span('Coin slit', (CP_X - 0.02, CP_X + 0.02), (LF + 0.085, LF + 0.095), (SLOT_Z - 0.045, SLOT_Z + 0.045), M['dark'])
 # a yellow strip on the slot's inner side (the page lights it)
-span('Slot glow', (CP_X + SLOT_W / 2 - 0.0022, CP_X + SLOT_W / 2), (FRONT - 0.01, FRONT + 0.02), (SLOT_Z - SLOT_H / 2 + 0.004, SLOT_Z + SLOT_H / 2 - 0.004), M['slot'])
-empty('Coin target', (CP_X, FRONT - 0.013, SLOT_Z))
+span('Slot glow', (CP_X + SLOT_W / 2 - 0.0022, CP_X + SLOT_W / 2), (LF - 0.01, LF + 0.02), (SLOT_Z - SLOT_H / 2 + 0.004, SLOT_Z + SLOT_H / 2 - 0.004), M['slot'])
+empty('Coin target', (CP_X, LF - 0.013, SLOT_Z))
 
 # ---------- the claw: a thin rail on the ceiling, a small white carriage, a short cable, a hex hub,
 # three folded chrome prongs ----------
