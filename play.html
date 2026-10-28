@@ -3,17 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The toy aisle of Zihe Wang, Graphic Designer: every work packed as a toy. Take one down, read the back, open the work.">
+<meta name="description" content="The claw machine of Zihe Wang, Graphic Designer, full of smiles. Hover it, then see the work.">
 <meta name="theme-color" content="#ffffff">
 <title>Play Area — Zihe Wang, Graphic Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono&family=Metrophobic&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/sticky.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/3d/claw-machine.glb" as="fetch" type="model/gltf-binary" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
 </head>
 <body data-page="play" class="is-play">
-<a class="skip-link" href="#wall" data-i18n="skip.content">Skip to content</a>
+<a class="skip-link" href="work.html" data-i18n="skip.work">Skip to the work</a>
 
 <nav class="nav" aria-label="Main" data-i18n-label="nav.main">
   <a class="logo" href="work.html" aria-label="Zihe Wang, Graphic Designer, back to the work" data-i18n-label="nav.logo"><img src="assets/logo-zihe-wang.png" width="2730" height="517" alt=""><span class="logo-title" data-i18n="nav.title">Graphic Designer</span></a>
@@ -24,13 +31,15 @@
   </ul>
 </nav>
 
-<!-- PLAY AREA: the toy aisle. Every work is packed like a toy in a pack, a plain card in its own colour,
-     two to each of the four columns, with no lines, as quiet as the other pages. The mouse moving
-     through sets them swinging. A click takes one down: it comes forward and turns over to its back
-     (number, year, discipline, the first lines about the work, its tags), with OPEN THE WORK →; PUT IT BACK (or Esc, or a click beside it) hangs it up again. -->
-<main class="g play aisle" id="aisle">
+<!-- PLAY AREA: a claw machine full of smiley balls, modelled in Blender (tools/blender/claw_machine.py →
+     assets/3d/claw-machine.glb) and shown with three.js on a plain white floor, lit like the "SMILE"
+     reference: a soft key light from above, a fill, the yellow box glowing from inside, the sign lit.
+     The camera follows the mouse a little; the claw sways. On the machine, SEE MY WORK pops up; a
+     click (or a tap) goes to WORK. -->
+<main class="play-3d" id="play">
   <h1 class="sr-only" data-i18n="nav.play">PLAY AREA</h1>
-  <ul class="wall" id="wall" aria-label="Every work, packed as a toy" data-i18n-label="play.wall"></ul>
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <a class="see-work" id="see-work" href="work.html"><span data-i18n="play.see">SEE MY WORK</span> →</a>
 </main>
 
 <!-- shared on every page: the lid between pages, the grid guides (press G) -->
@@ -41,6 +50,6 @@
 <script src="data.js"></script>
 <script src="i18n.js"></script>
 <script src="main.js"></script>
-<script src="play.js"></script>
+<script type="module" src="play.js"></script>
 </body>
 </html>

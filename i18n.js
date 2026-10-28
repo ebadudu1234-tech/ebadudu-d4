@@ -34,9 +34,7 @@ const ZH = {
     'home.skip': '跳过开场 →',
     'home.energy': '% 玩具能量',
 
-    'play.wall': '每个作品都包装成一个玩具',
-    'play.open': '打开作品 →',
-    'play.back': '挂回去',
+    'play.see': '看我的作品',
 
     'work.hi': '哈喽喽喽喽，',
     'work.name': '我是 Zihe Wang',
@@ -67,7 +65,7 @@ const ZH = {
     work: ['作品 — Zihe Wang，平面设计师', '平面设计师 Zihe Wang 2023 到 2026 年的作品：六个作品大图展示，或者把 20 个作品全部列成表。'],
     about: ['关于我 — Zihe Wang，平面设计师', '关于 Zihe Wang，一个靠玩具能量运转的平面设计师。邮箱：ebadudu1234@gmail.com'],
     project: ['作品 — Zihe Wang，平面设计师', '平面设计师 Zihe Wang 的一个作品。'],
-    play: ['游乐区 — Zihe Wang，平面设计师', '平面设计师 Zihe Wang 的玩具货架：每个作品都包装成玩具挂着，取下来看看背面，再打开作品。'],
+    play: ['游乐区 — Zihe Wang，平面设计师', '平面设计师 Zihe Wang 的抓娃娃机，里面装满了笑脸。把鼠标放上去，去看作品。'],
   },
 
   tags: {

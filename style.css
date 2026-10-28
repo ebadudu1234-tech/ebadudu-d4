@@ -512,63 +512,39 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .ab-toys { position: absolute; inset: 0; z-index: 2; }
 .ab-toy { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; user-select: none; will-change: transform; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .35)); }
 
-/* ============ PLAY AREA: the toy aisle ============
-   As quiet as the other pages: white, the four columns, no lines. Every work is a plain card in its
-   own colour (--c) with a hanging hole and its small object in a clear bubble, two cards to a grid
-   column; its name and number under it like the captions on WORK. The play is in the movement:
-   the cards swing on their holes, and one taken down turns over to show its back. */
-.aisle { padding-top: var(--top); padding-bottom: calc(var(--m) * 2); row-gap: max(28px, calc(48 * var(--u))); }
-.wall { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--g); row-gap: max(32px, calc(56 * var(--u))); margin: 0; padding: 0; list-style: none; }
-.pack { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
-.pack.is-out .pack-face { visibility: hidden; }
-/* the card: it hangs from its hole and swings about it (--a, set by play.js) */
-.pack-face {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 4;
-  min-height: 0;
-  padding: 22% 12% 12%;
-  border-radius: var(--photo-radius);
-  background: var(--c, var(--block));
-  box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 8px 22px rgba(14, 14, 14, .09);   /* a faint shadow behind every card */
-  transform: rotate(var(--a, 0rad));
-  transform-origin: 50% 7%;
-  transition: scale .45s var(--ease-spring), box-shadow .3s;
+/* ============ PLAY AREA: the claw machine in 3D ============
+   One screen, white, the machine standing on the floor (three.js draws it, play.js). The only words
+   are SEE MY WORK, which pop up beside the machine when the mouse is on it. */
+body.is-play { height: 100vh; height: 100svh; overflow: hidden; }
+body.is-over-machine { cursor: pointer; }
+.play-3d { position: fixed; inset: 0; background: var(--bg); }
+.stage { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
+.stage.is-ready { opacity: 1; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+/* SEE MY WORK: in Sticky, popping up beside the sign with a little bounce */
+.see-work {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: clamp(28px, calc(46 * var(--u)), 46px);
+  line-height: 1;
+  white-space: nowrap;
+  translate: 0 -50%;
+  rotate: -4deg;
+  scale: .4;
+  opacity: 0;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: scale .55s var(--ease-spring), opacity .2s, rotate .55s var(--ease-spring);
 }
-.pack:hover .pack-face, .pack:focus-visible .pack-face { scale: 1.04; box-shadow: var(--shadow); }
-.pack:focus-visible { outline: none; }
-.pack:focus-visible .pack-face { outline: 3px solid var(--accent); outline-offset: 3px; }
-/* the hanging hole: a white slot near the top */
-.pack-hole { position: absolute; top: 5%; left: 50%; width: 28%; height: 5.5%; border-radius: 99px; background: var(--bg); translate: -50% 0; }
-/* the clear bubble: a soft white window with a little glare; the toy inside */
-.pack-bubble { position: relative; width: 100%; height: 100%; min-height: 0; border-radius: 26% 26% 18% 18% / 22% 22% 14% 14%; background: rgba(255, 255, 255, .28); }
-.pack-bubble::after { content: ''; position: absolute; top: 9%; left: 12%; width: 9%; height: 28%; border-radius: 99px; background: rgba(255, 255, 255, .6); rotate: 22deg; }
-/* pinned inside the bubble, so a tall toy never stretches its card */
-.pack-bubble img { position: absolute; left: 10%; top: 10%; width: 80%; height: 80%; max-width: none; object-fit: contain; -webkit-user-drag: none; transition: translate .45s var(--ease-spring); }
-.pack:hover .pack-bubble img { translate: 0 -4%; }
-/* under the card: the name, then the number and year */
-.pack-cap { display: grid; gap: 4px; margin-top: 12px; }
-.pack-name { overflow: hidden; font-size: 15px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-.pack-cap .mono { font-size: 11px; }
-/* taken down: the card in the middle of the screen, the page faded behind it */
-.held-veil { position: fixed; inset: 0; z-index: 70; background: rgba(255, 255, 255, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); transition: background .4s, backdrop-filter .4s; }
-.held-veil.is-on { background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.held-veil[hidden] { display: none; }
-.held { position: fixed; left: 50%; top: 50%; z-index: 71; width: min(420px, calc(100vw - 2 * var(--m)), calc((100svh - 120px) * .75)); aspect-ratio: 3 / 4; translate: -50% -50%; perspective: 1600px; }
-.held-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
-.held-inner > * { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: var(--shadow); }
-.held-front { pointer-events: none; transform: none; }
-/* the back: white, the work's colour as a band along the top, the words in the site's own type */
-.pack-back { display: flex; flex-direction: column; gap: 12px; padding: 34px 28px 26px; overflow: hidden; border-radius: var(--photo-radius); background: var(--bg); transform: rotateY(180deg); }
-.pack-back::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: var(--c, var(--block)); }
-.pack-back > * { margin: 0; }
-.pb-title { font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.05; }
-.pb-sub { font-size: 14px; color: var(--muted); }
-.pb-text { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.5; }
-.pack-back .tags { gap: 8px; }
-.pb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: auto; }
-.pb-actions .btn-dark { height: 44px; }
+.see-work.is-on { scale: 1; opacity: 1; rotate: -2deg; pointer-events: auto; }
+.see-work:hover { rotate: 0deg; }
+/* on a narrow screen they sit under the machine, centred */
+.see-work.is-narrow { translate: -50% 0; transform-origin: 50% 0; }
+/* no 3D (no WebGL, or the model did not load): only the words, in the middle */
+.see-work.is-flat { left: 50% !important; top: 50% !important; translate: -50% -50%; }
 
 /* ============ Shared (D3): the lid between pages ============ */
 .lid {
@@ -615,13 +591,6 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 
 /* ============ Phones: two columns ============ */
 @media (max-width: 720px) {
-  /* PLAY AREA: two cards to a column, so four to a row */
-  .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 26px; }
-  .pack-name { font-size: 12px; }
-  .pack-cap .mono { font-size: 10px; }
-  .pack-back { padding: 26px 20px 20px; gap: 10px; }
-  .pb-title { font-size: 24px; }
-  .pb-text { font-size: 14px; -webkit-line-clamp: 5; }
   :root { --u: calc(100vw / 700); }
   .g, .guides, .p-row, .p-next { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logo { gap: 12px; height: 38px; padding: 0 12px; font-size: 14px; }
