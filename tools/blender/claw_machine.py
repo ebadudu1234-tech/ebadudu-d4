@@ -331,7 +331,7 @@ def parent_keep(child, parent):
     child.matrix_parent_inverse = parent.matrix_world.inverted()
 
 
-def extrude(name, pts, axis, a0, a1, material, bevel_w=0.0, segs=3):
+def extrude(name, pts, axis, a0, a1, material, bevel_w=0.0, segs=5):
     """a solid from a 2D outline pushed along `axis` from a0 to a1. The outline's two coordinates are the
     other two axes in order: along x → (y, z), along y → (x, z), along z → (x, y)"""
     put = {'x': lambda p, a: (a, p[0], p[1]), 'y': lambda p, a: (p[0], a, p[1]), 'z': lambda p, a: (p[0], p[1], a)}[axis]
@@ -381,7 +381,7 @@ def rrect(w, h, r, n=8, cx=0.0, cy=0.0, radii=None):
 
 def ring(name, w, h, r, width, cx, cz, y0, y1, material):
     """a rounded-rectangle frame, `width` wide, round an opening w × h (in the x-z plane)"""
-    o = extrude(name, rrect(w + 2 * width, h + 2 * width, r + width, cx=cx, cy=cz), 'y', y0, y1, material, bevel_w=min(width * 0.3, 0.003), segs=2)
+    o = extrude(name, rrect(w + 2 * width, h + 2 * width, r + width, cx=cx, cy=cz), 'y', y0, y1, material, bevel_w=min(width * 0.3, 0.003), segs=3)
     cut(o, extrude(name + '-hole', rrect(w, h, r, cx=cx, cy=cz), 'y', y0 - 0.05, y1 + 0.05, None))
     return o
 
@@ -775,6 +775,30 @@ for name, c, kind, m_, rz in pile:
 for i, (x, kind, m_) in enumerate(((-0.22, 'smile', M['yellow']), (0.0, 'sad', M['orange']), (0.22, 'angry', M['redor']))):
     o = face(f'Shelf ball {i + 1}', (x, FRONT + 0.06, IN_T + 0.017), kind, m_, r=R * 0.8, rot_z=(i - 1) * -0.2)
     cut(o, span('shelf-ball-cut', (x - 0.1, x + 0.1), (FRONT - 0.1, FRONT + 0.2), (IN_T - 0.2, IN_T + 0.005), None))
+
+# ---------- smooth shading on every fixed part ----------
+# The bevels and rounded corners shade smoothly (no faceted stripes); real corners sharper than 40°
+# stay crisp (auto smooth), and the big flat faces stay flat (normals weighted by face area). The claw
+# keeps its faceted folded plates; the balls are smooth already.
+faceted = re.compile(r'^(Claw (prong|hub)|Ball|Shelf ball|SMILE)')
+for o in [o for o in scene.objects if o.type == 'MESH' and not faceted.match(o.name)]:
+    # every corner still sharp (over 60°: cut edges, openings, thin plates) gets a small round too,
+    # up to 6 mm, less on thin parts; edges already rounded are left as they are
+    if o.name != 'Glass':
+        bv = o.modifiers.new('round', 'BEVEL')
+        bv.width = min(0.006, 0.25 * min(d for d in o.dimensions if d > 1e-4))
+        bv.segments = 3
+        bv.limit_method = 'ANGLE'
+        bv.angle_limit = math.radians(60)
+        bv.use_clamp_overlap = True
+    me = o.data
+    me.use_auto_smooth = True
+    me.auto_smooth_angle = math.radians(40)
+    for p in me.polygons:
+        p.use_smooth = True
+    wn = o.modifiers.new('weighted normals', 'WEIGHTED_NORMAL')
+    wn.keep_sharp = True
+    apply_mods(o)
 
 # ---------- the light, shared with the page (exported in the GLB) ----------
 def sun(name, energy, rot):
