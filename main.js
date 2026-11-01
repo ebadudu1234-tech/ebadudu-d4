@@ -1051,7 +1051,7 @@ function setupTrinkets(selector, frameOf) {
 const rollHtml = (word, over = word) => `<span class="roll"><span>${esc(word)}</span><span aria-hidden="true">${esc(over)}</span></span>`;
 function setupNav(nav) {
   // the logo rolls over like the page links: under the mouse ZIHE WANG slides up and the mark
-  // (assets/logo-mark.png, from LOGO/personal logo.ai) comes up in its place
+  // (assets/logo-mark.webp, from LOGO/personal logo.ai) comes up in its place
   const logoImg = nav.querySelector('.logo img');
   if (logoImg) {
     const roll = document.createElement('span');
@@ -1061,7 +1061,7 @@ function setupNav(nav) {
     roll.firstChild.append(logoImg);
     const mark = new Image();
     mark.className = 'logo-mark';
-    mark.src = 'assets/logo-mark.png';
+    mark.src = 'assets/logo-mark.webp';
     mark.alt = '';
     roll.lastChild.append(mark);
   }

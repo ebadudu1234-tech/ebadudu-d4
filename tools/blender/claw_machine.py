@@ -699,7 +699,7 @@ def face(name, c, kind, material, r=R, rot_z=0.0):
     ink = M['ink']
 
     def eye(u, v, sz=1.35):
-        parts.append(ball(f'{name}-eye', r * 0.11, on_ball(c, r, u, v, -0.03), ink, scale=(1, 0.5, sz)))
+        parts.append(ball(f'{name}-eye', r * 0.11, on_ball(c, r, u, v, -0.03), ink, scale=(1, 0.5, sz), segs=16))
 
     def line(uv, t=0.05):
         parts.append(stroke(f'{name}-line', c, r, uv, t, ink))

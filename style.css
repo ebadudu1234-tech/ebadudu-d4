@@ -197,7 +197,7 @@ body.show-grid .guides { display: grid; }
   transition: transform .4s var(--ease-spring);
 }
 /* the logo: the pixel ZIHE WANG (LOGO/6x/Asset 20@6x), sized by its height. Under the mouse it rolls
-   over like the page links, and the mark (assets/logo-mark.png) comes up in its place: the roll is
+   over like the page links, and the mark (assets/logo-mark.webp) comes up in its place: the roll is
    taller than the name (--logo-roll) so the mark reads; both sit centred in it */
 .logo { --logo-h: 15px; --logo-roll: 26px; }
 .logo img { display: block; height: var(--logo-h); width: auto; max-width: none; }

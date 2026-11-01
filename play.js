@@ -2,7 +2,7 @@
    PLAY AREA: the claw machine in 3D (play.html, an ES module). The model is made in Blender by
    tools/blender/claw_machine.py and exported to assets/3d/claw-machine.glb, with its lights and with
    ambient occlusion baked into every fixed part; the machine's soft shadow on the floor is baked too
-   (assets/3d/floor-shadow.png).
+   (assets/3d/floor-shadow.webp).
    - Lit as in Blender: its studio image (assets/3d/studio.exr) for reflections, the sun and point
      lights from the GLB (turned back from the exporter's photometric units), no tone curve. A soft
      bloom on what glows: the SMILE sign, the lit buttons and coin slot.
@@ -95,7 +95,7 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMa
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
 scene.add(floor);
-new THREE.TextureLoader().load('assets/3d/floor-shadow.png', (tex) => {
+new THREE.TextureLoader().load('assets/3d/floor-shadow.webp', (tex) => {
   tex.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }));
   m.rotation.x = -Math.PI / 2;

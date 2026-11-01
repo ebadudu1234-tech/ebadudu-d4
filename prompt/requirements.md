@@ -590,6 +590,15 @@
 - 手机上 COIN ME 等模型就绪后才出现，避免点了没反应。
 - 改了模型外观后要重截静态图：`play.html?debug`，视窗 1600×1000，`__claw.draw()` 后从 `__claw.canvas` 取中间 1300×1000，存 WebP。
 
+### 3BV. 第二次减重：眼睛减面、阴影和 Logo 转 WebP、关掉翻译弹窗
+
+用户发来 3BT 版录屏（Chrome，线上还没有静态图）并问「还能优化吗」：回车后约 4–5 秒才有页面，模型约 12.7 秒出现（旧版 22.6 秒）。前几秒是连接和 HTML 到达的时间，网站代码解决不了，要换离国内近的服务器。
+
+- 模型：球的眼睛从 32 段减到 16 段（`tools/blender/claw_machine.py`），gz 1.30 MB → 1.21 MB。和静态图逐像素对比，结果与减面前相同。
+- 图片：`floor-shadow` 112 KB → 58 KB，`logo-mark` 45 KB → 19 KB，都由 `tools/trinkets-webp.ps1` 生成；跑完 Blender 后要重跑。PNG 保留在项目里，不上传。
+- 翻译：五个页面加 `<meta name="google" content="notranslate">`，中文 Chrome 不再弹翻译框挡住导航；网站有自己的语言切换。
+- 未做：Draco 再省约 0.4 MB，但有损，还要下载解码器；多个球共用一份网格要改模型结构和 play.js。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
