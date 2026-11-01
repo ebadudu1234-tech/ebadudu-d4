@@ -575,7 +575,7 @@ const ballName = document.getElementById('ball-name');
 const lb = document.getElementById('lightbox'), lbMedia = document.getElementById('lb-media');
 const lbName = document.getElementById('lb-name'), lbBack = document.getElementById('lb-back');
 const show = { on: false, k: 0, pan: 0, lb: 0, holder: new THREE.Group(), from: new THREE.Vector3(), to: new THREE.Vector3(), r: 150, cx: 0, cy: 0 };
-// the picture on the ball: a skin just over its surface, printed straight on from the front; the
+// the work's material on the ball: a skin just over its surface, printed straight on from the front; the
 // sunglasses and the smile stand proud of it, so only the ball's material changes
 const picGeo = new THREE.SphereGeometry(R * 1.004, 64, 48);
 {
@@ -586,36 +586,39 @@ const picMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3,
 const pic = new THREE.Mesh(picGeo, picMat);
 pic.visible = false;
 show.holder.add(pic);
+// each work's one material: its colour, or two of them as a gradient (BALLS in data.js)
 const texOf = new Map();
-const loader = new THREE.TextureLoader();
-function pictureTexture(src) {
-  if (!texOf.has(src)) texOf.set(src, new Promise((res) => loader.load(src, (tex) => {
+function ballTexture(colors) {
+  const key = colors.join();
+  if (!texOf.has(key)) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const g = c.getContext('2d'), grad = g.createLinearGradient(40, 0, 216, 256);
+    colors.forEach((col, i) => grad.addColorStop(colors.length > 1 ? i / (colors.length - 1) : 0, col));
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
-    const a = tex.image.width / tex.image.height;   // cropped to a square around its middle
-    tex.repeat.set(a > 1 ? 1 / a : 1, a > 1 ? 1 : a);
-    tex.offset.set(a > 1 ? (1 - 1 / a) / 2 : 0, a > 1 ? 0 : (1 - a) / 2);
-    res(tex);
-  })));
-  return texOf.get(src);
+    texOf.set(key, tex);
+  }
+  return texOf.get(key);
 }
 let picAsked = '';
-async function showPicture(it) {
+function showPicture(it) {
   ballName.textContent = it.title;
   ballName.classList.add('is-on');
-  if (picAsked === it.src) return;
-  picAsked = it.src;
-  const tex = await pictureTexture(it.src);
-  if (picAsked !== it.src) return;   // the mouse has moved on
+  const key = it.ball.join();
+  if (picAsked === key) return;
+  picAsked = key;
   const first = !picMat.map;
-  picMat.map = tex;
+  picMat.map = ballTexture(it.ball);
   if (first) picMat.needsUpdate = true;
   pic.visible = true;
   const o0 = picMat.opacity;
   picMat.opacity = Math.min(o0, 0.55);
   tween(real(240), (t) => { picMat.opacity = Math.max(picMat.opacity, 0.55 + 0.45 * t); }, ease.out);
 }
-// the other works, the two best pictures of each (SHEET in data.js), all mixed up
+// the other works, the five best pictures of each (SHEET in data.js), all mixed up
 const shuffled = (list) => {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -623,13 +626,25 @@ const shuffled = (list) => {
 };
 const sheetItems = shuffled(Object.entries(SHEET).flatMap(([slug, picks]) => {
   const p = PROJECTS.find((x) => x.slug === slug);
-  return picks.map((i) => ({ title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src }));
+  return picks.map((i) => ({ title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src, ball: BALLS[slug] }));
 }));
 sheetGrid.innerHTML = sheetItems.map((it, i) => `<button class="sheet-item" type="button" data-i="${i}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${it.src}" width="${it.m.w}" height="${it.m.h}" alt="" loading="lazy" decoding="async"></button>`).join('');
 const itemOf = (e) => { const b = e.target instanceof Element && e.target.closest('.sheet-item'); return b ? sheetItems[+b.dataset.i] : null; };
 sheetGrid.addEventListener('pointerover', (e) => { const it = itemOf(e); if (it) showPicture(it); });
 sheetGrid.addEventListener('focusin', (e) => { const it = itemOf(e); if (it) showPicture(it); });
-let lbFrom = null;
+let lbFrom = null, lbItem = null;
+const lbRect = { x: 0, y: 0, w: 0, h: 0 };
+// the picture at its own shape, as big as fits under the name; the ball sits on its top left corner,
+// the cross in its top right corner, the name above it beside the ball
+function layoutLightbox() {
+  const W = innerWidth, H = innerHeight, side = W < 720 ? 16 : 40, top = 76, bottom = 28;
+  const a = lbItem.m.w / lbItem.m.h, w = Math.min(W - 2 * side, (H - top - bottom) * a), h = w / a;
+  Object.assign(lbRect, { x: (W - w) / 2, y: top + (H - top - bottom - h) / 2, w, h });
+  Object.assign(lbMedia.style, { left: `${lbRect.x}px`, top: `${lbRect.y}px`, width: `${w}px`, height: `${h}px` });
+  Object.assign(lbBack.style, { left: `${lbRect.x + w - 44 - 10}px`, top: `${lbRect.y + 10}px` });
+  Object.assign(lbName.style, { left: `${lbRect.x + 42}px`, top: `${lbRect.y - 40}px`, maxWidth: `${w - 42}px` });
+}
+addEventListener('resize', () => { if (lbItem && !lb.hidden) layoutLightbox(); });
 sheetGrid.addEventListener('click', (e) => {
   const it = itemOf(e);
   if (!it) return;
@@ -639,6 +654,8 @@ sheetGrid.addEventListener('click', (e) => {
     ? `<video src="${it.m.src}" poster="${it.src}" autoplay muted loop playsinline></video>`
     : `<img src="${it.m.src}" alt="${it.title.replace(/"/g, '&quot;')}">`;
   lbName.textContent = it.title;
+  lbItem = it;
+  layoutLightbox();
   lb.hidden = false;
   document.body.classList.add('is-lightbox');
   requestAnimationFrame(() => { lb.classList.add('is-on'); lbBack.focus(); });
@@ -718,9 +735,9 @@ function ballSpot(out) {
   show.cx = narrow ? W / 2 : sheet.offsetLeft / 2;
   show.cy = narrow ? sheet.offsetTop / 2 + 24 : H * 0.5;
   show.r = narrow ? Math.min(W * 0.2, sheet.offsetTop * 0.26) : Math.min(sheet.offsetLeft * 0.38, H * 0.24);
-  // on the way to, or in, the lightbox's corner, right after the back button (see .lb-back)
-  show.cx += (24 + 52 + 14 + 26 - show.cx) * show.lb;
-  show.cy += (24 + 26 - show.cy) * show.lb;
+  // on the way to, or on, the top left corner of the picture in the lightbox
+  show.cx += (lbRect.x + 12 - show.cx) * show.lb;
+  show.cy += (lbRect.y + 12 - show.cy) * show.lb;
   show.r += (26 - show.r) * show.lb;
   const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const d = (R * H) / (2 * show.r * tan);   // the distance at which the ball is that big

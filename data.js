@@ -295,6 +295,15 @@ const SHEET = {
   restaurant: [0, 5, 4, 2, 3],
 };
 
+/* The ball's material while a work's pictures are under the mouse: one per work, the work's most
+   representative colour, or two as a gradient where it really has two. */
+const BALLS = {
+  'under-the-cyber-skin': ['#f87a47', '#dc8ca2'], sonar: ['#2f62b5', '#5b2a9e'], toyukukoku: ['#f0efee', '#6f6f6f'],
+  lotus: ['#ca87a8', '#417e6c'], ocupus: ['#20207a', '#ba7699'], leviairab: ['#176384', '#c9a691'], 'game-zine': ['#ca2785'],
+  'modular-typefaces': ['#e8e9ea', '#444446'], allodox: ['#6698f3'], 'ungreen-shop': ['#d11af8', '#ec71db'], yiwugo: ['#fbd74e'],
+  'nuclear-tide': ['#03fdc2'], 'old-street': ['#e19c4b'], restaurant: ['#f79725'],
+};
+
 /* (from D1, not used on D4's pages) /* Home page grid, two per row, rows alternate small · large / large · small
    (the Figma frame shows the first two rows). Slugs from above.
    Picks: the newest work with the most photos; works with a video are moved
