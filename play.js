@@ -171,7 +171,7 @@ const ease = {
   in: (t) => t * t,
   lin: (t) => t,
 };
-const PACE = 0.47;  // every timed move runs at this share of its written time (the round goes briskly)
+const PACE = 0.36;  // every timed move runs at this share of its written time (the round goes briskly)
 const tween = (ms, fn, e = ease.inOut) => new Promise((res) => tweens.add({ t0: performance.now(), ms: ms * PACE, fn, e, res }));
 const wait = (ms) => tween(ms, () => {});
 const until = (test, maxMs = 15000) => new Promise((res) => { const t0 = performance.now(); const f = () => (test() || performance.now() - t0 > maxMs ? res() : requestAnimationFrame(f)); f(); });
@@ -494,7 +494,7 @@ async function play() {
     const end = world(slot), q = slot.getWorldQuaternion(new THREE.Quaternion());
     const out = new THREE.Vector3(0, 0, 1).applyQuaternion(q);   // out of the slot
     const start = end.clone().add(new THREE.Vector3(0.5, 0.35, 0.9));
-    const T = 0.6, g = new THREE.Vector3(0, -9.81, 0);   // a real gravity arc, 0.6 s long
+    const T = 0.45, g = new THREE.Vector3(0, -9.81, 0);   // a real gravity arc, 0.45 s long
     const v0 = end.clone().sub(start).addScaledVector(g, -0.5 * T * T).divideScalar(T);
     coin.visible = true;
     slotGlow.forEach((m) => glowTo(m, 0.8, 600));
@@ -537,7 +537,7 @@ async function play() {
   pb.type = CANNON.Body.DYNAMIC;
   pb.velocity.set(0, 0, 0);
   pb.wakeUp();
-  rush = 1.8;   // the fall and the roll out run quicker than real time
+  rush = 1.4;   // the fall and the roll out run a little quicker than real time
   // 5. the ball drops down the chute, through the prize door, onto the floor
   caps.forEach((m) => glowTo(m, 0, 600));
   await settleOut(pb);
