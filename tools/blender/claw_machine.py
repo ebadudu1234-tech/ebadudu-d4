@@ -24,7 +24,7 @@
 # Door … (the prize door's walls) and Door curve (custom properties "curve" and "width"), Glass,
 # Joystick pivot, Button cap / Slot glow (materials the page lights), Shelf cover, Key light,
 # Fill light, Rim light (three-point lighting), Inner light (the box's own lamp).
-import bpy, bmesh, math, os, re
+import bpy, bmesh, gzip, math, os, re
 import numpy as np
 from mathutils import Vector, Matrix
 
@@ -1004,6 +1004,9 @@ scene.render.engine = 'BLENDER_EEVEE'
 os.makedirs(os.path.dirname(GLB), exist_ok=True)
 # (JPEG textures: the page's model is about a third of the size, and nothing here needs transparency)
 bpy.ops.export_scene.gltf(filepath=GLB, export_format='GLB', export_apply=True, export_yup=True, export_lights=True, export_cameras=False, export_extras=True, export_image_format='JPEG')
+
+with open(GLB, 'rb') as plain, gzip.open(GLB + '.gz', 'wb', 9) as packed:   # what the page actually fetches
+    packed.write(plain.read())
 
 # ---------- the preview: straight on, a long lens (70 mm) at the window's height, a white floor ----------
 bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, 0))

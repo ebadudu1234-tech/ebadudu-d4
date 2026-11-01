@@ -21,7 +21,7 @@ const hoverVideoOf = (p) => {
 // "Next project" then follows that view's order
 const projectUrl = (p, from) => `project.html?p=${encodeURIComponent(p.slug)}${from ? `&from=${from}` : ''}`;
 const thumbOf = (p) => `assets/thumbs/${p.slug}.jpg`;   // 960px cover
-const toyOf = (p) => `assets/trinkets/${p.slug}.png`;   // the work's small object
+const toyOf = (p) => `assets/trinkets/${p.slug}.webp`;   // the work's small object
 const coverSrcset = (p) => { const m = coverItem(p); return m ? `${thumbOf(p)} 960w, ${coverOf(p)} ${m.w}w` : ''; };
 // newest first; the number a work carries on the shelf (№ 01, 02 …)
 const ORDER = [...PROJECTS].sort((a, b) => b.year - a.year);
@@ -852,7 +852,7 @@ function setupAbout(root) {
     const items = kept.filter(bySlug).map((slug, i) => {
       const el = document.createElement('img');
       el.className = 'ab-toy';
-      el.src = `assets/trinkets/${slug}.png`;
+      el.src = `assets/trinkets/${slug}.webp`;
       el.alt = '';
       el.draggable = false;
       toys.append(el);
@@ -1002,7 +1002,7 @@ function setupAbout(root) {
 
 /* ============ Hover icon (D1): the touched work's small object trails the mouse ============
    Only on the WORK page's GALLERY cards. While a card is touched, that work's small object
-   (assets/trinkets/<slug>.png) follows the mouse, eased and tilting with its speed, but its
+   (assets/trinkets/<slug>.webp) follows the mouse, eased and tilting with its speed, but its
    centre never leaves the card's picture. Smaller than D1's (64px instead of 120px). */
 function setupTrinkets(selector, frameOf) {
   if (!MOUSE) return;

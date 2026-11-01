@@ -1,0 +1,23 @@
+# Netlify: how long a visitor's browser keeps each file. Without this every file is asked for again on
+# every page, one round trip each, which is what hurts on a slow line.
+# After replacing a picture or the model, returning visitors see the new one within a day.
+/assets/*
+  Cache-Control: public, max-age=86400
+
+/style.css
+  Cache-Control: public, max-age=3600
+
+/main.js
+  Cache-Control: public, max-age=3600
+
+/play.js
+  Cache-Control: public, max-age=3600
+
+/data.js
+  Cache-Control: public, max-age=3600
+
+/i18n.js
+  Cache-Control: public, max-age=3600
+
+/media.js
+  Cache-Control: public, max-age=3600

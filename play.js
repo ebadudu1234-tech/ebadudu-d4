@@ -228,7 +228,22 @@ let floorTop = 0.975, doorBox = null;
 const caps = [], slotGlow = [];
 const limits = { x: 0.2, zMin: -0.16, zMax: 0.16 };
 
-new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
+// the model travels gzipped, 1.3 MB instead of 2.5: hosts send a .glb as it is, and it's the page's
+// biggest file on a slow line. The plain .glb stays for browsers that can't unpack this
+const modelUrl = async () => {
+  const plain = 'assets/3d/claw-machine.glb';
+  if (!('DecompressionStream' in window)) return plain;
+  try {
+    const r = await fetch(`${plain}.gz`);
+    if (!r.ok) return plain;
+    const body = await r.blob();
+    const [a, b] = new Uint8Array(await body.slice(0, 2).arrayBuffer());
+    const packed = a === 0x1f && b === 0x8b;   // a host may have unpacked it already on the way
+    return URL.createObjectURL(packed ? await new Response(body.stream().pipeThrough(new DecompressionStream('gzip'))).blob() : body);
+  } catch { return plain; }
+};
+
+modelUrl().then((url) => new GLTFLoader().load(url, async (gltf) => {
   const model = gltf.scene;
   model.traverse((o) => {
     if (o.isLight) {
@@ -376,7 +391,7 @@ new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
   ready = true;
   stage.classList.add('is-ready');
   shadowTail = 120;
-}, undefined, () => label.classList.add('is-on', 'is-flat'));
+}, undefined, () => label.classList.add('is-on', 'is-flat')));
 
 // ---------- the claw as bodies: a sphere for the hub, small spheres along every prong ----------
 // a prong in its pivot's frame (the Blender script's A, B, C, turned into this page's axes): A at the
