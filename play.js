@@ -635,14 +635,15 @@ sheetGrid.addEventListener('focusin', (e) => { const it = itemOf(e); if (it) sho
 let lbFrom = null, lbItem = null;
 const lbRect = { x: 0, y: 0, w: 0, h: 0 };
 // the picture at its own shape, as big as fits under the name; the ball sits on its top left corner,
-// the cross in its top right corner, the name above it beside the ball
+// the cross in its top right corner, the name on a tag running out from under the ball
 function layoutLightbox() {
   const W = innerWidth, H = innerHeight, side = W < 720 ? 16 : 40, top = 76, bottom = 28;
   const a = lbItem.m.w / lbItem.m.h, w = Math.min(W - 2 * side, (H - top - bottom) * a), h = w / a;
   Object.assign(lbRect, { x: (W - w) / 2, y: top + (H - top - bottom - h) / 2, w, h });
   Object.assign(lbMedia.style, { left: `${lbRect.x}px`, top: `${lbRect.y}px`, width: `${w}px`, height: `${h}px` });
   Object.assign(lbBack.style, { left: `${lbRect.x + w - 44 - 10}px`, top: `${lbRect.y + 10}px` });
-  Object.assign(lbName.style, { left: `${lbRect.x + 42}px`, top: `${lbRect.y - 40}px`, maxWidth: `${w - 42}px` });
+  // the name's white tag starts under the ball (which is drawn above the lightbox) and runs out from it
+  Object.assign(lbName.style, { left: `${lbRect.x + 12}px`, top: `${lbRect.y + 12 - 17}px`, maxWidth: `${w - 80}px` });
 }
 addEventListener('resize', () => { if (lbItem && !lb.hidden) layoutLightbox(); });
 sheetGrid.addEventListener('click', (e) => {
