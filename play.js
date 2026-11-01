@@ -632,8 +632,9 @@ const sheetItems = shuffled(Object.entries(SHEET).flatMap(([slug, picks]) => {
 // shortest column, so what is already there never moves
 const colsWanted = () => (innerWidth < 720 ? 2 : 3);
 let sheetCols = [], colH = [];
-function addBatch() {
-  shuffled(sheetItems.map((_, i) => i)).forEach((i) => {
+function addBatch(lead = []) {
+  const first = sheetItems.map((it, i) => (lead.includes(it.m) ? i : -1)).filter((i) => i >= 0);
+  [...shuffled(first), ...shuffled(sheetItems.map((_, i) => i).filter((i) => !first.includes(i)))].forEach((i) => {
     const it = sheetItems[i], k = colH.indexOf(Math.min(...colH));
     sheetCols[k].insertAdjacentHTML('beforeend', `<button class="sheet-item" type="button" data-i="${i}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${it.src}" width="${it.m.w}" height="${it.m.h}" alt="" loading="lazy" decoding="async"></button>`);
     colH[k] += it.m.h / it.m.w;
@@ -644,7 +645,7 @@ function buildSheet() {
   sheetGrid.innerHTML = '<div class="sheet-col"></div>'.repeat(n);
   sheetCols = [...sheetGrid.children];
   colH = new Array(n).fill(0);
-  addBatch();
+  addBatch(['lotus', 'ocupus'].map((slug) => MEDIA[slug][0]));   // the two motion works open the first page
   addBatch();
 }
 buildSheet();
