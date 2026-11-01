@@ -641,7 +641,8 @@ function layoutLightbox() {
   const a = lbItem.m.w / lbItem.m.h, w = Math.min(W - 2 * side, (H - top - bottom) * a), h = w / a;
   Object.assign(lbRect, { x: (W - w) / 2, y: top + (H - top - bottom - h) / 2, w, h });
   Object.assign(lbMedia.style, { left: `${lbRect.x}px`, top: `${lbRect.y}px`, width: `${w}px`, height: `${h}px` });
-  Object.assign(lbBack.style, { left: `${lbRect.x + w - 44 - 10}px`, top: `${lbRect.y + 10}px` });
+  // the cross matches the name's tag: same height, same line, the same step over the picture's edge
+  Object.assign(lbBack.style, { left: `${lbRect.x + w + 5 - 34}px`, top: `${lbRect.y - 5}px` });
   // the name's white tag starts under the ball (which is drawn above the lightbox) and runs out from it
   Object.assign(lbName.style, { left: `${lbRect.x + 12}px`, top: `${lbRect.y + 12 - 17}px`, maxWidth: `${w - 80}px` });
 }
