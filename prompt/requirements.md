@@ -640,3 +640,4 @@
 | `340cadc` | PLAY AREA 弹窗：叉按钮改成方形，和作品名标签同高、同圆角、同一条线 |
 | `b743f0a` | PLAY AREA Sheet：作品无限显示，一直滚不到底 |
 | `83b62c3` | PLAY AREA Sheet：两个 motion 作品放在第一页最上面 |
+| `e451d8a` | PLAY AREA Sheet：年份越新越靠上，同一作品不相邻 |
