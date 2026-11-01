@@ -48,6 +48,7 @@ renderer.setClearColor(0xffffff, 1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;   // as Blender's "Standard" view
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.autoUpdate = false;   // redrawn only while something moves (see the render loop)
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.append(renderer.domElement);
 
@@ -374,6 +375,7 @@ new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
   fit();
   ready = true;
   stage.classList.add('is-ready');
+  shadowTail = 120;
 }, undefined, () => label.classList.add('is-on', 'is-flat'));
 
 // ---------- the claw as bodies: a sphere for the hub, small spheres along every prong ----------
@@ -435,7 +437,12 @@ function syncClaw(dt, jump = false) {
   claw.rig.updateMatrixWorld(true);
   const hubPos = world(claw.head);
   const put = (b, pos) => {
-    if (!jump) b.velocity.set((pos.x - b.position.x) / dt, (pos.y - b.position.y) / dt, (pos.z - b.position.z) / dt);
+    if (!jump) {
+      b.velocity.set((pos.x - b.position.x) / dt, (pos.y - b.position.y) / dt, (pos.z - b.position.z) / dt);
+      // on a slow machine one frame can be a long jump: the claw must not hit the pile any harder for it
+      const v = b.velocity.length();
+      if (v > 1.5) b.velocity.scale(1.5 / v, b.velocity);
+    }
     b.position.set(pos.x, pos.y, pos.z);
   };
   if (claw.hub) put(claw.hub, hubPos);
@@ -643,7 +650,8 @@ const shuffled = (list) => {
 };
 const sheetItems = shuffled(Object.entries(SHEET).flatMap(([slug, picks]) => {
   const p = PROJECTS.find((x) => x.slug === slug);
-  return picks.map((i) => ({ slug, year: p.year, title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src, ball: BALLS[slug] }));
+  // thumb: the small copy the sheet shows (tools/sheet-thumbs.ps1); src: the picture itself, for the lightbox
+  return picks.map((i) => ({ slug, year: p.year, title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src, thumb: `assets/sheet/${slug}-${i}.jpg`, ball: BALLS[slug] }));
 }));
 // the sheet never ends: near its bottom the same pictures come again. Each goes to the shortest
 // column, so what is already there never moves. Newer works are likelier to come first (a weighted
@@ -671,7 +679,7 @@ function addBatch(lead = []) {
     const at = queue.findIndex((i) => !clashes(sheetItems[i], k));
     if (at < 0) { waiting = queue; return; }   // what fits nowhere now waits for the next batch
     const i = queue.splice(at, 1)[0], it = sheetItems[i], top = colH[k];
-    sheetCols[k].insertAdjacentHTML('beforeend', `<button class="sheet-item" type="button" data-i="${i}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${it.src}" width="${it.m.w}" height="${it.m.h}" alt="" loading="lazy" decoding="async"></button>`);
+    sheetCols[k].insertAdjacentHTML('beforeend', `<button class="sheet-item" type="button" data-i="${i}" style="aspect-ratio:${it.m.w}/${it.m.h}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${it.thumb}" width="${it.m.w}" height="${it.m.h}" alt="" loading="lazy" decoding="async"></button>`);
     colH[k] += it.m.h / it.m.w;
     colItems[k].push({ slug: it.slug, top, bottom: colH[k] });
   }
@@ -848,8 +856,32 @@ async function settleOut(pb) {
 const look = new THREE.Vector3(0, 0.9, 0.05);
 let base = { r: 5.5 };
 const WIN_MID = 1.21;   // the camera's height: the window's middle
+// ---------- staying smooth on any machine ----------
+// The page draws at most BUDGET pixels (a phone or a 13-inch laptop keeps its full sharpness, a big
+// 4K screen is drawn a little softer). If frames still come slowly, it steps down by itself, and on the
+// last step lets go of the bloom. Nothing is drawn that has not changed: the shadows and the physics
+// rest while the machine is idle, and the blurred scene behind the sheet is drawn once and kept.
+const BUDGET = [3.7e6, 2.1e6, 1.1e6];
+let quality = 0, sampleSum = 0, sampleN = 0, dirty = true, stillDraws = 0, shadowTail = 120;
+const pixelRatio = (w, h) => Math.max(Math.min(1, devicePixelRatio), Math.min(2, devicePixelRatio, Math.sqrt(BUDGET[quality] / (w * h))));
+function watchSpeed(ms) {
+  if (ms > 250 || !ready || show.k === 1) return;   // a hidden tab's gap, or nothing being drawn
+  sampleSum += ms;
+  if (++sampleN < 50) return;
+  const avg = sampleSum / sampleN;
+  sampleSum = sampleN = 0;
+  if (avg > 36 && quality < BUDGET.length - 1) {    // under about 28 frames a second
+    quality++;
+    bloom.enabled = quality < BUDGET.length - 1;
+    fit();
+  }
+}
 function fit() {
   const w = stage.clientWidth, h = stage.clientHeight;
+  const pr = pixelRatio(w, h);
+  renderer.setPixelRatio(pr);
+  composer.setPixelRatio(pr);
+  dirty = true;
   renderer.setSize(w, h);
   composer.setSize(w, h);
   topR.setSize(w, h);
@@ -898,6 +930,7 @@ const clock = new THREE.Clock();
 let last = performance.now();
 renderer.setAnimationLoop(() => {
   const t = clock.getElapsedTime(), now = performance.now();
+  watchSpeed(now - last);
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   tweens.forEach((tw) => {
@@ -908,8 +941,10 @@ renderer.setAnimationLoop(() => {
   if (ready) {
     // the claw's head sways a little on its cable while it waits
     claw.head.rotation.z = busy ? claw.head.rotation.z * 0.9 : Math.sin(t * 1.3) * 0.02;
-    syncClaw(dt);
-    phys.step(1 / 120, dt * rush, 14);
+    shadowTail = busy ? 90 : Math.max(0, shadowTail - 1);   // a little longer than the round: it settles
+    renderer.shadowMap.needsUpdate = shadowTail > 0;
+    if (shadowTail > 0) syncClaw(dt);
+    if (shadowTail > 0) phys.step(1 / 120, dt * rush, 14);
     const c = chute && world(chute), s = spot && world(spot);
     balls.forEach((b) => {
       const p = b.body.position;
@@ -968,6 +1003,12 @@ renderer.setAnimationLoop(() => {
   glows.forEach((g) => { g.m.emissiveIntensity += (g.base * k - g.m.emissiveIntensity) * 0.12; });
   if (inner) inner.intensity += (innerBase * k - inner.intensity) * 0.12;
   place();
-  composer.render();
+  // the scene behind the sheet stands still once the camera has moved aside: a few draws, then it is kept
+  const still = show.on && show.k === 1 && !show.closing;
+  if (!still || stillDraws < 3 || dirty) {
+    composer.render();
+    stillDraws = still ? stillDraws + 1 : 0;
+    dirty = false;
+  }
   if (show.on) topR.render(front, camera);
 });

@@ -546,7 +546,7 @@ body.is-over-machine { cursor: pointer; }
 .sheet-back { display: block; margin: 0 0 20px auto; }
 .sheet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); align-items: start; }
 .sheet-col { min-width: 0; }
-.sheet-item { display: block; width: 100%; margin: 0 0 var(--g); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; overflow: hidden; }
+.sheet-item { display: block; width: 100%; margin: 0 0 var(--g); padding: 0; border: 0; background: var(--block); cursor: pointer; border-radius: 4px; overflow: hidden; content-visibility: auto; }   /* off-screen pictures cost nothing, however long the sheet gets */
 .sheet-item img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease-out); }
 .sheet-item:hover img, .sheet-item:focus-visible img { transform: scale(1.04); }
 .ball-name {

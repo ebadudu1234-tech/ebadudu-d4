@@ -993,6 +993,7 @@ shade = np.zeros((1024, 1024, 4), dtype=np.float32)
 shade[..., 3] = np.clip((1 - ao) * 1.15, 0, 1) ** 1.1
 simg = bpy.data.images.new('floor-shadow', 1024, 1024, alpha=True)
 simg.pixels.foreach_set(shade.ravel())
+simg.scale(512, 512)                            # a soft shadow loses nothing at half the size
 simg.filepath_raw = os.path.join(SITE, 'assets', '3d', 'floor-shadow.png')
 simg.file_format = 'PNG'
 simg.save()
@@ -1001,7 +1002,8 @@ scene.render.engine = 'BLENDER_EEVEE'
 
 # ---------- export ----------
 os.makedirs(os.path.dirname(GLB), exist_ok=True)
-bpy.ops.export_scene.gltf(filepath=GLB, export_format='GLB', export_apply=True, export_yup=True, export_lights=True, export_cameras=False, export_extras=True)
+# (JPEG textures: the page's model is about a third of the size, and nothing here needs transparency)
+bpy.ops.export_scene.gltf(filepath=GLB, export_format='GLB', export_apply=True, export_yup=True, export_lights=True, export_cameras=False, export_extras=True, export_image_format='JPEG')
 
 # ---------- the preview: straight on, a long lens (70 mm) at the window's height, a white floor ----------
 bpy.ops.mesh.primitive_plane_add(size=20, location=(0, 0, 0))
