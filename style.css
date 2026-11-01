@@ -544,8 +544,9 @@ body.is-over-machine { cursor: pointer; }
 }
 .sheet.is-on { transform: none; }
 .sheet-back { display: block; margin: 0 0 20px auto; }
-.sheet-grid { columns: 3; column-gap: var(--g); }
-.sheet-item { display: block; width: 100%; margin: 0 0 var(--g); padding: 0; border: 0; background: none; cursor: pointer; break-inside: avoid; border-radius: 4px; overflow: hidden; }
+.sheet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); align-items: start; }
+.sheet-col { min-width: 0; }
+.sheet-item { display: block; width: 100%; margin: 0 0 var(--g); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; overflow: hidden; }
 .sheet-item img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease-out); }
 .sheet-item:hover img, .sheet-item:focus-visible img { transform: scale(1.04); }
 .ball-name {
@@ -688,7 +689,7 @@ body.is-over-machine { cursor: pointer; }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
   /* PLAY AREA: the sheet comes up over the lower part of the page; the ball hangs above it */
   .sheet { left: 0; top: 40vh; padding: 16px var(--m) var(--m); border-radius: 16px 16px 0 0; transform: translateY(104%); }
-  .sheet-grid { columns: 2; }
+  .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet-back { margin-left: 0; }
   .ball-name { width: 70vw; font-size: 18px; }
   .p-next .mono, .p-next a { grid-column: 1 / -1; }

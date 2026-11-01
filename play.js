@@ -628,7 +628,28 @@ const sheetItems = shuffled(Object.entries(SHEET).flatMap(([slug, picks]) => {
   const p = PROJECTS.find((x) => x.slug === slug);
   return picks.map((i) => ({ title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src, ball: BALLS[slug] }));
 }));
-sheetGrid.innerHTML = sheetItems.map((it, i) => `<button class="sheet-item" type="button" data-i="${i}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${it.src}" width="${it.m.w}" height="${it.m.h}" alt="" loading="lazy" decoding="async"></button>`).join('');
+// the sheet never ends: near its bottom the same pictures come again in a new order. Each goes to the
+// shortest column, so what is already there never moves
+const colsWanted = () => (innerWidth < 720 ? 2 : 3);
+let sheetCols = [], colH = [];
+function addBatch() {
+  shuffled(sheetItems.map((_, i) => i)).forEach((i) => {
+    const it = sheetItems[i], k = colH.indexOf(Math.min(...colH));
+    sheetCols[k].insertAdjacentHTML('beforeend', `<button class="sheet-item" type="button" data-i="${i}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${it.src}" width="${it.m.w}" height="${it.m.h}" alt="" loading="lazy" decoding="async"></button>`);
+    colH[k] += it.m.h / it.m.w;
+  });
+}
+function buildSheet() {
+  const n = colsWanted();
+  sheetGrid.innerHTML = '<div class="sheet-col"></div>'.repeat(n);
+  sheetCols = [...sheetGrid.children];
+  colH = new Array(n).fill(0);
+  addBatch();
+  addBatch();
+}
+buildSheet();
+addEventListener('resize', () => { if (colsWanted() !== sheetCols.length) buildSheet(); });
+sheet.addEventListener('scroll', () => { if (sheet.scrollTop + sheet.clientHeight > sheet.scrollHeight - 1600) addBatch(); }, { passive: true });
 const itemOf = (e) => { const b = e.target instanceof Element && e.target.closest('.sheet-item'); return b ? sheetItems[+b.dataset.i] : null; };
 sheetGrid.addEventListener('pointerover', (e) => { const it = itemOf(e); if (it) showPicture(it); });
 sheetGrid.addEventListener('focusin', (e) => { const it = itemOf(e); if (it) showPicture(it); });
