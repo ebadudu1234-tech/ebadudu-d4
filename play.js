@@ -360,7 +360,7 @@ new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
   coin.visible = false;
   machine.add(coin);
 
-  if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON, play, limits, camera, view: null, openSheet, closeSheet, show, prizeBall: () => prize };
+  if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON, play, limits, camera, view: null, openSheet, closeSheet, show, prizeBall: () => prize, sheetInfo: () => colItems };
   // the ball's canvas learns the ball now, so that it does not stutter the moment it is picked up
   front.add(show.holder);
   show.holder.add(prize.mesh);
@@ -626,25 +626,46 @@ const shuffled = (list) => {
 };
 const sheetItems = shuffled(Object.entries(SHEET).flatMap(([slug, picks]) => {
   const p = PROJECTS.find((x) => x.slug === slug);
-  return picks.map((i) => ({ title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src, ball: BALLS[slug] }));
+  return picks.map((i) => ({ slug, year: p.year, title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src, ball: BALLS[slug] }));
 }));
-// the sheet never ends: near its bottom the same pictures come again in a new order. Each goes to the
-// shortest column, so what is already there never moves
+// the sheet never ends: near its bottom the same pictures come again. Each goes to the shortest
+// column, so what is already there never moves. Newer works are likelier to come first (a weighted
+// draw: every year newer counts YEAR_PULL times more), and the next picture is the first in that order
+// that does not sit against a picture of the same work, above it or beside it
+const YEAR_PULL = 2.4;
+const oldest = Math.min(...sheetItems.map((it) => it.year));
+const byYear = (ids) => ids
+  .map((i) => ({ i, key: Math.random() ** (1 / YEAR_PULL ** (sheetItems[i].year - oldest)) }))
+  .sort((a, b) => b.key - a.key)
+  .map((x) => x.i);
 const colsWanted = () => (innerWidth < 720 ? 2 : 3);
-let sheetCols = [], colH = [];
+let sheetCols = [], colH = [], colItems = [], waiting = [];
+const clashes = (it, k) => {
+  const top = colH[k], bottom = top + it.m.h / it.m.w, own = colItems[k];
+  if (own.length && own[own.length - 1].slug === it.slug) return true;
+  return [k - 1, k + 1].some((n) => colItems[n] && colItems[n].slice(-8).some((o) => o.slug === it.slug && o.top < bottom && o.bottom > top));
+};
 function addBatch(lead = []) {
   const first = sheetItems.map((it, i) => (lead.includes(it.m) ? i : -1)).filter((i) => i >= 0);
-  [...shuffled(first), ...shuffled(sheetItems.map((_, i) => i).filter((i) => !first.includes(i)))].forEach((i) => {
-    const it = sheetItems[i], k = colH.indexOf(Math.min(...colH));
+  const queue = [...shuffled(first), ...waiting, ...byYear(sheetItems.map((_, i) => i).filter((i) => !first.includes(i)))];
+  waiting = [];
+  while (queue.length) {
+    const k = colH.indexOf(Math.min(...colH));
+    const at = queue.findIndex((i) => !clashes(sheetItems[i], k));
+    if (at < 0) { waiting = queue; return; }   // what fits nowhere now waits for the next batch
+    const i = queue.splice(at, 1)[0], it = sheetItems[i], top = colH[k];
     sheetCols[k].insertAdjacentHTML('beforeend', `<button class="sheet-item" type="button" data-i="${i}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${it.src}" width="${it.m.w}" height="${it.m.h}" alt="" loading="lazy" decoding="async"></button>`);
     colH[k] += it.m.h / it.m.w;
-  });
+    colItems[k].push({ slug: it.slug, top, bottom: colH[k] });
+  }
 }
 function buildSheet() {
   const n = colsWanted();
   sheetGrid.innerHTML = '<div class="sheet-col"></div>'.repeat(n);
   sheetCols = [...sheetGrid.children];
   colH = new Array(n).fill(0);
+  colItems = sheetCols.map(() => []);
+  waiting = [];
   addBatch(['lotus', 'ocupus'].map((slug) => MEDIA[slug][0]));   // the two motion works open the first page
   addBatch();
 }
