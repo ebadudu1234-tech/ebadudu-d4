@@ -217,6 +217,7 @@ let prize = null;   // the ball in sunglasses
 const claw = { rig: new THREE.Group(), head: new THREE.Group(), rail: null, cable: null, pivots: [], q0: [], sign: 1, h0: 0, travel: 0, top: 0, hubHalf: 0.015, home: new THREE.Vector3(), open: 0, shut: 0, idle: 0, release: 0, g: 0, parts: [], hub: null, held: null, heldAt: new THREE.Vector3() };
 // a held ball's centre below the hub's centre (the prongs are made for it: see PRONG)
 const HOLD = 0.11;
+let rush = 1;   // how fast the physics runs against the clock
 let chute = null, spot = null, slot = null, coin = null, joystick = null, chuteHalf = 0.1;
 let floorTop = 0.975, doorBox = null;
 const caps = [], slotGlow = [];
@@ -536,12 +537,14 @@ async function play() {
   pb.type = CANNON.Body.DYNAMIC;
   pb.velocity.set(0, 0, 0);
   pb.wakeUp();
+  rush = 1.8;   // the fall and the roll out run quicker than real time
   // 5. the ball drops down the chute, through the prize door, onto the floor
   caps.forEach((m) => glowTo(m, 0, 600));
   await settleOut(pb);
   moveY(claw.h0, 700);
   gripTo(claw.idle, 700);
   // 6. the prize is picked up and the sheet of other work comes in; the round ends when it is closed
+  rush = 1;
   openSheet();
 }
 function roundOver() {
@@ -801,14 +804,14 @@ renderer.setAnimationLoop(() => {
     // the claw's head sways a little on its cable while it waits
     claw.head.rotation.z = busy ? claw.head.rotation.z * 0.9 : Math.sin(t * 1.3) * 0.02;
     syncClaw(dt);
-    phys.step(1 / 120, dt, 8);
+    phys.step(1 / 120, dt * rush, 14);
     const c = chute && world(chute), s = spot && world(spot);
     balls.forEach((b) => {
       const p = b.body.position;
       // down the chute: out of sight, the padded chute takes the speed out of the fall
       if (c && s && !b.chuted && Math.abs(p.x - c.x) < chuteHalf && Math.abs(p.z - c.z) < chuteHalf && p.y < s.y && p.y > s.y - 0.1) {
         b.chuted = true;
-        b.body.velocity.set(0, -0.9, 0);
+        b.body.velocity.set(0, -1.5, 0);
         b.body.angularVelocity.set(0, 0, 0);
       }
       if (p.y > floorTop) b.chuted = false;
