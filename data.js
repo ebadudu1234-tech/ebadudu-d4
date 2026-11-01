@@ -158,7 +158,7 @@ const PROJECTS = [
     hide: [15],
     subtitle: 'Brand identity, space, UI',
     // the building and lobby · booth and pop-up · class posters · big type outdoors · web, app, AR · the small things
-    sections: [[[0], [4], [5]], [[1], [2], [3]], [[7], [8], [9]], [[10], [11], [6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
+    sections: [[[0], [4], [5]], [[1], [2]], [[3, 7], [9, 8]], [[10], [11, 6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
     blocks: [
       `Code For Fun is a coding education brand for kids aged 9 and up. Kids want fun, parents want real outcomes, and schools need something that can scale. Most platforms are only playful or too academic. I wanted one brand that is playful but serious. The vision: to make coding a joyful, accessible and future-ready skill for every child. The promise stands behind the front desk in the lobby: "Where Play Meets Promise."`,
       `The logo comes from the brain. I looked at what each part of the brain does when kids code: logic and problem-solving, planning, memory of syntax and rules, reading code. Then I turned it into eight soft rings that sit together like a brain. The colors come from the aurora: Aurora Green and Mint Lake, with blue and purple. At the expo booth and in a pop-up made of stacked colorful rooms, the rings and the aurora colors become space.`,
