@@ -35,6 +35,7 @@ const ZH = {
     'home.energy': '% 玩具能量',
 
     'play.coin': '投币',
+    'play.loading': '加载中',
     'play.more': '更多作品',
     'play.back': '回到抓娃娃机',
     'play.toSheet': '回到作品列表',

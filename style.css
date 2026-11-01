@@ -604,6 +604,10 @@ body.is-over-machine { cursor: pointer; }
 .stage { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
 .stage.is-ready { opacity: 1; }
 .stage canvas { display: block; width: 100%; height: 100%; }
+/* the height the camera shows the frame at (see fit in play.js): the frame's height, until the machine would get wider than the page */
+.stage-poster { position: absolute; left: 50%; top: 50%; width: auto; height: min(100%, 179vw); max-width: none; translate: -50% -50%; pointer-events: none; }
+.play-load { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; font-family: Sticky, 'Comic Sans MS', cursive; font-size: 20px; line-height: 1; pointer-events: none; }
+.play-load[hidden] { display: none; }
 /* after a round: the sheet of other work comes in from the right, over columns 2–4; the ball hangs in
    column 1 with the name of the picture under the mouse below it */
 .sheet {

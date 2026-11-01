@@ -8,9 +8,8 @@
 <meta name="description" content="The claw machine of Zihe Wang, Graphic Designer, full of smiles. Put a coin in and win one.">
 <meta name="theme-color" content="#ffffff">
 <title>Play Area — Zihe Wang, Graphic Designer</title>
-<link rel="modulepreload" href="assets/vendor/three/three.module.js">
+<link rel="preload" href="assets/3d/poster.webp" as="image" fetchpriority="high">
 <link rel="preload" href="assets/fonts/sticky.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="assets/3d/claw-machine.glb.gz" as="fetch" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
 { "imports": {
@@ -40,7 +39,11 @@
      The page stays here. -->
 <main class="play-3d" id="play">
   <h1 class="sr-only" data-i18n="nav.play">PLAY AREA</h1>
+  <!-- the first thing a slow line shows: the machine as the real scene draws it (play.js, the 3D scene
+       then fades in over it in the same place), and how far the model has come -->
+  <img class="stage-poster" id="stage-poster" src="assets/3d/poster.webp" width="1300" height="1000" alt="" fetchpriority="high">
   <div class="stage" id="stage" aria-hidden="true"></div>
+  <p class="play-load" id="play-load" role="status"><span data-i18n="play.loading">LOADING</span><span id="play-load-pct"></span></p>
   <button class="see-work" id="see-work" type="button"><span data-i18n="play.coin">COIN ME</span></button>
   <p class="ball-name" id="ball-name" aria-live="polite"></p>
   <!-- after a round: the prize hangs in the air, the machine blurs behind it, and this sheet of other
@@ -62,6 +65,9 @@
 <div class="lid" id="lid" aria-hidden="true"><span class="lid-word">ZIHE WANG</span></div>
 <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
+<!-- the heavy files start only after the poster above has been asked for: on a slow line it must not queue behind them -->
+<link rel="modulepreload" href="assets/vendor/three/three.module.js">
+<link rel="preload" href="assets/3d/claw-machine.glb.gz" as="fetch" crossorigin>
 <script src="media.js"></script>
 <script src="data.js"></script>
 <script src="i18n.js"></script>

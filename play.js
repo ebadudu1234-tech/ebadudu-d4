@@ -33,14 +33,17 @@ import { VerticalBlurShader } from 'three/addons/shaders/VerticalBlurShader.js';
 
 const stage = document.getElementById('stage');
 const label = document.getElementById('see-work');
-const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
-if (touch) label.classList.add('is-on', 'is-touch');
+const poster = document.getElementById('stage-poster');
+const loading = document.getElementById('play-load'), loadPct = document.getElementById('play-load-pct');
+const touch =!matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (touch) label.classList.add('is-touch');
 
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
 } catch (e) {
   label.classList.add('is-flat');
+  loading.hidden = true;
   throw e;
 }
 renderer.setPixelRatio(Math.min(2, devicePixelRatio));
@@ -236,7 +239,15 @@ const modelUrl = async () => {
   try {
     const r = await fetch(`${plain}.gz`);
     if (!r.ok) return plain;
-    const body = await r.blob();
+    const total = +r.headers.get('content-length');
+    const reader = r.body.getReader(), chunks = [];
+    let got = 0;
+    for (let c = await reader.read(); !c.done; c = await reader.read()) {
+      chunks.push(c.value);
+      got += c.value.length;
+      if (total) loadPct.textContent = ` ${Math.min(99, Math.round((got / total) * 100))}%`;
+    }
+    const body = new Blob(chunks);
     const [a, b] = new Uint8Array(await body.slice(0, 2).arrayBuffer());
     const packed = a === 0x1f && b === 0x8b;   // a host may have unpacked it already on the way
     return URL.createObjectURL(packed ? await new Response(body.stream().pipeThrough(new DecompressionStream('gzip'))).blob() : body);
@@ -376,7 +387,7 @@ modelUrl().then((url) => new GLTFLoader().load(url, async (gltf) => {
   coin.visible = false;
   machine.add(coin);
 
-  if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON, play, limits, camera, view: null, openSheet, closeSheet, show, prizeBall: () => prize, sheetInfo: () => colItems };
+  if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON, play, limits, camera, view: null, canvas: renderer.domElement, draw: () => composer.render(), openSheet, closeSheet, show, prizeBall: () => prize, sheetInfo: () => colItems };
   // the ball's canvas learns the ball now, so that it does not stutter the moment it is picked up
   front.add(show.holder);
   show.holder.add(prize.mesh);
@@ -390,8 +401,11 @@ modelUrl().then((url) => new GLTFLoader().load(url, async (gltf) => {
   fit();
   ready = true;
   stage.classList.add('is-ready');
+  if (touch) label.classList.add('is-on');
+  loading.hidden = true;
+  setTimeout(() => poster.remove(), 900);   // once the scene has faded in over it
   shadowTail = 120;
-}, undefined, () => label.classList.add('is-on', 'is-flat')));
+}, undefined, () => { label.classList.add('is-on', 'is-flat'); loading.hidden = true; }));
 
 // ---------- the claw as bodies: a sphere for the hub, small spheres along every prong ----------
 // a prong in its pivot's frame (the Blender script's A, B, C, turned into this page's axes): A at the
