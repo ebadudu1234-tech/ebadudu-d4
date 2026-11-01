@@ -692,3 +692,4 @@
 | `7131af1` | 修掉切换页面时的白屏闪烁 |
 | `f023cf2` | three.js 移出 build 文件夹，修好线上 Play Area 模型不显示 |
 | `a1a94a7` | 国内加载优化：模型 gzip、小物件 WebP、_headers 缓存，首页 2.9 MB → 445 KB |
+| `8aafffa` | Play 先显示静态图和加载进度，模型就绪后淡入 |
