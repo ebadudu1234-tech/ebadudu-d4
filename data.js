@@ -285,12 +285,14 @@ const GALLERY = [
   'planting-pen', 'switchback',
 ];
 
-/* PLAY AREA, the sheet after a round: the other works, the two best media items of each (one for a
-   work that is a single film). They are shown mixed up, in a new order every visit. */
+/* PLAY AREA, the sheet after a round: the other works, the five best media items of each (fewer only
+   where a work has fewer: Modular Typefaces has four, Lotus and Artificial Octopus are one film each).
+   They are shown mixed up, in a new order every visit. */
 const SHEET = {
-  'under-the-cyber-skin': [1, 4], sonar: [0, 2], toyukukoku: [2, 11], lotus: [0], ocupus: [0], leviairab: [0, 2],
-  'game-zine': [0, 3], 'modular-typefaces': [0, 1], allodox: [0, 3], 'ungreen-shop': [0, 4], yiwugo: [0, 5],
-  'nuclear-tide': [0, 4], 'old-street': [0, 5], restaurant: [0, 5],
+  'under-the-cyber-skin': [1, 4, 3, 5, 0], sonar: [0, 2, 1, 4, 6], toyukukoku: [2, 11, 6, 7, 9], lotus: [0], ocupus: [0],
+  leviairab: [0, 2, 4, 1, 3], 'game-zine': [0, 3, 1, 5, 6], 'modular-typefaces': [0, 1, 2, 3], allodox: [0, 3, 1, 5, 4],
+  'ungreen-shop': [0, 4, 5, 3, 6], yiwugo: [0, 5, 4, 1, 3], 'nuclear-tide': [0, 4, 2, 3, 1], 'old-street': [0, 5, 2, 4, 6],
+  restaurant: [0, 5, 4, 2, 3],
 };
 
 /* (from D1, not used on D4's pages) /* Home page grid, two per row, rows alternate small · large / large · small
