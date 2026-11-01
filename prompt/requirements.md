@@ -641,3 +641,4 @@
 | `b743f0a` | PLAY AREA Sheet：作品无限显示，一直滚不到底 |
 | `83b62c3` | PLAY AREA Sheet：两个 motion 作品放在第一页最上面 |
 | `e451d8a` | PLAY AREA Sheet：年份越新越靠上，同一作品不相邻 |
+| `e39868a` | PLAY AREA：球的颜色变化加快速过渡（0.18 秒） |
