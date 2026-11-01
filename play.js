@@ -54,13 +54,21 @@ stage.append(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 50);
 const pmrem = new THREE.PMREMGenerator(renderer);
+// the ball, once picked up, has a transparent canvas of its own above everything (the blurred scene,
+// the sheet, the lightbox), so it stays sharp and can fly over them
+const topR = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+topR.setPixelRatio(Math.min(2, devicePixelRatio));
+topR.setClearColor(0x000000, 0);
+topR.outputColorSpace = THREE.SRGBColorSpace;
+topR.toneMapping = THREE.NoToneMapping;
+topR.domElement.className = 'ball-layer';
+document.body.append(topR.domElement);
 new EXRLoader().load('assets/3d/studio.exr', (tex) => {
   tex.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = pmrem.fromEquirectangular(tex).texture;   // reflections only; the page stays white
-  front.environment = scene.environment;
+  front.environment = new THREE.PMREMGenerator(topR).fromEquirectangular(tex).texture;
   tex.dispose();
 });
-// `front`: what stays sharp over the blurred scene (the ball once it is picked up): drawn after the blur
 const front = new THREE.Scene();
 const frontKey = new THREE.DirectionalLight(0xffffff, 1.05);
 frontKey.position.set(-1.5, 2.5, 3);
@@ -76,11 +84,6 @@ const blurs = [[HorizontalBlurShader, 'h', 7], [VerticalBlurShader, 'v', 7], [Ho
   composer.addPass(pass);
   return { pass, axis, px };
 });
-const frontPass = new RenderPass(front, camera);
-frontPass.clear = false;
-frontPass.clearDepth = true;
-frontPass.enabled = false;
-composer.addPass(frontPass);
 composer.addPass(new OutputPass());
 
 // the floor: white; the machine's baked soft shadow on it, and live shadows of what moves (a ball, the coin)
@@ -358,6 +361,12 @@ new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
   machine.add(coin);
 
   if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON, play, limits, camera, view: null, openSheet, closeSheet, show, prizeBall: () => prize };
+  // the ball's canvas learns the ball now, so that it does not stutter the moment it is picked up
+  front.add(show.holder);
+  show.holder.add(prize.mesh);
+  topR.compile(front, camera);
+  machine.add(prize.mesh);
+  front.remove(show.holder);
   // let the pile settle before it shows; where each ball then lies is its place
   for (let i = 0; i < 600; i++) phys.step(1 / 120);
   balls.forEach((b) => { b.home = b.body.position.clone(); b.homeQ = b.body.quaternion.clone(); });
@@ -564,12 +573,13 @@ const real = (ms) => ms / PACE;   // a time in real milliseconds, whatever the r
 const sheet = document.getElementById('sheet'), sheetGrid = document.getElementById('sheet-grid');
 const ballName = document.getElementById('ball-name');
 const lb = document.getElementById('lightbox'), lbMedia = document.getElementById('lb-media');
-const lbDot = document.getElementById('lb-dot'), lbName = document.getElementById('lb-name'), lbBack = document.getElementById('lb-back');
-const show = { on: false, k: 0, pan: 0, holder: new THREE.Group(), from: new THREE.Vector3(), to: new THREE.Vector3(), r: 150, cx: 0, cy: 0 };
-// the picture inside the ball: a skin a little over the ball, printed straight on from the front
-const picGeo = new THREE.SphereGeometry(R * 1.07, 64, 48);
+const lbName = document.getElementById('lb-name'), lbBack = document.getElementById('lb-back');
+const show = { on: false, k: 0, pan: 0, lb: 0, holder: new THREE.Group(), from: new THREE.Vector3(), to: new THREE.Vector3(), r: 150, cx: 0, cy: 0 };
+// the picture on the ball: a skin just over its surface, printed straight on from the front; the
+// sunglasses and the smile stand proud of it, so only the ball's material changes
+const picGeo = new THREE.SphereGeometry(R * 1.004, 64, 48);
 {
-  const pos = picGeo.attributes.position, uv = picGeo.attributes.uv, d = 2 * R * 1.07;
+  const pos = picGeo.attributes.position, uv = picGeo.attributes.uv, d = 2 * R * 1.004;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / d + 0.5, pos.getY(i) / d + 0.5);
 }
 const picMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: 0, envMapIntensity: 0.7 });
@@ -603,9 +613,7 @@ async function showPicture(it) {
   pic.visible = true;
   const o0 = picMat.opacity;
   picMat.opacity = Math.min(o0, 0.55);
-  tween(real(240), (t) => { picMat.opacity = Math.max(picMat.opacity, 0.55 + 0.45 * t); }, ease.out).then(() => {
-    if (show.on && !show.closing) prize.mesh.visible = false;   // the picture covers the ball's own face
-  });
+  tween(real(240), (t) => { picMat.opacity = Math.max(picMat.opacity, 0.55 + 0.45 * t); }, ease.out);
 }
 // the other works, the two best pictures of each (SHEET in data.js), all mixed up
 const shuffled = (list) => {
@@ -630,14 +638,23 @@ sheetGrid.addEventListener('click', (e) => {
   lbMedia.innerHTML = it.m.type === 'video'
     ? `<video src="${it.m.src}" poster="${it.src}" autoplay muted loop playsinline></video>`
     : `<img src="${it.m.src}" alt="${it.title.replace(/"/g, '&quot;')}">`;
-  lbDot.style.backgroundImage = `url("${it.src}")`;
   lbName.textContent = it.title;
   lb.hidden = false;
+  document.body.classList.add('is-lightbox');
   requestAnimationFrame(() => { lb.classList.add('is-on'); lbBack.focus(); });
+  ballTo(1);
 });
+// the ball between its place beside the sheet (0) and the lightbox's top left corner (1)
+let ballRun = 0;
+function ballTo(v) {
+  const run = ++ballRun, v0 = show.lb;
+  tween(real(620), (t) => { if (run === ballRun) show.lb = v0 + (v - v0) * t; }, ease.inOut);
+}
 function closeLightbox() {
   lb.classList.remove('is-on');
-  setTimeout(() => { lb.hidden = true; lbMedia.innerHTML = ''; }, 300);
+  document.body.classList.remove('is-lightbox');
+  ballTo(0);
+  setTimeout(() => { lb.hidden = true; lbMedia.innerHTML = ''; }, 350);
   if (lbFrom) lbFrom.focus();
 }
 lbBack.addEventListener('click', closeLightbox);
@@ -660,7 +677,7 @@ function openSheet() {
   b.mesh.position.set(0, 0, 0);
   b.mesh.traverse((o) => { o.castShadow = false; });
   show.on = true;
-  frontPass.enabled = true;
+  topR.domElement.classList.add('is-on');
   blurs.forEach((x) => { x.pass.enabled = true; });
   document.body.classList.add('is-sheet');
   setOver(false);
@@ -676,12 +693,11 @@ async function closeSheet() {
   sheet.classList.remove('is-on');
   ballName.classList.remove('is-on');
   document.body.classList.remove('is-sheet');
-  b.mesh.visible = true;
   await tween(real(650), (t) => { show.pan = 1 - t; b.mesh.scale.setScalar(1 - t); show.holder.scale.setScalar(1 - t); }, ease.inOut);
   show.on = false;
+  topR.domElement.classList.remove('is-on');
   show.closing = false;
   show.k = 0;
-  frontPass.enabled = false;
   blurs.forEach((x) => { x.pass.enabled = false; });
   sheet.hidden = true;
   front.remove(show.holder);
@@ -702,6 +718,10 @@ function ballSpot(out) {
   show.cx = narrow ? W / 2 : sheet.offsetLeft / 2;
   show.cy = narrow ? sheet.offsetTop / 2 + 24 : H * 0.5;
   show.r = narrow ? Math.min(W * 0.2, sheet.offsetTop * 0.26) : Math.min(sheet.offsetLeft * 0.38, H * 0.24);
+  // on the way to, or in, the lightbox's corner, right after the back button (see .lb-back)
+  show.cx += (24 + 52 + 14 + 26 - show.cx) * show.lb;
+  show.cy += (24 + 26 - show.cy) * show.lb;
+  show.r += (26 - show.r) * show.lb;
   const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const d = (R * H) / (2 * show.r * tan);   // the distance at which the ball is that big
   toWorld.set(((show.cx / W) * 2 - 1) * d * tan * camera.aspect, (1 - (show.cy / H) * 2) * d * tan, -d);
@@ -749,6 +769,7 @@ function fit() {
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h);
   composer.setSize(w, h);
+  topR.setSize(w, h);
   bloom.setSize(w, h);
   camera.aspect = w / h;
   const vfov = THREE.MathUtils.degToRad(camera.fov);
@@ -865,4 +886,5 @@ renderer.setAnimationLoop(() => {
   if (inner) inner.intensity += (innerBase * k - inner.intensity) * 0.12;
   place();
   composer.render();
+  if (show.on) topR.render(front, camera);
 });
