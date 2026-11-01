@@ -586,6 +586,12 @@ const picMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3,
 const pic = new THREE.Mesh(picGeo, picMat);
 pic.visible = false;
 show.holder.add(pic);
+const topMat = picMat.clone();
+const picTop = new THREE.Mesh(new THREE.SphereGeometry(R * 1.006, 64, 48), topMat);
+picTop.geometry.setAttribute('uv', picGeo.attributes.uv);
+picTop.renderOrder = 1;
+picTop.visible = false;
+show.holder.add(picTop);
 // each work's one material: its colour, or two of them as a gradient (BALLS in data.js)
 const texOf = new Map();
 function ballTexture(colors) {
@@ -603,20 +609,31 @@ function ballTexture(colors) {
   }
   return texOf.get(key);
 }
-let picAsked = '';
+let picAsked = '', picRun = 0;
+const setSkin = (mesh, mat, tex, opacity = 1) => {
+  const first = !mat.map;
+  mat.map = tex;
+  if (first) mat.needsUpdate = true;
+  mat.opacity = opacity;
+  mesh.visible = true;
+};
 function showPicture(it) {
   ballName.textContent = it.title;
   ballName.classList.add('is-on');
   const key = it.ball.join();
   if (picAsked === key) return;
   picAsked = key;
-  const first = !picMat.map;
-  picMat.map = ballTexture(it.ball);
-  if (first) picMat.needsUpdate = true;
-  pic.visible = true;
-  const o0 = picMat.opacity;
-  picMat.opacity = Math.min(o0, 0.55);
-  tween(real(240), (t) => { picMat.opacity = Math.max(picMat.opacity, 0.55 + 0.45 * t); }, ease.out);
+  const run = ++picRun, tex = ballTexture(it.ball);
+  // the colour on the ball stays underneath while the new one fades in over it, quickly
+  if (topMat.map && topMat.opacity > 0.5) setSkin(pic, picMat, topMat.map);
+  topMat.opacity = 0;
+  setSkin(picTop, topMat, tex, 0);
+  tween(real(180), (t) => { if (run === picRun) topMat.opacity = t; }, ease.out).then(() => {
+    if (run !== picRun) return;
+    setSkin(pic, picMat, tex);
+    topMat.opacity = 0;
+    picTop.visible = false;
+  });
 }
 // the other works, the five best pictures of each (SHEET in data.js), all mixed up
 const shuffled = (list) => {
@@ -767,6 +784,9 @@ async function closeSheet() {
   pic.visible = false;
   picMat.opacity = 0;
   picAsked = '';
+  picRun++;
+  picTop.visible = false;
+  topMat.opacity = 0;
   machine.add(b.mesh);
   b.mesh.traverse((o) => { o.castShadow = true; });
   b.free = false;
@@ -799,6 +819,7 @@ function stepSheet(t) {
   camera.getWorldQuaternion(camQ);
   prize.mesh.quaternion.slerp(camQ, 0.08);
   pic.quaternion.copy(camQ);
+  picTop.quaternion.copy(camQ);
   const W = stage.clientWidth * renderer.getPixelRatio(), H = stage.clientHeight * renderer.getPixelRatio();
   blurs.forEach((x) => { x.pass.uniforms[x.axis].value = (x.px * renderer.getPixelRatio() * show.pan) / (x.axis === 'h' ? W : H); });
   ballName.style.left = `${show.cx}px`;
