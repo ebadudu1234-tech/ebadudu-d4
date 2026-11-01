@@ -556,6 +556,12 @@
 - 结果：Play 页首次加载 8 → 4.6 MB；Sheet 滚动 44 张缩略图 3.2 MB（之前 35 张 12.9 MB）。
 - 没有实测到的：真实弱电脑上的帧率（窗格在后台被限速）。
 
+## 3BR. 2026-11-01：外部库和字体全部放进网站
+
+- 之前 three.js、cannon-es、matter.js、justified-layout、Google 字体和中文像素字体都是打开页面时从国外服务器取的，国内可能很慢甚至打不开。现在全部放在 `assets/vendor/` 和 `assets/fonts/`，网站不再请求任何外部地址，约多 3.2 MB（说明见 `assets/vendor/README.md`）。
+- 字体写进 `style.css` 的 `@font-face`；中文像素字体 78 个小文件，切到中文时只下载用到的部分。
+- 检查：Play、首页、作品页都没有外部请求，功能正常。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

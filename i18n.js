@@ -294,7 +294,7 @@ if (LANG === 'zh') {
   // it stands in for Sticky and Silkscreen, which have no Chinese letters
   const font = document.createElement('link');
   font.rel = 'stylesheet';
-  font.href = 'https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-fusion-pixel-font@0.0.1/dist/12px/monospaced/zh_hans/Fusion-Pixel-12px-Monospaced-Simplified-Chinese.css';
+  font.href = 'assets/fonts/fusion-pixel/fusion-pixel.css';
   document.head.append(font);
 
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n, el.textContent); });
