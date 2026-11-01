@@ -267,9 +267,9 @@ function setupWork() {
     const b = e.target.closest('.btn-secondary');
     if (b) show(b.dataset.view);
   });
-  let saved = 'gallery';
-  try { saved = sessionStorage.getItem('d4-view') || 'gallery'; } catch (e) {}
-  show(saved === 'index' ? 'index' : 'gallery');
+  // INDEX is hidden for now (the switch in work.html has `hidden`): GALLERY always shows. To bring it
+  // back, take `hidden` off #views and show the saved view here
+  show('gallery');
 }
 
 /* A toy picture's outline: the convex hull of its opaque pixels, in px around its centre, for its
@@ -545,7 +545,10 @@ function renderProject(root) {
   // the paragraphs are spread evenly over them, the first one beside the first picture (Figma
   // row 1). With fewer such pictures than paragraphs, neighbouring paragraphs share one picture;
   // a work with no picture besides its cover puts the cover itself beside the words.
-  const paras = [...(p.text || [p.intro, p.detail].filter(Boolean))];
+  // a work with `sections` is laid out by hand further down: its pictures leave this builder
+  const pool = new Map(rest.map((m) => [m.idx, m]));
+  if (p.sections) rest.length = 0;
+  const paras = p.sections ? [] : [...(p.text || [p.intro, p.detail].filter(Boolean))];
   let heroInRow = false;
   let cands = rest.filter((m) => !bound(m));
   if (paras.length && !cands.length && hero) {
@@ -737,7 +740,7 @@ function renderProject(root) {
   // the first words beside the first picture that can carry them, then the gallery in order;
   // each picture that carries words opens its own row of words
   if (anchors.size) textRow([...anchors.keys()][0], true);
-  if (seq.length) rows.push({ pics: true, cells: [{ kind: 'seq', m: seq[0], start: 1, span: 4, dom: true }] });
+  if (seq.length && !p.sections) rows.push({ pics: true, cells: [{ kind: 'seq', m: seq[0], start: 1, span: 4, dom: true }] });
   while (rest.length) {
     if (anchors.has(rest[0])) { textRow(rest[0], false); continue; }
     // big pictures and fixed pairs keep their own rows; without the layout library (offline) the
@@ -776,10 +779,25 @@ function renderProject(root) {
       : mediaHtml(c.m, { alt: altOf(c.m) });
     return `<figure class="${cls}" style="${style}"><div class="wipe">${inner}</div></figure>`;
   };
-  // the next work in the order of the view this page was opened from: GALLERY's six works in
-  // gallery order, or every work in INDEX order (also the default, e.g. for a shared link)
-  const from = new URLSearchParams(location.search).get('from') === 'gallery' ? 'gallery' : 'index';
-  const gal = from === 'gallery' ? galleryWorks() : [];
+  // `sections` (the GALLERY works): the words in column 1, the pictures in columns 2–4. A section is
+  // one block of words and the rows beside it. A row of one picture takes all three columns at its
+  // own shape (scenes and main pieces); a row of three takes one column each at one height (small
+  // objects). 'seq' is the sequence frame. Nothing is sticky: the words scroll with the page
+  const sectionsHtml = () => p.sections.map((sec, s) => {
+    let n = 0;
+    const rowsHtml = sec.map((row) => {
+      if (row === 'seq') return `<div class="p-pics">${cellHtml({ kind: 'seq', m: seq[0], span: 3, dom: true }, n++)}</div>`;
+      const pics = row.map((i) => pool.get(i));
+      const rs = pics.map(ratio);
+      // three in a row share one shape: between theirs, or the first one's if a film is framed to it
+      const r = pics.length === 1 ? null : pics.some((m) => m.frame) ? rs[0] : Math.sqrt(Math.min(...rs) * Math.max(...rs));
+      return `<div class="p-pics">${pics.map((m) => cellHtml({ kind: 'pic', m, span: pics.length === 1 ? 3 : 1, r, dom: true }, n++)).join('')}</div>`;
+    }).join('');
+    return `<section class="p-sec"><div class="p-words reveal"><p class="p-text${s ? '' : ' first'}">${esc(p.blocks[s])}</p></div><div class="p-stack">${rowsHtml}</div></section>`;
+  }).join('');
+  // the next work: GALLERY's six in gallery order; any other work (opened from the home page's
+  // toys) in the order of all the works
+  const gal = galleryWorks();
   const seqOf = gal.includes(p) ? gal : ORDER;
   const next = seqOf[(seqOf.indexOf(p) + 1) % seqOf.length];
   root.innerHTML = `
@@ -790,7 +808,7 @@ function renderProject(root) {
       <h1 class="p-title reveal">${esc(p.title)}</h1>
       <div class="p-meta reveal" style="--d:.05s">${tagsHtml(p.tags)}${p.subtitle ? `<p class="p-sub">${esc(p.subtitle)}</p>` : ''}</div>
     </div>
-    <div class="p-body">${rows.map((r) => `<div class="p-row${r.pics ? ' pics' : ''}${r.hr ? ' same' : ''}"${r.hr ? ` style="--hr:${r.hr.toFixed(4)}"` : ''}>${r.cells.map(cellHtml).join('')}</div>`).join('')}</div>
+    <div class="p-body">${p.sections ? sectionsHtml() : rows.map((r) => `<div class="p-row${r.pics ? ' pics' : ''}${r.hr ? ' same' : ''}"${r.hr ? ` style="--hr:${r.hr.toFixed(4)}"` : ''}>${r.cells.map(cellHtml).join('')}</div>`).join('')}</div>
     <nav class="p-next" aria-label="${t('project.next', 'Next project')}"><span class="mono">${t('project.next', 'Next project')}</span><a href="${projectUrl(next, seqOf === gal ? 'gallery' : 'index')}"><span>${esc(next.title)} →</span><img src="${toyOf(next)}" alt=""></a></nav>`;
   // (a work with only its cover shows the cover in the first row, beside the words)
   const heroVideo = root.querySelector(heroInRow ? '.p-row video' : '.p-hero video');

@@ -513,6 +513,19 @@
 - **所有锐利直角加圆角**：凡是夹角超过 60° 的边（挖洞留下的边、窗口和出奖口的开口边、各种薄片的边）都倒一个小圆角，最大 6 mm，薄零件按厚度缩小；原来的倒角分段从 3 段加到 5 段。碰撞体按包围盒算，物理不受影响。
 - 其他细节、材质、灯光、角度都没动。
 
+## 3BO. 2026-11-01：隐藏 INDEX；GALLERY 六个作品详情页改成左文右图
+
+- **WORK 页**：先隐藏 GALLERY / INDEX 切换和 INDEX 视图，只显示六个大图作品（代码保留，`work.html` 的 `#views` 去掉 `hidden`、`main.js` 改回读取保存的视图就能恢复）。INDEX 里的其余作品页面没有改。
+- **详情页版式**（After Dada、5:50 Cafe、Code For Fun、DADA! DADA!、Daily Sprout、Switchback，写在 `data.js` 的 `sections` 和 `blocks`，中文在 `i18n.js` 的 `blocks`）：
+  - 顶部大图、标题不变；下面文字都在第 1 栏，图片在第 2–4 栏。
+  - 每行都占满三栏：场景和重要产出占一整行（三栏），小物品一栏一张、一行三张，同一行高度一致。
+  - 文字拆分、扩写成多段：每 1–3 行图片就有一段，内容和同一行的图片相关。文字块不吸附，只跟着页面滚动。
+  - 手机上文字在图片上方；一行三张的变成两张并排、一张在下。
+- **文字来源**：各作品的 Project Description；Switchback 的 `switchback-12.pdf`（访谈洞察）、Daily Sprout 的 `pack-mid.pdf`（用户画像、备选名字、材料）、Code For Fun 的 `exhibition board.pdf`（课程、愿景、Circuit Spark 套件）、DADA 的报纸 PDF（背景、时间线、Object = Art）、The Eye That Dreams 的跨页（概述、芭蕾、时间线）。5:50 的 PDF 文字是转曲的，读不出来，所以这个作品只用 Project Description。
+- 原来的 `text` 段落留在数据里（其余页面的逻辑不变）；这六个作品显示的是 `blocks`。
+- Next project：这六个作品永远按 GALLERY 的顺序走。
+- 检查：六个作品的图片全部用上、不重复，每行都占满三栏；桌面、手机宽度和中文都正常，没有报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

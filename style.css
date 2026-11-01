@@ -334,6 +334,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .headline .smile { margin-left: -.22em; letter-spacing: -.26em; }   /* a little nearer the name, too */
 .headline .smile .eyes { position: relative; top: .1em; }   /* the eyes sit a little lower, in the middle of the mouth */
 /* the GALLERY / INDEX switch ends on the right margin, level with the foot of the headline */
+.views[hidden] { display: none; }
 .views { grid-column: 4; justify-self: end; display: flex; gap: 24px; margin-bottom: .5em; }
 .gallery-view, .index-view { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(40px, calc(75 * var(--u)), 75px); }
 .gallery-view[hidden], .index-view[hidden] { display: none; }
@@ -434,6 +435,14 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .p-text.first { color: var(--ink); }
 /* several paragraphs beside one picture */
 .p-words .p-text + .p-text { margin-top: 1em; }
+/* a GALLERY work: each section has its words in column 1 and its rows of pictures in columns 2–4;
+   a row is one picture across the three columns, or three pictures one column each */
+.p-sec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); padding-inline: var(--m); align-items: start; }
+.p-sec .p-words { grid-column: 1; }
+.p-sec .p-text { margin-top: 0; color: var(--ink); }
+.p-stack { grid-column: 2 / -1; display: grid; row-gap: var(--g); }
+.p-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); }
+.p-pics > .cell { grid-column: span var(--span); }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
 .cell.seq .wipe, .cell.swap .wipe { background: #fff; }
 .cell.seq img, .cell.swap img { object-fit: contain; opacity: 0; transition: opacity .6s ease; }
@@ -633,6 +642,12 @@ body.is-over-machine { cursor: pointer; }
   /* pictures side by side on a phone (one column each) share the row's shape too */
   .p-row.same .cell { height: auto; aspect-ratio: var(--rn); }
   .p-row.same .cell.m1 { aspect-ratio: var(--r); }
+  /* a GALLERY work: the words above their pictures; of three small ones, two side by side, one below */
+  .p-sec { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .p-sec .p-words, .p-stack { grid-column: 1; }
+  .p-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--g); }
+  .p-pics > .cell { grid-column: span 2; }
+  .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-next .mono, .p-next a { grid-column: 1 / -1; }
   .p-next a { margin-top: 10px; }
   /* ABOUT: the text first, then the toys' panel below it at full width */

@@ -30,6 +30,10 @@
    words     : [a, b] the media item each paragraph sits beside, in order (default: spread evenly)
    frame     : { index: [x, y, w, h] } shows only that part of a film (parts of its width and height), e.g. to line up two phone mockups
    withWords : [[a, b]] media items that share the row of the words beside them, one size each (the first one carries the words)
+   sections  : the GALLERY works' layout, by hand: a list of sections, each a list of rows. A row of one
+               media item takes the three columns beside the words (scenes, main pieces), a row of three takes one
+               column each (small objects); 'seq' is the sequence frame. Every row fills the three columns
+   blocks    : the words of each section, in order (they sit in column 1 and scroll with the page)
    color     : the colour of the lid (the black screen between pages) on the way to this work, and
    ink       : the colour of the work's name on it; both picked from the work's own pictures, as the work
                pairs them (Daily Sprout's yellow on its green), dark enough apart to read (tools/work-colors.js
@@ -38,11 +42,15 @@
 const PROJECTS = [
   {
     slug: '550-cafe', title: '5:50 Cafe', year: 2026, tags: ['BRAND', 'SPACE', 'PACKAGING', 'WEB'], cover: 0, color: '#573718', ink: '#f3cb16',
-    // 11-13: the three laptop mockups (5:50 CAFE, CASHEW, PEANUT), one row, one size
-    together: [[11, 12, 13]],
-    // 14 + 15: the enamel pins and the takeaway bag, side by side with the last paragraph
-    withWords: [[14, 15]],
     subtitle: 'Brand identity, space, packaging, web',
+    // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
+    sections: [[[1], [2], [3]], [[6, 14, 15], [7], [8]], [[4, 5, 9], [10]], [[11], [12], [13]]],
+    blocks: [
+      `Most boba and desserts are too sweet. Online, many people call traditional boba "cloyingly sweet" or even "gross." At the same time, brown sugar is usually seen as an ingredient, not a snack. I wanted to change that. 5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day. The visit is simple: walk in, choose your brown sugar, pair it with a bite and take a seat. Inside, the counter has a half circle of flower tiles, and every stool top shows one flavour.`,
+      `The whole system comes from eight flavours: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavour became a small flower-like icon with its own shape and color, and the icons repeat into pattern tiles. Staff wear green patterned aprons with enamel pins of the flavour icons, and the takeaway bag is closed with a flavour sticker. The cups have their own patterns too, so warm, balanced milk tea and small bites come to the table in the same language as the room.`,
+      `The logo is simple: a soft yellow circle with one small dark dot, and the name 5:50 in a curvy display type. The palette has six names: Still, Caramel, Fuji Apples, Freshness, Sun Light and Warm Light. A poster on the wall invites people to collect stamps, and the "GO NUTS! AT 5:50 CAFE" posters take the tiles out to the street. The "Collect the Moments" gift box has small flavour boxes inside.`,
+      `The website gives each flavour its own page, with its icon, its pattern and one line. Cashew: "Toasted caramel sweetness, not loud sugar." The big 5:50 CAFE letters and the tiles from the storefront open the site, so it feels like the same place.`,
+    ],
     text: [
       `Most boba and desserts are too sweet. Online, many people call traditional boba "cloyingly sweet" or even "gross." At the same time, brown sugar is usually seen as an ingredient, not a snack. I wanted to change that. 5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day. It offers warm, balanced milk tea and small bites, not loud, over-sweet boba. The visit is simple: walk in, choose your brown sugar, pair it with a bite and take a seat.`,
       `The whole system comes from eight flavours: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavour became a small flower-like icon with its own shape and color, and the icons repeat into pattern tiles. The logo is simple: a soft yellow circle with one small dark dot, and the name 5:50 in a curvy display type. The palette has six names: Still, Caramel, Fuji Apples, Freshness, Sun Light and Warm Light.`,
@@ -53,6 +61,14 @@ const PROJECTS = [
     // sequence: hand sketch → line drawing → labelled render, taking turns under the intro
     slug: 'switchback', title: 'Switchback', year: 2026, tags: ['PRODUCT', 'BRAND'], cover: 5, sequence: [1, 2, 3], color: '#060a06', ink: '#adb82d',
     subtitle: 'Product design, brand',
+    // the moments · sketches and the walk · harness portraits, hang card, hood film · the feeding kit
+    sections: [[[4], [5]], ['seq', [9]], [[7, 8, 13], [10]], [[11, 12, 6]]],
+    blocks: [
+      `Most mistakes with a dog happen in small moments: leaving a building, crossing the street, getting into a car. That is where the design should help the most. I started from these moments and asked: how might we design pet gear that feels comfortable, is easy to use and works as one system, so owners don't have to "manage the chaos"?`,
+      `I interviewed three dog owners, and they said the same things. "Smart" means comfort, fit and materials, not more tech. They judge everything as a system, not as single products. And they don't like harnesses with extra material. Nylon mesh can feel scratchy, stiff or hot, and straps across the armpit or shoulder make a dog freeze. A strap-heavy harness looks protective, but the dog resists wearing it. So the missing thing is not more features. It is a harness the dog will actually wear: secure without bulk.`,
+      `Switchback is a daily dog system for walks, the car and feeding. The harness has tech-mesh straps, a silicone grip, neon lime hardware and a sleek top webbing handle. The vest has a ripstop shell, perforated mesh, reflective piping and a hood that zips on and off: "Hood on, hood off, fast." The logo is one continuous line that loops into an S, in grey and neon lime on black, and it carries through to the hang-card packaging.`,
+      `One owner asked for two-bowl logic: one for food, one for water. For trips, there is an insulated bag with collapsible bowls and food boxes, and a small sling pouch with a bowl on the front. The clip points stay easy to reach, even under layers, so door, car and feeding stops are quick and smooth. "Feed stop in seconds." "Build your kit."`,
+    ],
     text: [
       `Most mistakes with a dog happen in small moments: leaving a building, crossing the street, getting into a car. I started from these moments and asked: how might we design pet gear that feels comfortable, is easy to use and works as one system, so owners don't have to "manage the chaos"?`,
       `I interviewed three dog owners, and they said the same things. "Smart" means comfort, fit and materials, not more tech. They judge everything as a system, not as single products. And they don't like harnesses with extra material. A strap-heavy harness looks protective, but the dog resists wearing it. So the missing thing is not more features. It is a harness the dog will actually wear.`,
@@ -74,6 +90,13 @@ const PROJECTS = [
     slug: 'planting-pen', title: 'Daily Sprout', year: 2026, tags: ['PACKAGING'], cover: 0, color: '#366836', ink: '#e8d303',
     swaps: [[1, 9], [2, 10], [3, 11]],
     subtitle: 'Package design',
+    // using it · the unfolded kit and the refills · sketches (each turns into its render), the store stand
+    sections: [[[5], [6]], [[7], [8]], [[1, 2, 3], [4]]],
+    blocks: [
+      `Daily Sprout is an easy planting system for beginners. I designed it for someone like a 26-year-old apartment renter with a small balcony. She works long hours, likes cooking at home and wants plants to help her feel calm after work. But gardening feels intimidating, too many seed packets feel generic, and it is hard to remember what was planted. So the planting pen does the hard part: it drops the seeds right into the soil.`,
+      `The kit has a planting pen, seed refills, grow cups and a measuring guide printed right on the package. When you open it, the box unfolds flat into a long ruler with "How to Use" on it, so you learn seed spacing and planting depth as you go. Inside, there is a yellow tray with six grow cups and a pulp tray for the pen. Each plant has its own refill box and color: strawberry, tomato, pepper, lettuce, basil and cilantro.`,
+      `I started from hand sketches and moved to clean structure renders. The materials are recycled or recyclable: E-flute corrugated board, a PaperFoam tray, molded pulp grow cups, a recycled polypropylene pen and PP cartridge tubes. Litho-laminate printing keeps the full green, the small text, the barcode and the measuring guide sharp. Daily Sprout was picked from forty possible names, and it stands in the aisle on its own green store stand, against the seed packets that look the same.`,
+    ],
     text: [
       `Daily Sprout is an easy planting system for beginners. I designed it for someone like a 26-year-old apartment renter with a small balcony. She works long hours, likes cooking at home and wants plants to help her feel calm after work. But for her, gardening feels scary, too many seed packets look the same, and it is hard to remember what she planted.`,
       `The kit has a planting pen, seed refills, grow cups and a measuring guide printed right on the package. It helps you start with six grow cups, learn seed spacing and planting depth, and later move your plants into a backyard garden. The box is green with yellow graphics and has a handle on top: "Planting Pen. 1 Pen + 5 Seed Refills + 6 Grow Cups." When you open it, the box unfolds flat into a long ruler with "How to Use" on it. Inside, there is a yellow tray with six grow cups and a pulp tray for the pen and seed cartridges. The pen drops the seeds right into the soil.`,
@@ -126,13 +149,23 @@ const PROJECTS = [
     // 17: the click film (no sound) opens the page and plays when the GALLERY card is touched
     hero: 17, hoverVideo: 17,
     // 12: the laptop mockup film; 13 + 14: the two phone mockup films, side by side at exactly one size
-    pairs: [[13, 14]], same: [[13, 14]],
+    same: [[13, 14]],
     // the two phones framed alike: both phone bodies the same height, level at the top and bottom, with 5%
     // space above and below (measured in the films: phone 13 at y 111-1505 of 1700, phone 14 at y 151-1776 of 1920)
     frame: { 13: [0.0083, 0.0244, 0.9367, 0.9018], 14: [0.0449, 0.0363, 0.9102, 0.9310] },
     // 15: the AR glasses' inner view (blocks on the grid) is left off
     hide: [15],
     subtitle: 'Brand identity, space, UI',
+    // the building and lobby · booth and pop-up · class posters · big type outdoors · web, app, AR · the small things
+    sections: [[[0], [4], [5]], [[1], [2], [3]], [[7], [8], [9]], [[10], [11], [6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
+    blocks: [
+      `Code For Fun is a coding education brand for kids aged 9 and up. Kids want fun, parents want real outcomes, and schools need something that can scale. Most platforms are only playful or too academic. I wanted one brand that is playful but serious. The vision: to make coding a joyful, accessible and future-ready skill for every child. The promise stands behind the front desk in the lobby: "Where Play Meets Promise."`,
+      `The logo comes from the brain. I looked at what each part of the brain does when kids code: logic and problem-solving, planning, memory of syntax and rules, reading code. Then I turned it into eight soft rings that sit together like a brain. The colors come from the aurora: Aurora Green and Mint Lake, with blue and purple. At the expo booth and in a pop-up made of stacked colorful rooms, the rings and the aurora colors become space.`,
+      `Each class has its own name and poster. Pixel Lab is digital art and design. Maker Hub is hands-on engineering with motors, sensors and circuits. Robo Lab is robots that move, detect and respond. HTML Hero teaches kids to build real web pages from scratch. The posters run on street walls, in a subway car and at a bus stop.`,
+      `For type, I used Cy ExtraBold for the long logo, the pixel font CS League for short words, and Cascadia Code for text, so everything feels a little like code. The class names stay clear at any size: on street billboards, on banners on lamp posts and on a big screen.`,
+      `The website says "The power of joyful coding," and the learning app keeps track of learning hours and daily tasks. The character is a small screen with a smiling face between < > brackets, and it can change color and mood. An AR glasses interface takes the same world off the screen.`,
+      `The Circuit Spark kit is a hands-on electronics set: kids snap together motors, lights, sensors and sound modules and see how electricity works, with no tools or coding knowledge. The brand carries on through business cards and letterhead, tote bags, T-shirts, a cap and staff ID badges. I also drew pixel-grid icons for the building, like restroom, elevator and back.`,
+    ],
     text: [
       `Code For Fun is a coding education brand for kids aged 9 and up. Kids want fun, parents want real outcomes, and schools need something that can scale. Most platforms are only playful or too academic. I wanted one brand that is playful but serious.`,
       `The logo comes from the brain. I looked at what each part of the brain does when kids code: logic and problem-solving, planning, memory of syntax and rules, reading code. Then I turned it into eight soft rings that sit together like a brain. The colors come from the aurora: Aurora Green and Mint Lake, with blue and purple. For type, I used Cy ExtraBold for the long logo, the pixel font CS League for short words, and Cascadia Code for text, so everything feels a little like code. The character is a small screen with a smiling face between < > brackets. It can change color and mood.`,
@@ -142,6 +175,14 @@ const PROJECTS = [
   {
     slug: 'after-dada', title: 'The Eye That Dreams', year: 2025, tags: ['EDITORIAL', 'ZINE'], cover: 0, color: '#0a3648', ink: '#fbfdc7',
     subtitle: 'Editorial design, zine',
+    // overview · cut-outs and the bowler hat · Breton and the painters · the ballet and the timeline
+    sections: [[[1], [2], [3, 4, 5]], [[6], [7], [8, 9, 11]], [[10], [12]], [[13], [14]]],
+    blocks: [
+      `A zine about what came after Dada: Surrealism. It emerged in Paris in the early 1920s as a radical response to the trauma of World War I. Instead of rejecting meaning, it set out to unleash the hidden structures of thought that lie in dreams, desire and the unconscious. The zine goes through an overview, the Manifestoes of Surrealism and Surrealism and the ballet.`,
+      `Juxtaposition was Surrealism's central strategy, so it became the layout too. Objects are cut out and float on the page: an open book, scissors, an old key, a shoe, an open door. Tall condensed headlines sit in a lot of white space, with small serif text. Paintings, photos and these cut-outs sit side by side, so one image leads you into another, like in a dream.`,
+      `André Breton's Surrealist Manifesto of 1924 promoted automatic writing, dream logic and the liberation of thought. In the 1920s and 30s the movement flourished across painting, poetry, film and photography, with artists like Dalí, Ernst, Magritte and Man Ray creating dreamlike images and strange juxtapositions. These spreads let that work take over the page.`,
+      `In 1926, Max Ernst and Joan Miró were commissioned by Serge Diaghilev to design sets for Romeo and Juliet, and the Paris premiere provoked a Surrealist scandal. The zine then closes with a timeline in six big numbers, from the 1910s to today, and the line "The imagination is on the verge of reclaiming its rights."`,
+    ],
     text: [
       `A zine about what came after Dada: Surrealism. It goes through an overview, the Manifestoes of Surrealism and Surrealism and the ballet, and it ends with the line "The imagination is on the verge of reclaiming its rights."`,
       `The cover is a man in a bowler hat whose face is hidden, cut out and collaged like a surreal photo. Inside, I used tall condensed headlines, a lot of white space and small serif text. Objects are cut out and float on the page: an open book, scissors, an old key, a shoe, an open door. Paintings, photos and these cut-outs sit side by side, so one image leads you into another, like in a dream.`,
@@ -149,9 +190,14 @@ const PROJECTS = [
   },
   {
     slug: 'dada-newspaper', title: 'DADA! DADA!', year: 2025, tags: ['EDITORIAL', 'NEWSPAPER'], cover: 0, color: '#e6e2dc', ink: '#b82b26',
-    // the first paragraph beside the reading photo, the second beside the front-page spread (row 3)
-    words: [1, 4],
     subtitle: 'Editorial design, newspaper',
+    // reading it and the front page · the background and the Dadaists · the wound, the timeline, Object = Art
+    sections: [[[1], [3], [4]], [[5], [6], [7, 9, 2]], [[8], [10], [11]]],
+    blocks: [
+      `A newspaper about the Dada movement. The front page says it all: "DADA! DADA! No rules. No order. Only DADA." Inside, it asks: is it an art movement, a way of thinking, or just strange words and quirky images? The headlines are huge, black and condensed, and they crash into the images. Red is the only extra color, and a red line drawing of legs kicks over the title.`,
+      `Dada was born from the trauma of the First World War. In Zurich, a city untouched by the bombs but not by despair, artists and writers in exile gathered in cafés and small studios, and in 1916 Hugo Ball and Emmy Hennings founded the Cabaret Voltaire. Beauty had become meaningless, so absurdity became a language: chance, readymades, collage, nonsense. Stories on Tristan Tzara's "Dada Manifesto 1918," Man Ray and Raoul Hausmann follow.`,
+      `A collage spread says "We don't make art, we expose the wound," with the word DADA cut out in red letters. The timeline follows Dada from Zurich to New York, Berlin, Cologne and Hanover. In New York, "Object = Art": Marcel Duchamp's Fountain of 1917 turned an ordinary urinal into a readymade and asked who decides what counts as art. Red city names run vertically down the page.`,
+    ],
     text: [
       `A newspaper about the Dada movement. The front page says it all: "DADA! DADA! No rules. No order. Only DADA."`,
       `The headlines are huge, black and condensed, and they crash into the images. A figure in a black and white striped body suit jumps through the letters on the front and back pages. Red is the only extra color: red city names run vertically (New York, Paris), and a red line drawing of legs kicks over the title. Inside, there are stories like "Dada Means 'Nothing' Shakes the Art World," Tristan Tzara's "Dada Manifesto 1918," "Object = Art," "Riot on Stage," and a collage spread that says "We don't make art, we expose the wound," with the word DADA cut out in red letters. The back page ends with "Blurring the Lines Between Art and Life."`,
