@@ -561,6 +561,7 @@
 - 之前 three.js、cannon-es、matter.js、justified-layout、Google 字体和中文像素字体都是打开页面时从国外服务器取的，国内可能很慢甚至打不开。现在全部放在 `assets/vendor/` 和 `assets/fonts/`，网站不再请求任何外部地址，约多 3.2 MB（说明见 `assets/vendor/README.md`）。
 - 字体写进 `style.css` 的 `@font-face`；中文像素字体 78 个小文件，切到中文时只下载用到的部分。
 - 检查：Play、首页、作品页都没有外部请求，功能正常。
+- 上传到 Netlify 后 `assets/vendor/three/build/` 文件夹没传上去，模型出不来；`three.module.js` 移到 `assets/vendor/three/`，不再用 `build` 这个文件夹名。
 
 ## 3BS. 2026-11-01：修掉切换页面时的白屏闪烁
 
