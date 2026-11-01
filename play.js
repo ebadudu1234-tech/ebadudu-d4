@@ -701,10 +701,10 @@ function layoutLightbox() {
   const a = lbItem.m.w / lbItem.m.h, w = Math.min(W - 2 * side, (H - top - bottom) * a), h = w / a;
   Object.assign(lbRect, { x: (W - w) / 2, y: top + (H - top - bottom - h) / 2, w, h });
   Object.assign(lbMedia.style, { left: `${lbRect.x}px`, top: `${lbRect.y}px`, width: `${w}px`, height: `${h}px` });
-  // the cross matches the name's tag: same height, same line, the same step over the picture's edge
-  Object.assign(lbBack.style, { left: `${lbRect.x + w + 5 - 34}px`, top: `${lbRect.y - 5}px` });
+  // the cross matches the name's tag: same height, same line, both flush with the picture's top edge
+  Object.assign(lbBack.style, { left: `${lbRect.x + w - 34}px`, top: `${lbRect.y}px` });
   // the name's white tag starts under the ball (which is drawn above the lightbox) and runs out from it
-  Object.assign(lbName.style, { left: `${lbRect.x + 12}px`, top: `${lbRect.y + 12 - 17}px`, maxWidth: `${w - 80}px` });
+  Object.assign(lbName.style, { left: `${lbRect.x + 12}px`, top: `${lbRect.y}px`, maxWidth: `${w - 80}px` });
 }
 addEventListener('resize', () => { if (lbItem && !lb.hidden) layoutLightbox(); });
 sheetGrid.addEventListener('click', (e) => {
@@ -802,7 +802,7 @@ function ballSpot(out) {
   show.r = narrow ? Math.min(W * 0.2, sheet.offsetTop * 0.26) : Math.min(sheet.offsetLeft * 0.38, H * 0.24);
   // on the way to, or on, the top left corner of the picture in the lightbox
   show.cx += (lbRect.x + 12 - show.cx) * show.lb;
-  show.cy += (lbRect.y + 12 - show.cy) * show.lb;
+  show.cy += (lbRect.y + 17 - show.cy) * show.lb;
   show.r += (26 - show.r) * show.lb;
   const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   const d = (R * H) / (2 * show.r * tan);   // the distance at which the ball is that big
