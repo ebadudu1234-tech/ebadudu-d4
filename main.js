@@ -772,7 +772,7 @@ function renderProject(root) {
     // --r: the cell's shape on a computer (a justified row may crop); --rn: the picture's own shape (phones)
     const style = `--start:${c.start};--span:${c.span};--mspan:${mspan}${c.m ? `;--r:${c.r ? c.r.toFixed(4) : r4(c.m)};--rn:${r4(c.m)}` : ''};--d:${(i * 0.1).toFixed(1)}s`;
     if (c.kind === 'text') return `<div class="p-words reveal" style="${style}">${c.words.map((t, k) => `<p class="p-text${c.first && !k ? ' first' : ''}">${esc(t)}</p>`).join('')}</div>`;
-    const cls = ['cell', 'work-in', c.dom && 'dom', c.span === 4 && 'span4', mspan === 1 && 'm1', c.kind === 'seq' && 'seq', c.m.swap && 'swap'].filter(Boolean).join(' ');
+    const cls = ['cell', 'work-in', c.dom && 'dom', c.fill && 'fill', c.span === 4 && 'span4', mspan === 1 && 'm1', c.kind === 'seq' && 'seq', c.m.swap && 'swap'].filter(Boolean).join(' ');
     const frames = c.kind === 'seq' ? seq : c.m.swap;
     const inner = frames
       ? frames.map((m, k) => `<img src="${m.src}" alt="${esc(altOf(m))}"${k ? '' : ' class="is-on"'} loading="lazy" decoding="async">`).join('')
@@ -782,12 +782,15 @@ function renderProject(root) {
   // `sections` (the GALLERY works): the words in column 1, the pictures in columns 2–4. A section is
   // one block of words and the rows beside it. A row of one picture takes all three columns at its
   // own shape (scenes and main pieces); a row of three takes one column each at one height (small
-  // objects). 'seq' is the sequence frame. Nothing is sticky: the words scroll with the page
+  // objects); a row of two takes one column and two. 'seq' is the sequence frame. Nothing is
+  // sticky: the words scroll with the page
   const sectionsHtml = () => p.sections.map((sec, s) => {
     let n = 0;
     const rowsHtml = sec.map((row) => {
       if (row === 'seq') return `<div class="p-pics">${cellHtml({ kind: 'seq', m: seq[0], span: 3, dom: true }, n++)}</div>`;
       const pics = row.map((i) => pool.get(i));
+      // a row of two: the second takes two columns at its own shape, the first fills that height
+      if (pics.length === 2) return `<div class="p-pics">${cellHtml({ kind: 'pic', m: pics[0], span: 1, fill: true }, n++)}${cellHtml({ kind: 'pic', m: pics[1], span: 2, dom: true }, n++)}</div>`;
       const rs = pics.map(ratio);
       // three in a row share one shape: between theirs, or the first one's if a film is framed to it
       const r = pics.length === 1 ? null : pics.some((m) => m.frame) ? rs[0] : Math.sqrt(Math.min(...rs) * Math.max(...rs));

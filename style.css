@@ -443,6 +443,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .p-stack { grid-column: 2 / -1; display: grid; row-gap: var(--g); }
 .p-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); }
 .p-pics > .cell { grid-column: span var(--span); }
+.p-pics > .cell.fill { align-self: stretch; }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
 .cell.seq .wipe, .cell.swap .wipe { background: #fff; }
 .cell.seq img, .cell.swap img { object-fit: contain; opacity: 0; transition: opacity .6s ease; }
@@ -648,6 +649,7 @@ body.is-over-machine { cursor: pointer; }
   .p-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--g); }
   .p-pics > .cell { grid-column: span 2; }
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
+  .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
   .p-next .mono, .p-next a { grid-column: 1 / -1; }
   .p-next a { margin-top: 10px; }
   /* ABOUT: the text first, then the toys' panel below it at full width */
