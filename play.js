@@ -218,6 +218,7 @@ const claw = { rig: new THREE.Group(), head: new THREE.Group(), rail: null, cabl
 // a held ball's centre below the hub's centre (the prongs are made for it: see PRONG)
 const HOLD = 0.11;
 let rush = 1;   // how fast the physics runs against the clock
+const ROLL_OUT = 0.57;   // m/s: the speed the prize leaves the foot of the curve at
 let chute = null, spot = null, slot = null, coin = null, joystick = null, chuteHalf = 0.1;
 let floorTop = 0.975, doorBox = null;
 const caps = [], slotGlow = [];
@@ -461,13 +462,13 @@ const moveY = (y, ms) => { const y0 = claw.head.position.y; return tween(ms, (t)
 const gripTo = (a, ms) => { const a0 = claw.g; return tween(ms, (t) => setGrip(a0 + (a - a0) * t)); };
 const glowTo = (m, v, ms) => { const v0 = m.emissiveIntensity; return tween(ms, (t) => { m.emissiveIntensity = v0 + (v - v0) * t; }); };
 
-// a ball goes back to its place (shrinks away, comes back there, drops in the last few centimetres)
+// a ball goes back to its place (shrinks away, comes back there, set down gently so the pile stays)
 async function putBack(b, gone = false) {
   if (b.back) return;
   b.back = true;
   if (!gone) await tween(260, (t) => b.mesh.scale.setScalar(1 - t), ease.in);
   b.body.type = CANNON.Body.DYNAMIC;
-  b.body.position.set(b.home.x, b.home.y + 0.03, b.home.z);
+  b.body.position.set(b.home.x, b.home.y + 0.003, b.home.z);
   b.body.quaternion.copy(b.homeQ);
   b.body.velocity.set(0, 0, 0);
   b.body.angularVelocity.set(0, 0, 0);
@@ -537,7 +538,7 @@ async function play() {
   pb.type = CANNON.Body.DYNAMIC;
   pb.velocity.set(0, 0, 0);
   pb.wakeUp();
-  rush = 1.4;   // the fall and the roll out run a little quicker than real time
+  rush = 1.5;   // the fall and the roll out run a little quicker than real time
   // 5. the ball drops down the chute, through the prize door, onto the floor
   caps.forEach((m) => glowTo(m, 0, 600));
   await settleOut(pb);
@@ -814,10 +815,17 @@ renderer.setAnimationLoop(() => {
         b.body.velocity.set(0, -1.5, 0);
         b.body.angularVelocity.set(0, 0, 0);
       }
-      if (p.y > floorTop) b.chuted = false;
+      if (p.y > floorTop) { b.chuted = false; b.rolled = false; }
+      // on the door's floor: the curve sends it out at one steady speed, rolling, the same every round
+      // (a ball that falls straight onto the foot of the curve would otherwise leave at a chance speed)
+      if (b.chuted && !b.rolled && doorBox && p.y < doorBox.min.y + 0.03 + R + 0.03) {
+        b.rolled = true;
+        b.body.velocity.set(0, 0, ROLL_OUT);
+        b.body.angularVelocity.set(ROLL_OUT / R, 0, 0);
+      }
       // how it slows: settles in the pile, rolls out of the door on its felt, slows on the floor
       const inDoor = doorBox && doorBox.containsPoint(tmp.set(p.x, p.y, p.z));
-      const [lin, ang] = p.y > floorTop - 0.02 ? [0.2, 0.45] : inDoor ? [0.35, 0.4] : p.y < R + 0.03 ? [0.93, 0.95] : [0.02, 0.05];
+      const [lin, ang] = p.y > floorTop - 0.02 ? [0.2, 0.45] : inDoor ? [0.22, 0.27] : p.y < R + 0.03 ? [0.93, 0.95] : [0.02, 0.05];
       b.body.linearDamping = lin;
       b.body.angularDamping = ang;
       // a ball that is not this round's prize and ends up outside the box goes back to its place
