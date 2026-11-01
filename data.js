@@ -44,7 +44,7 @@ const PROJECTS = [
     slug: '550-cafe', title: '5:50 Cafe', year: 2026, tags: ['BRAND', 'SPACE', 'PACKAGING', 'WEB'], cover: 0, color: '#573718', ink: '#f3cb16',
     subtitle: 'Brand identity, space, packaging, web',
     // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
-    sections: [[[1], [2], [3]], [[6, 14, 15], [7], [8]], [[4, 5, 9], [10]], [[11], [12], [13]]],
+    sections: [[[1], [2], [3]], [[6, 14, 15], [7], [8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
     blocks: [
       `Most boba and desserts are too sweet. Online, many people call traditional boba "cloyingly sweet" or even "gross." At the same time, brown sugar is usually seen as an ingredient, not a snack. I wanted to change that. 5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day. The visit is simple: walk in, choose your brown sugar, pair it with a bite and take a seat. Inside, the counter has a half circle of flower tiles, and every stool top shows one flavour.`,
       `The whole system comes from eight flavours: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavour became a small flower-like icon with its own shape and color, and the icons repeat into pattern tiles. Staff wear green patterned aprons with enamel pins of the flavour icons, and the takeaway bag is closed with a flavour sticker. The cups have their own patterns too, so warm, balanced milk tea and small bites come to the table in the same language as the room.`,

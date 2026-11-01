@@ -524,6 +524,7 @@
 - **文字来源**：各作品的 Project Description；Switchback 的 `switchback-12.pdf`（访谈洞察）、Daily Sprout 的 `pack-mid.pdf`（用户画像、备选名字、材料）、Code For Fun 的 `exhibition board.pdf`（课程、愿景、Circuit Spark 套件）、DADA 的报纸 PDF（背景、时间线、Object = Art）、The Eye That Dreams 的跨页（概述、芭蕾、时间线）。5:50 的 PDF 文字是转曲的，读不出来，所以这个作品只用 Project Description。
 - 原来的 `text` 段落留在数据里（其余页面的逻辑不变）；这六个作品显示的是 `blocks`。
 - Next project：这六个作品永远按 GALLERY 的顺序走。
+- 5:50 Cafe：三张电脑样机放成一行，一栏一张，一样大（用户要求，网站页面不占整行）。
 - 检查：六个作品的图片全部用上、不重复，每行都占满三栏；桌面、手机宽度和中文都正常，没有报错。
 
 ## 4. 其他
