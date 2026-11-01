@@ -91,12 +91,13 @@ const PROJECTS = [
     slug: 'planting-pen', title: 'Daily Sprout', year: 2026, tags: ['PACKAGING'], cover: 0, color: '#366836', ink: '#e8d303',
     swaps: [[1, 9], [2, 10], [3, 11]],
     subtitle: 'Package design',
-    // using it · the unfolded kit and the refills · sketches (each turns into its render), the store stand
-    sections: [[[5], [6]], [[7], [8]], [[1, 2, 3], [4]]],
+    // using it · sketches (each turns into its render) · the unfolded kit and the refills · the store stand
+    sections: [[[5], [6]], [[1, 2, 3]], [[7], [8]], [[4]]],
     blocks: [
       `Daily Sprout is an easy planting system for beginners. I designed it for someone like a 26-year-old apartment renter with a small balcony. She works long hours, likes cooking at home and wants plants to help her feel calm after work. But gardening feels intimidating, too many seed packets feel generic, and it is hard to remember what was planted. So the planting pen does the hard part: it drops the seeds right into the soil.`,
+      `I started from hand sketches and moved to clean structure renders. The materials are recycled or recyclable: E-flute corrugated board, a PaperFoam tray, molded pulp grow cups, a recycled polypropylene pen and PP cartridge tubes. Litho-laminate printing keeps the full green, the small text, the barcode and the measuring guide sharp.`,
       `The kit has a planting pen, seed refills, grow cups and a measuring guide printed right on the package. When you open it, the box unfolds flat into a long ruler with "How to Use" on it, so you learn seed spacing and planting depth as you go. Inside, there is a yellow tray with six grow cups and a pulp tray for the pen. Each plant has its own refill box and color: strawberry, tomato, pepper, lettuce, basil and cilantro.`,
-      `I started from hand sketches and moved to clean structure renders. The materials are recycled or recyclable: E-flute corrugated board, a PaperFoam tray, molded pulp grow cups, a recycled polypropylene pen and PP cartridge tubes. Litho-laminate printing keeps the full green, the small text, the barcode and the measuring guide sharp. Daily Sprout was picked from forty possible names, and it stands in the aisle on its own green store stand, against the seed packets that look the same.`,
+      `Daily Sprout was picked from forty possible names, and it stands in the aisle on its own green store stand, against the seed packets that look the same.`,
     ],
     text: [
       `Daily Sprout is an easy planting system for beginners. I designed it for someone like a 26-year-old apartment renter with a small balcony. She works long hours, likes cooking at home and wants plants to help her feel calm after work. But for her, gardening feels scary, too many seed packets look the same, and it is hard to remember what she planted.`,
@@ -283,6 +284,14 @@ const GALLERY = [
   'code-for-fun', 'dada-newspaper',
   'planting-pen', 'switchback',
 ];
+
+/* PLAY AREA, the sheet after a round: the other works, the two best media items of each (one for a
+   work that is a single film). They are shown mixed up, in a new order every visit. */
+const SHEET = {
+  'under-the-cyber-skin': [1, 4], sonar: [0, 2], toyukukoku: [2, 11], lotus: [0], ocupus: [0], leviairab: [0, 2],
+  'game-zine': [0, 3], 'modular-typefaces': [0, 1], allodox: [0, 3], 'ungreen-shop': [0, 4], yiwugo: [0, 5],
+  'nuclear-tide': [0, 4], 'old-street': [0, 5], restaurant: [0, 5],
+};
 
 /* (from D1, not used on D4's pages) /* Home page grid, two per row, rows alternate small · large / large · small
    (the Figma frame shows the first two rows). Slugs from above.

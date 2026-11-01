@@ -14,8 +14,9 @@
      the machine wakes (the sign flashes, the two buttons light one after the other); the claw draws
      up its cable, travels over the ball in sunglasses (the joystick leans the way it goes), opens,
      goes down, closes, lifts it, carries it over the chute and lets go. The ball drops down the
-     chute into the prize door, rolls down the curve and out, and comes to rest on the floor. Every
-     round succeeds: the claw goes to wherever the ball really is, and the next round first puts that
+     chute into the prize door and rolls down the curve; as it leaves the door it is picked up (the
+     sheet of other work comes in, below). Every
+     round succeeds: the claw goes to wherever the ball really is, and closing the sheet puts that
      ball back in its place on the pile. The page stays here; COIN ME comes back.
    ========================================================= */
 import * as THREE from 'three';
@@ -26,6 +27,9 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { HorizontalBlurShader } from 'three/addons/shaders/HorizontalBlurShader.js';
+import { VerticalBlurShader } from 'three/addons/shaders/VerticalBlurShader.js';
 
 const stage = document.getElementById('stage');
 const label = document.getElementById('see-work');
@@ -53,12 +57,30 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 new EXRLoader().load('assets/3d/studio.exr', (tex) => {
   tex.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = pmrem.fromEquirectangular(tex).texture;   // reflections only; the page stays white
+  front.environment = scene.environment;
   tex.dispose();
 });
+// `front`: what stays sharp over the blurred scene (the ball once it is picked up): drawn after the blur
+const front = new THREE.Scene();
+const frontKey = new THREE.DirectionalLight(0xffffff, 1.05);
+frontKey.position.set(-1.5, 2.5, 3);
+front.add(frontKey, new THREE.AmbientLight(0xffffff, 0.35));
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.4, 0.5, 1.0);   // only what is brighter than white
 composer.addPass(bloom);
+// the blur behind the ball: two rounds, wide then fine (off, and free, while the machine is in play)
+const blurs = [[HorizontalBlurShader, 'h', 7], [VerticalBlurShader, 'v', 7], [HorizontalBlurShader, 'h', 2.5], [VerticalBlurShader, 'v', 2.5]].map(([shader, axis, px]) => {
+  const pass = new ShaderPass(shader);
+  pass.enabled = false;
+  composer.addPass(pass);
+  return { pass, axis, px };
+});
+const frontPass = new RenderPass(front, camera);
+frontPass.clear = false;
+frontPass.clearDepth = true;
+frontPass.enabled = false;
+composer.addPass(frontPass);
 composer.addPass(new OutputPass());
 
 // the floor: white; the machine's baked soft shadow on it, and live shadows of what moves (a ball, the coin)
@@ -333,7 +355,7 @@ new GLTFLoader().load('assets/3d/claw-machine.glb', async (gltf) => {
   coin.visible = false;
   machine.add(coin);
 
-  if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON, play, limits, camera, view: null };
+  if (/[?&]debug/.test(location.search)) window.__claw = { phys, balls, claw, machine, model, CANNON, play, limits, camera, view: null, openSheet, closeSheet, show, prizeBall: () => prize };
   // let the pile settle before it shows; where each ball then lies is its place
   for (let i = 0; i < 600; i++) phys.step(1 / 120);
   balls.forEach((b) => { b.home = b.body.position.clone(); b.homeQ = b.body.quaternion.clone(); });
@@ -412,7 +434,8 @@ function syncClaw(dt, jump = false) {
   if (claw.held) put(claw.held.body, tmp.copy(claw.heldAt).applyMatrix4(claw.head.matrixWorld));
 }
 function syncBalls() {
-  balls.forEach(({ mesh, body }) => {
+  balls.forEach(({ mesh, body, free }) => {
+    if (free) return;   // the ball that has been picked up
     mesh.position.set(body.position.x, body.position.y, body.position.z);
     mesh.quaternion.set(body.quaternion.x, body.quaternion.y, body.quaternion.z, body.quaternion.w);
   });
@@ -438,10 +461,10 @@ const gripTo = (a, ms) => { const a0 = claw.g; return tween(ms, (t) => setGrip(a
 const glowTo = (m, v, ms) => { const v0 = m.emissiveIntensity; return tween(ms, (t) => { m.emissiveIntensity = v0 + (v - v0) * t; }); };
 
 // a ball goes back to its place (shrinks away, comes back there, drops in the last few centimetres)
-async function putBack(b) {
+async function putBack(b, gone = false) {
   if (b.back) return;
   b.back = true;
-  await tween(260, (t) => b.mesh.scale.setScalar(1 - t), ease.in);
+  if (!gone) await tween(260, (t) => b.mesh.scale.setScalar(1 - t), ease.in);
   b.body.type = CANNON.Body.DYNAMIC;
   b.body.position.set(b.home.x, b.home.y + 0.03, b.home.z);
   b.body.quaternion.copy(b.homeQ);
@@ -518,18 +541,191 @@ async function play() {
   await settleOut(pb);
   moveY(claw.h0, 700);
   gripTo(claw.idle, 700);
+  // 6. the prize is picked up and the sheet of other work comes in; the round ends when it is closed
+  openSheet();
+}
+function roundOver() {
   busy = false;
   document.body.classList.remove('is-playing');
   if (touch || over) label.classList.add('is-on');
 }
-// wait for the prize to come out and stop; if it ever stalls on the way (it should not), give it the
-// push a real machine's chute would
+
+// ---------- the sheet: the prize lifts up, the machine blurs and the camera moves aside ----------
+// As if a hand picked the ball off the floor: it rises to the middle of the free side and stays there.
+// The machine does not move: the camera does (show.pan), and the scene blurs behind the ball, which is
+// drawn after the blur (`front`). A sheet of other work comes in from the right; the ball shows the
+// picture under the mouse, and the work's name below it. A picture opens the whole page, with the
+// ball's name small in a corner and a way back to the sheet.
+const real = (ms) => ms / PACE;   // a time in real milliseconds, whatever the round's pace
+const sheet = document.getElementById('sheet'), sheetGrid = document.getElementById('sheet-grid');
+const ballName = document.getElementById('ball-name');
+const lb = document.getElementById('lightbox'), lbMedia = document.getElementById('lb-media');
+const lbDot = document.getElementById('lb-dot'), lbName = document.getElementById('lb-name'), lbBack = document.getElementById('lb-back');
+const show = { on: false, k: 0, pan: 0, holder: new THREE.Group(), from: new THREE.Vector3(), to: new THREE.Vector3(), r: 150, cx: 0, cy: 0 };
+// the picture inside the ball: a skin a little over the ball, printed straight on from the front
+const picGeo = new THREE.SphereGeometry(R * 1.07, 64, 48);
+{
+  const pos = picGeo.attributes.position, uv = picGeo.attributes.uv, d = 2 * R * 1.07;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / d + 0.5, pos.getY(i) / d + 0.5);
+}
+const picMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: 0, envMapIntensity: 0.7 });
+const pic = new THREE.Mesh(picGeo, picMat);
+pic.visible = false;
+show.holder.add(pic);
+const texOf = new Map();
+const loader = new THREE.TextureLoader();
+function pictureTexture(src) {
+  if (!texOf.has(src)) texOf.set(src, new Promise((res) => loader.load(src, (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    const a = tex.image.width / tex.image.height;   // cropped to a square around its middle
+    tex.repeat.set(a > 1 ? 1 / a : 1, a > 1 ? 1 : a);
+    tex.offset.set(a > 1 ? (1 - 1 / a) / 2 : 0, a > 1 ? 0 : (1 - a) / 2);
+    res(tex);
+  })));
+  return texOf.get(src);
+}
+let picAsked = '';
+async function showPicture(it) {
+  ballName.textContent = it.title;
+  ballName.classList.add('is-on');
+  if (picAsked === it.src) return;
+  picAsked = it.src;
+  const tex = await pictureTexture(it.src);
+  if (picAsked !== it.src) return;   // the mouse has moved on
+  const first = !picMat.map;
+  picMat.map = tex;
+  if (first) picMat.needsUpdate = true;
+  pic.visible = true;
+  const o0 = picMat.opacity;
+  picMat.opacity = Math.min(o0, 0.55);
+  tween(real(240), (t) => { picMat.opacity = Math.max(picMat.opacity, 0.55 + 0.45 * t); }, ease.out).then(() => {
+    if (show.on && !show.closing) prize.mesh.visible = false;   // the picture covers the ball's own face
+  });
+}
+// the other works, the two best pictures of each (SHEET in data.js), all mixed up
+const shuffled = (list) => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+};
+const sheetItems = shuffled(Object.entries(SHEET).flatMap(([slug, picks]) => {
+  const p = PROJECTS.find((x) => x.slug === slug);
+  return picks.map((i) => ({ title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src }));
+}));
+sheetGrid.innerHTML = sheetItems.map((it, i) => `<button class="sheet-item" type="button" data-i="${i}" aria-label="${it.title.replace(/"/g, '&quot;')}"><img src="${it.src}" width="${it.m.w}" height="${it.m.h}" alt="" loading="lazy" decoding="async"></button>`).join('');
+const itemOf = (e) => { const b = e.target instanceof Element && e.target.closest('.sheet-item'); return b ? sheetItems[+b.dataset.i] : null; };
+sheetGrid.addEventListener('pointerover', (e) => { const it = itemOf(e); if (it) showPicture(it); });
+sheetGrid.addEventListener('focusin', (e) => { const it = itemOf(e); if (it) showPicture(it); });
+let lbFrom = null;
+sheetGrid.addEventListener('click', (e) => {
+  const it = itemOf(e);
+  if (!it) return;
+  showPicture(it);
+  lbFrom = e.target.closest('.sheet-item');
+  lbMedia.innerHTML = it.m.type === 'video'
+    ? `<video src="${it.m.src}" poster="${it.src}" autoplay muted loop playsinline></video>`
+    : `<img src="${it.m.src}" alt="${it.title.replace(/"/g, '&quot;')}">`;
+  lbDot.style.backgroundImage = `url("${it.src}")`;
+  lbName.textContent = it.title;
+  lb.hidden = false;
+  requestAnimationFrame(() => { lb.classList.add('is-on'); lbBack.focus(); });
+});
+function closeLightbox() {
+  lb.classList.remove('is-on');
+  setTimeout(() => { lb.hidden = true; lbMedia.innerHTML = ''; }, 300);
+  if (lbFrom) lbFrom.focus();
+}
+lbBack.addEventListener('click', closeLightbox);
+document.getElementById('sheet-back').addEventListener('click', () => closeSheet());
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !show.on) return;
+  if (!lb.hidden) closeLightbox(); else closeSheet();
+});
+
+function openSheet() {
+  const b = prize, h = show.holder;
+  b.free = true;
+  b.body.type = CANNON.Body.KINEMATIC;
+  b.body.velocity.set(0, 0, 0);
+  b.body.angularVelocity.set(0, 0, 0);
+  show.from.copy(world(b.mesh));
+  h.position.copy(show.from);
+  front.add(h);
+  h.add(b.mesh);
+  b.mesh.position.set(0, 0, 0);
+  b.mesh.traverse((o) => { o.castShadow = false; });
+  show.on = true;
+  frontPass.enabled = true;
+  blurs.forEach((x) => { x.pass.enabled = true; });
+  document.body.classList.add('is-sheet');
+  setOver(false);
+  // it lifts a little slowly at first, as a hand takes the weight, and settles at the top
+  tween(real(1000), (t) => { show.k = t; show.pan = t; }, ease.inOut);
+  sheet.hidden = false;
+  setTimeout(() => sheet.classList.add('is-on'), 180);
+}
+async function closeSheet() {
+  if (!show.on || show.closing) return;
+  show.closing = true;
+  const b = prize;
+  sheet.classList.remove('is-on');
+  ballName.classList.remove('is-on');
+  document.body.classList.remove('is-sheet');
+  b.mesh.visible = true;
+  await tween(real(650), (t) => { show.pan = 1 - t; b.mesh.scale.setScalar(1 - t); show.holder.scale.setScalar(1 - t); }, ease.inOut);
+  show.on = false;
+  show.closing = false;
+  show.k = 0;
+  frontPass.enabled = false;
+  blurs.forEach((x) => { x.pass.enabled = false; });
+  sheet.hidden = true;
+  front.remove(show.holder);
+  show.holder.scale.setScalar(1);
+  pic.visible = false;
+  picMat.opacity = 0;
+  picAsked = '';
+  machine.add(b.mesh);
+  b.mesh.traverse((o) => { o.castShadow = true; });
+  b.free = false;
+  await putBack(b, true);
+  roundOver();
+}
+// where the ball hangs: on the free side of the page, at a size that fits it, whatever the window
+const toWorld = new THREE.Vector3();
+function ballSpot(out) {
+  const W = stage.clientWidth, H = stage.clientHeight, narrow = W < 720;
+  show.cx = narrow ? W / 2 : sheet.offsetLeft / 2;
+  show.cy = narrow ? sheet.offsetTop / 2 + 24 : H * 0.5;
+  show.r = narrow ? Math.min(W * 0.2, sheet.offsetTop * 0.26) : Math.min(sheet.offsetLeft * 0.38, H * 0.24);
+  const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  const d = (R * H) / (2 * show.r * tan);   // the distance at which the ball is that big
+  toWorld.set(((show.cx / W) * 2 - 1) * d * tan * camera.aspect, (1 - (show.cy / H) * 2) * d * tan, -d);
+  return out.copy(toWorld).applyMatrix4(camera.matrixWorld);
+}
+const camQ = new THREE.Quaternion();
+function stepSheet(t) {
+  if (!show.on) return;
+  const h = show.holder;
+  ballSpot(show.to);
+  show.to.y += Math.sin(t * 1.4) * 0.006 * show.k;   // it hangs, breathing a little
+  h.position.lerpVectors(show.from, show.to, show.k);
+  camera.getWorldQuaternion(camQ);
+  prize.mesh.quaternion.slerp(camQ, 0.08);
+  pic.quaternion.copy(camQ);
+  const W = stage.clientWidth * renderer.getPixelRatio(), H = stage.clientHeight * renderer.getPixelRatio();
+  blurs.forEach((x) => { x.pass.uniforms[x.axis].value = (x.px * renderer.getPixelRatio() * show.pan) / (x.axis === 'h' ? W : H); });
+  ballName.style.left = `${show.cx}px`;
+  ballName.style.top = `${show.cy + show.r + 18}px`;
+}
+// wait for the prize to come out: the moment it leaves the prize door and starts to fall, it is picked
+// up. If it ever stalls on the way (it should not), give it the push a real machine's chute would
 async function settleOut(pb) {
   const t0 = performance.now();
   let still = 0;
   await until(() => {
     const p = pb.position, v = pb.velocity.length();
-    if (p.y < R + 0.03 && v < 0.08) return true;   // out and as good as still: the round is over
+    if (p.y < R + 0.03 || (doorBox && p.z > doorBox.max.z)) return true;
     still = v < 0.03 ? still + 1 : 0;
     if (still > 90) {
       still = 0;
@@ -639,13 +835,20 @@ renderer.setAnimationLoop(() => {
   }
   cur.x += (aim.x - cur.x) * 0.05;
   cur.y += (aim.y - cur.y) * 0.05;
-  const turn = 0.12 + cur.x * 0.12;
-  camera.position.set(Math.sin(turn) * base.r, WIN_MID + cur.y * 0.18, Math.cos(turn) * base.r);
-  camera.lookAt(look);
+  const turn = 0.12 + cur.x * 0.12 * (1 - show.pan);
+  camera.position.set(Math.sin(turn) * base.r, WIN_MID + cur.y * 0.18 * (1 - show.pan), Math.cos(turn) * base.r);
+  // the sheet is open: the camera moves aside, so the machine slides off to the free side
+  const span = base.r * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  const narrow = stage.clientWidth < 720;
+  const aside = tmp.set(narrow ? 0 : 0.64 * span * camera.aspect * show.pan, narrow ? -0.62 * span * show.pan : 0, 0);
+  camera.position.add(aside);
+  camera.lookAt(look.x + aside.x, look.y + aside.y, look.z);
   const dv = window.__claw && window.__claw.view;   // ?debug: look from anywhere
   if (dv) { camera.position.fromArray(dv.pos); camera.lookAt(new THREE.Vector3().fromArray(dv.look)); }
   ray.setFromCamera(ndc, camera);
-  setOver(ready && ray.intersectObject(machine, true).length > 0);
+  setOver(ready && !show.on && ray.intersectObject(machine, true).length > 0);
+  camera.updateMatrixWorld();
+  stepSheet(t);
   const k = over && !busy ? 1.5 : 1;
   glows.forEach((g) => { g.m.emissiveIntensity += (g.base * k - g.m.emissiveIntensity) * 0.12; });
   if (inner) inner.intensity += (innerBase * k - inner.intensity) * 0.12;

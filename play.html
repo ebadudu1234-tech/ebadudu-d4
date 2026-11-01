@@ -42,7 +42,20 @@
   <h1 class="sr-only" data-i18n="nav.play">PLAY AREA</h1>
   <div class="stage" id="stage" aria-hidden="true"></div>
   <button class="see-work" id="see-work" type="button"><span data-i18n="play.coin">COIN ME</span></button>
+  <p class="ball-name" id="ball-name" aria-live="polite"></p>
+  <!-- after a round: the prize hangs in the air, the machine blurs behind it, and this sheet of other
+       work comes in from the right -->
+  <aside class="sheet" id="sheet" aria-label="More work" data-i18n-label="play.more" hidden>
+    <button class="sheet-back btn-secondary" id="sheet-back" type="button" data-i18n="play.back">BACK TO THE MACHINE</button>
+    <div class="sheet-grid" id="sheet-grid"></div>
+  </aside>
 </main>
+<!-- one picture, the whole page, no words but the work's name beside a small ball -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-media" id="lb-media"></div>
+  <p class="lb-tag"><span class="lb-dot" id="lb-dot"></span><span id="lb-name"></span></p>
+  <button class="lb-back" id="lb-back" type="button" aria-label="Back to the sheet" data-i18n-label="play.toSheet">←</button>
+</div>
 
 <!-- shared on every page: the lid between pages, the grid guides (press G) -->
 <div class="lid" id="lid" aria-hidden="true"><span class="lid-word">ZIHE WANG</span></div>

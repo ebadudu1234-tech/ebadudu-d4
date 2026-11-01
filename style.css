@@ -531,6 +531,38 @@ body.is-over-machine { cursor: pointer; }
 .stage { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
 .stage.is-ready { opacity: 1; }
 .stage canvas { display: block; width: 100%; height: 100%; }
+/* after a round: the sheet of other work comes in from the right, over columns 2–4; the ball hangs in
+   column 1 with the name of the picture under the mouse below it */
+.sheet {
+  position: fixed; top: 0; bottom: 0; right: 0; z-index: 20;
+  left: calc(var(--m) + (100vw - 2 * var(--m) - 3 * var(--g)) / 4 + var(--g));
+  padding: 92px var(--m) var(--m) 24px;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); border-radius: 16px 0 0 16px;
+  box-shadow: 0 0 2px rgba(14, 14, 14, .06), -12px 0 40px rgba(14, 14, 14, .1);
+  transform: translateX(104%); transition: transform .85s var(--ease-out);
+}
+.sheet.is-on { transform: none; }
+.sheet-back { display: block; margin: 0 0 20px auto; }
+.sheet-grid { columns: 3; column-gap: var(--g); }
+.sheet-item { display: block; width: 100%; margin: 0 0 var(--g); padding: 0; border: 0; background: none; cursor: pointer; break-inside: avoid; border-radius: 4px; overflow: hidden; }
+.sheet-item img { display: block; width: 100%; height: auto; transition: transform .6s var(--ease-out); }
+.sheet-item:hover img, .sheet-item:focus-visible img { transform: scale(1.04); }
+.ball-name {
+  position: fixed; z-index: 15; margin: 0; width: min(26vw, 340px); translate: -50% 0;
+  font-family: Sticky, 'Comic Sans MS', cursive; font-size: 24px; line-height: 1.15; text-align: center; text-wrap: balance;
+  opacity: 0; transition: opacity .3s ease; pointer-events: none;
+}
+.ball-name.is-on { opacity: 1; }
+/* one picture, the whole page */
+.lightbox { position: fixed; inset: 0; z-index: 80; background: var(--bg); opacity: 0; transition: opacity .3s ease; }
+.lightbox.is-on { opacity: 1; }
+.lb-media { position: absolute; inset: 24px; }
+.lb-media img, .lb-media video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lb-tag { position: absolute; left: 24px; top: 24px; margin: 0; display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--bg); box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 4px 14px rgba(14, 14, 14, .1); font-size: 14px; }
+.lb-dot { width: 40px; height: 40px; flex: none; border-radius: 50%; background-size: cover; background-position: center; box-shadow: inset -3px -4px 8px rgba(0, 0, 0, .25), inset 3px 4px 8px rgba(255, 255, 255, .45); }
+.lb-back { position: absolute; right: 24px; bottom: 24px; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 4px 14px rgba(14, 14, 14, .18); font-size: 22px; cursor: pointer; transition: transform .3s var(--ease-out); }
+.lb-back:hover { transform: scale(1.08); }
 /* COIN ME: a button in Sticky, popping up beside the head with a little bounce */
 .see-work {
   position: absolute;
@@ -650,6 +682,11 @@ body.is-over-machine { cursor: pointer; }
   .p-pics > .cell { grid-column: span 2; }
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
+  /* PLAY AREA: the sheet comes up over the lower part of the page; the ball hangs above it */
+  .sheet { left: 0; top: 40vh; padding: 16px var(--m) var(--m); border-radius: 16px 16px 0 0; transform: translateY(104%); }
+  .sheet-grid { columns: 2; }
+  .sheet-back { margin-left: 0; }
+  .ball-name { width: 70vw; font-size: 18px; }
   .p-next .mono, .p-next a { grid-column: 1 / -1; }
   .p-next a { margin-top: 10px; }
   /* ABOUT: the text first, then the toys' panel below it at full width */
