@@ -624,7 +624,7 @@ body.is-over-machine { cursor: pointer; }
   left: calc(var(--m) + (100vw - 2 * var(--m) - 3 * var(--g)) / 4 + var(--g));
   padding: 92px var(--m) var(--m) 24px;
   overflow-y: auto; overscroll-behavior: contain;
-  background: var(--bg); border-radius: 16px 0 0 16px;
+  background: var(--bg); border-radius: var(--photo-radius) 0 0 var(--photo-radius);
   box-shadow: 0 0 2px rgba(14, 14, 14, .06), -12px 0 40px rgba(14, 14, 14, .1);
   transform: translateX(104%); transition: transform .85s var(--ease-out);
 }
@@ -644,7 +644,7 @@ body.is-over-machine { cursor: pointer; }
 /* one picture, the whole page */
 .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(255, 255, 255, .42); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; transition: opacity .35s ease; }
 .lightbox.is-on { opacity: 1; }
-.lb-media { position: absolute; opacity: 0; transform: scale(.97); transition: opacity .4s ease .12s, transform .6s var(--ease-out) .12s; }
+.lb-media { position: absolute; border-radius: var(--photo-radius); overflow: hidden; opacity: 0; transform: scale(.97); transition: opacity .4s ease .12s, transform .6s var(--ease-out) .12s; }
 .lightbox.is-on .lb-media { opacity: 1; transform: none; }
 .lb-media img, .lb-media video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .lb-back { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
@@ -777,7 +777,7 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
   /* PLAY AREA: the sheet comes up over the lower part of the page; the ball hangs above it */
-  .sheet { left: 0; top: 40vh; padding: 16px var(--m) var(--m); border-radius: 16px 16px 0 0; transform: translateY(104%); }
+  .sheet { left: 0; top: 40vh; padding: 16px var(--m) var(--m); border-radius: var(--photo-radius) var(--photo-radius) 0 0; transform: translateY(104%); }
   .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet-back { margin-left: 0; }
   .ball-name { width: 70vw; font-size: 18px; }
