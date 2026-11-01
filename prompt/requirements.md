@@ -712,3 +712,4 @@
 | `a1a94a7` | 国内加载优化：模型 gzip、小物件 WebP、_headers 缓存，首页 2.9 MB → 445 KB |
 | `8aafffa` | Play 先显示静态图和加载进度，模型就绪后淡入 |
 | `02a63e6` | 模型眼睛减面、阴影和 Logo 转 WebP、关掉 Chrome 翻译弹窗 |
+| `e5ccff9` | Play 加载时的像素笑脸小动画 |
