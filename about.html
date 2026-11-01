@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- arriving behind the lid: paint its colour from the very first frame, so no white shows before main.js closes it -->
+<script>try{if(sessionStorage.getItem('d4-lid')==='1'){var r=document.documentElement,c=sessionStorage.getItem('d4-lid-bg');r.classList.add('lid-on');if(c)r.style.setProperty('--lid-bg',c)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="About Zihe Wang, a Graphic Designer who runs on toy energy. Email: ebadudu1234@gmail.com">
 <meta name="theme-color" content="#ffffff">

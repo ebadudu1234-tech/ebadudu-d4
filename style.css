@@ -685,6 +685,9 @@ body.is-over-machine { cursor: pointer; }
   pointer-events: none;
 }
 .lid.is-shut { transform: none; }
+/* until the lid arrives (main.js runs last): its colour over everything, set by the script in <head> */
+html.lid-on { background: var(--lid-bg, var(--ink)); }
+html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; background: var(--lid-bg, var(--ink)); }
 .lid-word { font-family: var(--font-display); font-size: clamp(44px, 9vw, 130px); }
 /* on the way to a work the lid shows the work's name: smaller, centred, wrapping onto balanced lines */
 .lid-word.is-work { max-width: 86vw; font-size: clamp(30px, 6vw, 96px); line-height: 1.1; text-align: center; text-wrap: balance; }

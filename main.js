@@ -1101,6 +1101,7 @@ function labelLid(lid, url) {
   const c = hex(p?.color), ink = hex(p?.ink);
   const [r, g, b] = c ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255) : [0, 0, 0];
   lid.style.background = c;
+  try { sessionStorage.setItem('d4-lid-bg', c); } catch (e) {}   // for the next page's first paint (see <head>)
   lid.style.color = ink || (c && 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5 ? 'var(--ink)' : '');
 }
 function setupLid(lid) {
@@ -1110,6 +1111,7 @@ function setupLid(lid) {
     labelLid(lid, new URL(location.href));
     lid.style.transition = 'none';
     lid.classList.add('is-shut');
+    document.documentElement.classList.remove('lid-on');   // the lid itself takes over from the colour set in <head>
     lid.offsetWidth;
     lid.style.transition = '';
     requestAnimationFrame(() => requestAnimationFrame(() => lid.classList.remove('is-shut')));
