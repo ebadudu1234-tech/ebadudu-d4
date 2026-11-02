@@ -741,3 +741,4 @@
 | `e5ccff9` | Play 加载时的像素笑脸小动画 |
 | `3aed3cf` | Play 作品面板和大图弹窗圆角改为 4 |
 | `29825aa` | 职位名改为 UI Designer / UI 设计师 |
+| `67b27f5` | About Me 按老师批改修改 |
