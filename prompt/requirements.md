@@ -751,3 +751,4 @@
 | `3aed3cf` | Play 作品面板和大图弹窗圆角改为 4 |
 | `29825aa` | 职位名改为 UI Designer / UI 设计师 |
 | `67b27f5` | About Me 按老师批改修改 |
+| `a7e8ac6` | Code For Fun 的 WORK 卡片换成夜景大楼图 |
