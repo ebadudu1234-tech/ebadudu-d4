@@ -760,3 +760,4 @@
 | `29825aa` | 职位名改为 UI Designer / UI 设计师 |
 | `67b27f5` | About Me 按老师批改修改 |
 | `a7e8ac6` | Code For Fun 的 WORK 卡片换成夜景大楼图 |
+| `c53bdb6` | Code For Fun 卡片完整显示整栋楼，不放大 |
