@@ -769,3 +769,4 @@
 | `67b27f5` | About Me 按老师批改修改 |
 | `a7e8ac6` | Code For Fun 的 WORK 卡片换成夜景大楼图 |
 | `c53bdb6` | Code For Fun 卡片完整显示整栋楼，不放大 |
+| `7e8ff5d` | Code For Fun 卡片尺寸和其他一致，只裁两侧、不放大，整栋楼完整 |
