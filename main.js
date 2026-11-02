@@ -472,11 +472,11 @@ function renderProject(root) {
     root.innerHTML = `<div class="g"><p class="p-missing">${t('project.missing', 'There is no project at this address.')} <a href="work.html">${t('project.seeAll', 'See all work →')}</a></p></div>`;
     return;
   }
-  document.title = LANG === 'zh' ? `${p.title} — Zihe Wang，平面设计师` : `${p.title} — Zihe Wang, Graphic Designer`;
+  document.title = LANG === 'zh' ? `${p.title} — Zihe Wang，UI 设计师` : `${p.title} — Zihe Wang, UI Designer`;
   const kind = (p.subtitle || p.tags.join(', ')).split('|')[0].trim();
   document.querySelector('meta[name="description"]')?.setAttribute('content', LANG === 'zh'
-    ? `${p.title}：${kind}，${p.year}。平面设计师 Zihe Wang 的作品。`
-    : `${p.title}: ${kind}, ${p.year}. A project by Zihe Wang, Graphic Designer.`);
+    ? `${p.title}：${kind}，${p.year}。UI 设计师 Zihe Wang 的作品。`
+    : `${p.title}: ${kind}, ${p.year}. A project by Zihe Wang, UI Designer.`);
   // the bar at the top: the work's name (cut short with … when there is no room), its № and year
   const navName = document.getElementById('p-nav-name');
   if (navName) {

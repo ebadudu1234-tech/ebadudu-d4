@@ -18,8 +18,8 @@ const LANG = (() => {
 const ZH = {
   ui: {
     'nav.main': '主导航',
-    'nav.logo': 'Zihe Wang，平面设计师，回到作品页',
-    'nav.title': '平面设计师',
+    'nav.logo': 'Zihe Wang，UI 设计师，回到作品页',
+    'nav.title': 'UI 设计师',
     'nav.project': '作品',
     'nav.work': '作品',
     'nav.play': '游乐区',
@@ -65,11 +65,11 @@ const ZH = {
   },
 
   pages: {
-    home: ['Zihe Wang，平面设计师 — 作品集', '平面设计师 Zihe Wang 的玩具箱。抓起玩具、扔出去，然后打开作品。'],
-    work: ['作品 — Zihe Wang，平面设计师', '平面设计师 Zihe Wang 2023 到 2026 年的作品：六个作品大图展示，或者把 20 个作品全部列成表。'],
-    about: ['关于我 — Zihe Wang，平面设计师', '关于 Zihe Wang，一个靠玩具能量运转的平面设计师。邮箱：ebadudu1234@gmail.com'],
-    project: ['作品 — Zihe Wang，平面设计师', '平面设计师 Zihe Wang 的一个作品。'],
-    play: ['游乐区 — Zihe Wang，平面设计师', '平面设计师 Zihe Wang 的抓娃娃机，里面装满了笑脸。投一个币，抓一个出来。'],
+    home: ['Zihe Wang，UI 设计师 — 作品集', 'UI 设计师 Zihe Wang 的玩具箱。抓起玩具、扔出去，然后打开作品。'],
+    work: ['作品 — Zihe Wang，UI 设计师', 'UI 设计师 Zihe Wang 2023 到 2026 年的作品：六个作品大图展示，或者把 20 个作品全部列成表。'],
+    about: ['关于我 — Zihe Wang，UI 设计师', '关于 Zihe Wang，一个靠玩具能量运转的UI 设计师。邮箱：ebadudu1234@gmail.com'],
+    project: ['作品 — Zihe Wang，UI 设计师', 'UI 设计师 Zihe Wang 的一个作品。'],
+    play: ['游乐区 — Zihe Wang，UI 设计师', 'UI 设计师 Zihe Wang 的抓娃娃机，里面装满了笑脸。投一个币，抓一个出来。'],
   },
 
   tags: {

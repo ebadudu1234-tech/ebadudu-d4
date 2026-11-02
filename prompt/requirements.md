@@ -614,6 +614,13 @@
 
 - 作品面板 `.sheet` 从 16px 改为 4px（桌面和手机两条规则），大图弹窗 `.lb-media` 加 4px 圆角并裁切内容，都用 `--photo-radius`。
 
+### 3BY. 职位名：Graphic Designer → UI Designer
+
+需求：「graphic desinger帮我换成ui designer」。
+
+- 英文 `Graphic Designer` → `UI Designer`，中文 `平面设计师` → `UI 设计师`：五个页面的标题、描述、导航副标题和无障碍标签，以及 `main.js` 生成的作品页标题和描述。
+- 未改：About 正文里「I used to think graphic design was…」（中文「平面设计」）是在讲经历，保持原文。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
