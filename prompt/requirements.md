@@ -634,6 +634,15 @@
 - 中文同步修改（`i18n.js`）。
 - 未改：`energy.` 后的小记号含义不明，不做改动；页脚关于联系 Xiaoying Ding 的备注是给本人的建议，不放进网站。
 
+### 3CA. Code For Fun 的 WORK 卡片换成夜景大楼图
+
+需求：用户发来的大楼夜景图「这个当code for fun 的work 主页」。
+
+- 新图存为 `assets/work/code-for-fun/26.jpg`（2000×825，由用户的 WebP 转为 JPEG，方便 `tools/thumbs.ps1` 读取），`media.js` 新增第 25 项，`data.js` 的 `cover` 从 0 改为 25。
+- 只换 WORK 页卡片：25 不在 `sections` 里，作品页内容、头图和第一个视频的封面帧都不变。
+- `assets/thumbs/code-for-fun.jpg` 由 `tools/thumbs.ps1 -Site "…\D4 2\D4"` 重新生成。
+- 卡片比例约 1.59:1，左右会裁掉一些，和换图前一样。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
