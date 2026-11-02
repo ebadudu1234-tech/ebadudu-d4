@@ -621,6 +621,19 @@
 - 英文 `Graphic Designer` → `UI Designer`，中文 `平面设计师` → `UI 设计师`：五个页面的标题、描述、导航副标题和无障碍标签，以及 `main.js` 生成的作品页标题和描述。
 - 未改：About 正文里「I used to think graphic design was…」（中文「平面设计」）是在讲经历，保持原文。
 
+### 3BZ. About Me 按老师批改修改
+
+需求：打印稿上的手写批改，「帮我修改about me」。
+
+- 标题：删掉 `Warning:` → `I Run on Toy Energy`（中文「本人靠玩具能量运转」）。
+- 第一段：`toys. They have never` → `toys, but they have never`。
+- 第二段：`better. I cared about effects and how` → `better, about effects, and how`。
+- 分段（#）：`A good toy` 起另成一段，放进原来结尾句的位置（`about.closing`）。
+- 删掉 `It speaks without a word, and`，`people just feel it` → `You just feel it`。
+- `from my work.` + `I hope everything I design earns…` → `from my design work, and maybe it will even earn a place on someone’s shelf.`
+- 中文同步修改（`i18n.js`）。
+- 未改：`energy.` 后的小记号含义不明，不做改动；页脚关于联系 Xiaoying Ding 的备注是给本人的建议，不放进网站。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
