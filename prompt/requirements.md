@@ -727,3 +727,4 @@
 | `02a63e6` | 模型眼睛减面、阴影和 Logo 转 WebP、关掉 Chrome 翻译弹窗 |
 | `e5ccff9` | Play 加载时的像素笑脸小动画 |
 | `3aed3cf` | Play 作品面板和大图弹窗圆角改为 4 |
+| `29825aa` | 职位名改为 UI Designer / UI 设计师 |
