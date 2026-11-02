@@ -224,9 +224,11 @@ function setupWork() {
   // GALLERY: D1's main page, six works, two a row, small · large then large · small
   // (1 + 3 columns, then 3 + 1); a work with a film takes the large cell of its row
   const ar = { 1: 345 / 244, 3: 1059 / 666 };   // the picture's proportions for 1 and 3 columns (D1's small · large)
+  // `coverWhole` (data.js): the card shows its whole picture, in the picture's own shape and not zoomed
+  const shape = (p, span) => (p.coverWhole && coverItem(p) ? coverItem(p).w / coverItem(p).h : ar[span]);
   const card = (p, span, start, d) => `
-    <a class="card work-in" style="--start:${start};--span:${span};--ar:${ar[span].toFixed(4)};--d:${d}s" href="${projectUrl(p, 'gallery')}" data-slug="${p.slug}">
-      <div class="card-media parallax"><img src="${coverOf(p)}" srcset="${coverSrcset(p)}" sizes="(max-width: 720px) 100vw, ${span * 24}vw" width="${coverItem(p)?.w || 1600}" height="${coverItem(p)?.h || 1000}" alt="" decoding="async"></div>
+    <a class="card work-in" style="--start:${start};--span:${span};--ar:${shape(p, span).toFixed(4)};--d:${d}s" href="${projectUrl(p, 'gallery')}" data-slug="${p.slug}">
+      <div class="card-media${p.coverWhole ? ' whole' : ' parallax'}"><img src="${coverOf(p)}" srcset="${coverSrcset(p)}" sizes="(max-width: 720px) 100vw, ${span * 24}vw" width="${coverItem(p)?.w || 1600}" height="${coverItem(p)?.h || 1000}" alt="" decoding="async"></div>
       <p class="card-title">${esc(p.title)}</p>
       ${tagsHtml(p.tags)}
     </a>`;
