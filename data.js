@@ -149,8 +149,8 @@ const PROJECTS = [
   {
     slug: 'code-for-fun', title: 'Code For Fun', year: 2025, tags: ['BRAND', 'SPACE', 'UI'], cover: 25, big: [2, 10, 12], right: [3], size: { 3: 0.7 }, color: '#31b6cb', ink: '#093a58',
     // 17: the click film (no sound) opens the page and plays when the GALLERY card is touched
-    // 25: the building by night, the GALLERY card's picture only (not among the sections), shown whole:
-    // roof to floor, in its own shape, not zoomed
+    // 25: the building by night, the GALLERY card's picture only (not among the sections); the card keeps
+    // the others' shape, its sides are cut, but it is never zoomed: the whole building, roof to floor
     coverWhole: true,
     hero: 17, hoverVideo: 17,
     // 12: the laptop mockup film; 13 + 14: the two phone mockup films, side by side at exactly one size
