@@ -48,7 +48,7 @@ const PROJECTS = [
     // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
     sections: [[[1], [2], [3]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
     blocks: [
-      `Most boba and desserts are too sweet. Online, many people call traditional boba "cloyingly sweet" or even "gross." At the same time, brown sugar is usually seen as an ingredient, not a snack. I wanted to change that. 5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day. The visit is simple: walk in, choose your brown sugar, pair it with a bite and take a seat. Inside, the counter has a half circle of flower tiles, and every stool top shows one flavour.`,
+      `Most boba is too sweet, and brown sugar is seen as an ingredient, not a snack. My design makes brown sugar the star: walk in, choose your brown sugar, pair it with a bite and take a seat, in a room where flower tiles and flavour stools become the menu.`,
       `The whole system comes from eight flavours: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavour became a small flower-like icon with its own shape and color, and the icons repeat into pattern tiles. Staff wear green patterned aprons with enamel pins of the flavour icons, and the takeaway bag is closed with a flavour sticker. The cups have their own patterns too, so warm, balanced milk tea and small bites come to the table in the same language as the room.`,
       `The logo is simple: a soft yellow circle with one small dark dot, and the name 5:50 in a curvy display type. The palette has six names: Still, Caramel, Fuji Apples, Freshness, Sun Light and Warm Light. A poster on the wall invites people to collect stamps, and the "GO NUTS! AT 5:50 CAFE" posters take the tiles out to the street. The "Collect the Moments" gift box has small flavour boxes inside.`,
       `The website gives each flavour its own page, with its icon, its pattern and one line. Cashew: "Toasted caramel sweetness, not loud sugar." The big 5:50 CAFE letters and the tiles from the storefront open the site, so it feels like the same place.`,
@@ -67,7 +67,7 @@ const PROJECTS = [
     // the moments · sketches and the walk · harness portraits, hang card, hood film · the feeding kit
     sections: [[[4], [5]], ['seq', [9]], [[7, 8, 13], [10]], [[11, 12, 6]]],
     blocks: [
-      `Most mistakes with a dog happen in small moments: leaving a building, crossing the street, getting into a car. That is where the design should help the most. I started from these moments and asked: how might we design pet gear that feels comfortable, is easy to use and works as one system, so owners don't have to "manage the chaos"?`,
+      `Most mistakes with a dog happen in small moments: leaving a building, crossing the street, getting into a car. Three owners told me they want comfort and one system, not more tech, so I designed a harness the dog will actually wear: secure without bulk.`,
       `I interviewed three dog owners, and they said the same things. "Smart" means comfort, fit and materials, not more tech. They judge everything as a system, not as single products. And they don't like harnesses with extra material. Nylon mesh can feel scratchy, stiff or hot, and straps across the armpit or shoulder make a dog freeze. A strap-heavy harness looks protective, but the dog resists wearing it. So the missing thing is not more features. It is a harness the dog will actually wear: secure without bulk.`,
       `Switchback is a daily dog system for walks, the car and feeding. The harness has tech-mesh straps, a silicone grip, neon lime hardware and a sleek top webbing handle. The vest has a ripstop shell, perforated mesh, reflective piping and a hood that zips on and off: "Hood on, hood off, fast." The logo is one continuous line that loops into an S, in grey and neon lime on black, and it carries through to the hang-card packaging.`,
       `One owner asked for two-bowl logic: one for food, one for water. For trips, there is an insulated bag with collapsible bowls and food boxes, and a small sling pouch with a bowl on the front. The clip points stay easy to reach, even under layers, so door, car and feeding stops are quick and smooth. "Feed stop in seconds." "Build your kit."`,
@@ -97,7 +97,7 @@ const PROJECTS = [
     // using it · sketches (each turns into its render) · the unfolded kit and the refills · the store stand
     sections: [[[5], [6]], [[1, 2, 3]], [[7], [8]], [[4]]],
     blocks: [
-      `Daily Sprout is an easy planting system for beginners. I designed it for someone like a 26-year-old apartment renter with a small balcony. She works long hours, likes cooking at home and wants plants to help her feel calm after work. But gardening feels intimidating, too many seed packets feel generic, and it is hard to remember what was planted. So the planting pen does the hard part: it drops the seeds right into the soil.`,
+      `For a 26-year-old renter with a small balcony, gardening feels intimidating, seed packets all look the same, and it is hard to remember what was planted. My planting pen does the hard part, dropping the seeds right into the soil, and the box unfolds into a ruler that teaches spacing and depth.`,
       `I started from hand sketches and moved to clean structure renders. The materials are recycled or recyclable: E-flute corrugated board, a PaperFoam tray, molded pulp grow cups, a recycled polypropylene pen and PP cartridge tubes. Litho-laminate printing keeps the full green, the small text, the barcode and the measuring guide sharp.`,
       `The kit has a planting pen, seed refills, grow cups and a measuring guide printed right on the package. When you open it, the box unfolds flat into a long ruler with "How to Use" on it, so you learn seed spacing and planting depth as you go. Inside, there is a yellow tray with six grow cups and a pulp tray for the pen. Each plant has its own refill box and color: strawberry, tomato, pepper, lettuce, basil and cilantro.`,
       `Daily Sprout was picked from forty possible names, and it stands in the aisle on its own green store stand, against the seed packets that look the same.`,
@@ -169,7 +169,7 @@ const PROJECTS = [
     // the building and lobby · booth and pop-up · class posters · big type outdoors · web, app, AR · the small things
     sections: [[[0], [4], [5]], [[1], [2]], [[3, 7], [9, 8]], [[10], [11, 6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
     blocks: [
-      `Code For Fun is a coding education brand for kids aged 9 and up. Kids want fun, parents want real outcomes, and schools need something that can scale. Most platforms are only playful or too academic. I wanted one brand that is playful but serious. The vision: to make coding a joyful, accessible and future-ready skill for every child. The promise stands behind the front desk in the lobby: "Where Play Meets Promise."`,
+      `Kids want fun, parents want real outcomes, and schools need something that can scale, but most platforms are only playful or too academic. I designed one brand that is playful but serious, with its promise behind the front desk: "Where Play Meets Promise."`,
       `The logo comes from the brain. I looked at what each part of the brain does when kids code: logic and problem-solving, planning, memory of syntax and rules, reading code. Then I turned it into eight soft rings that sit together like a brain. The colors come from the aurora: Aurora Green and Mint Lake, with blue and purple. At the expo booth and in a pop-up made of stacked colorful rooms, the rings and the aurora colors become space.`,
       `Each class has its own name and poster. Pixel Lab is digital art and design. Maker Hub is hands-on engineering with motors, sensors and circuits. Robo Lab is robots that move, detect and respond. HTML Hero teaches kids to build real web pages from scratch. The posters run on street walls, in a subway car and at a bus stop.`,
       `For type, I used Cy ExtraBold for the long logo, the pixel font CS League for short words, and Cascadia Code for text, so everything feels a little like code. The class names stay clear at any size: on street billboards, on banners on lamp posts and on a big screen.`,
@@ -201,11 +201,11 @@ const PROJECTS = [
   {
     slug: 'dada-newspaper', title: 'DADA! DADA!', year: 2025, field: 'ART HISTORY', tags: ['NEWSPAPER DESIGN'], cover: 0, color: '#e6e2dc', ink: '#b82b26',
     subtitle: 'Art History Newspaper Design',
-    lead: "A newspaper about the Dada movement.",
+    lead: "DADA! DADA! is a newspaper about the Dada movement.",
     // reading it and the front page · the background and the Dadaists · the wound, the timeline, Object = Art
     sections: [[[1], [3], [4]], [[5], [6], [7, 9, 2]], [[8], [10], [11]]],
     blocks: [
-      `A newspaper about the Dada movement. The front page says it all: "DADA! DADA! No rules. No order. Only DADA." Inside, it asks: is it an art movement, a way of thinking, or just strange words and quirky images? The headlines are huge, black and condensed, and they crash into the images. Red is the only extra color, and a red line drawing of legs kicks over the title.`,
+      `Is Dada an art movement, a way of thinking, or just strange words and quirky images? My newspaper answers in its own voice: "No rules. No order. Only DADA." Huge, black, condensed headlines crash into the images, and red is the only extra color.`,
       `Dada was born from the trauma of the First World War. In Zurich, a city untouched by the bombs but not by despair, artists and writers in exile gathered in cafés and small studios, and in 1916 Hugo Ball and Emmy Hennings founded the Cabaret Voltaire. Beauty had become meaningless, so absurdity became a language: chance, readymades, collage, nonsense. Stories on Tristan Tzara's "Dada Manifesto 1918," Man Ray and Raoul Hausmann follow.`,
       `A collage spread says "We don't make art, we expose the wound," with the word DADA cut out in red letters. The timeline follows Dada from Zurich to New York, Berlin, Cologne and Hanover. In New York, "Object = Art": Marcel Duchamp's Fountain of 1917 turned an ordinary urinal into a readymade and asked who decides what counts as art. Red city names run vertically down the page.`,
     ],
@@ -236,12 +236,12 @@ const PROJECTS = [
     subtitle: 'Mental Health Game Design, UI Design, Book Design, Merchandise',
     lead: "Allodox is an interactive pixel game that lets you live as someone who struggles to choose.",
     // 0: the game played through (its Begin screen is the poster), the first big picture and the GALLERY
-    // card's hover film · the code (three Unity scripts) · the Unity scenes · the game: the Begin screen on a
-    // desk, then two players at their screens, each over three screens from the game ·
+    // card's hover film · the Begin screen on a desk (the first picture), then the code (three Unity scripts) ·
+    // the Unity scenes · the game: two players at their screens, each over three screens from it ·
     // the book, cards and stickers last (the trifold big, then three)
-    sections: [[[1, 2, 3]], [[4, 5, 6]], [[7], [8], [9, 10, 11], [12], [13, 14, 15]], [[16], [17, 18, 19]]],
+    sections: [[[7], [1, 2, 3]], [[4, 5, 6]], [[8], [9, 10, 11], [12], [13, 14, 15]], [[16], [17, 18, 19]]],
     blocks: [
-      `My inspiration comes from daily life. Today we have so much information and so many options, and choosing can feel stressful and scary. But people who don't have decision-making paralysis find it hard to understand people who do. Many people even mistake it for depression and don't pay attention to it.`,
+      `With so much information and so many options, choosing can feel stressful and scary, and people without decision-making paralysis find it hard to understand those who have it. Many even mistake it for depression. My game lets you live as someone who struggles to choose, to show that making choices is not so hard.`,
       `Allodox is an interactive pixel game that lets you live as someone who struggles to choose. Based on my own dilemmas and my internship in game design, I designed the levels, scenes and missions.`,
       `The main character has a monitor for a head, with a blue screen face, and wears a suit and a red tie. The world is a dark blue night city with rooms and streets, and small choices keep popping up as dialog boxes.`,
       `I also designed the logo, the Begin, Exit and Game Over screens, a character sprite sheet and a book that explains the research. The goal is to help people see that making choices is not so hard.`,
