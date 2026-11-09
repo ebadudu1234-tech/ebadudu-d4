@@ -470,6 +470,9 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .project { padding-top: var(--top); padding-bottom: 140px; }
 /* the cover across all four columns, 1416 × 660 */
 .p-hero { position: relative; grid-column: 1 / -1; margin: 0; aspect-ratio: 1416 / 660; }
+/* edge to edge: the cover's row has no side margins and the cover no rounded corners (main.js also
+   drops the page's top margin, so it starts at the window's top, the nav pills floating on it) */
+.p-hero-row { padding-inline: 0; --photo-radius: 0px; }
 .p-hero .wipe { background: var(--block); }
 .p-hero .wipe img, .p-hero .wipe video { width: 100%; height: 100%; object-fit: cover; }
 .p-hero.contain .wipe { background: #f3f3f3; }

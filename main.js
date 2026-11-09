@@ -819,7 +819,7 @@ function renderProject(root) {
   const seqOf = gal.includes(p) ? gal : ORDER;
   const next = seqOf[(seqOf.indexOf(p) + 1) % seqOf.length];
   root.innerHTML = `
-    ${heroInRow ? '' : `<div class="g">
+    ${heroInRow ? '' : `<div class="g p-hero-row">
       <figure class="p-hero work-in${hero?.type === 'video' ? ' vid' : p.fit === 'contain' ? ' contain' : ' parallax'}"${hero?.type === 'video' ? ` style="--har:${(hero.w / hero.h).toFixed(4)}"` : ''}><div class="wipe">${hero ? mediaHtml(hero, { hero: true, alt: p.title }) : ''}</div></figure>
     </div>`}
     <div class="g p-head">
@@ -842,7 +842,7 @@ function renderProject(root) {
    the full width and gets shorter, filling its frame (a little of its top and foot is cut) */
 function fitHero(fig, head) {
   const name = head.querySelector('.p-title') || head;
-  const nav = document.querySelector('.p-nav'), page = fig.closest('.project'), wrap = fig.parentElement;
+  const page = fig.closest('.project'), wrap = fig.parentElement;
   const shape = fig.classList.contains('vid') ? parseFloat(fig.style.getPropertyValue('--har')) : 1416 / 660;
   // where the cover goes, measured on its row (so it also works while the cover fills the window): the
   // full width of the row, as tall as its shape asks but no taller than leaves the name on screen
@@ -856,10 +856,8 @@ function fitHero(fig, head) {
   };
   const fit = () => {
     if (fig.classList.contains('is-full')) return;
-    // the cover takes the room above it: its top edge is the nav pills' top, so they float over it,
-    // flush with its top corners as they are with its sides
-    const pill = nav?.querySelector('.p-back');
-    if (pill && page) page.style.paddingTop = `${Math.round(pill.getBoundingClientRect().top)}px`;
+    // the cover fills the window edge to edge from its very top (.p-hero-row); the nav pills float on it
+    if (page) page.style.paddingTop = '0px';
     ['height', 'aspect-ratio'].forEach((k) => fig.style.removeProperty(k));
     const p = place();
     fig.classList.toggle('is-fit', p.fitted);
@@ -881,8 +879,9 @@ function introHero(fig, head, wrap, place, fit) {
   head.classList.add('is-waiting');
   Object.assign(fig.style, { position: 'fixed', left: '0px', top: '0px', width: `${innerWidth}px`, height: `${innerHeight}px`, zIndex: 45 });
   const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-  let done = false;
+  let done = false, ended = false;
   const end = () => {
+    ended = true;
     props.forEach((k) => fig.style.removeProperty(k));
     wrap.style.removeProperty('height');
     fig.classList.remove('is-full', 'is-settling');
@@ -900,10 +899,11 @@ function introHero(fig, head, wrap, place, fit) {
     wrap.style.height = `${to.height}px`;
     fig.classList.add('is-settling');
     requestAnimationFrame(() => {
+      if (ended) return;   // a late frame (a hidden tab) must not undo the end
       Object.assign(fig.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px` });
       head.classList.remove('is-waiting');
+      setTimeout(end, 850);
     });
-    setTimeout(end, 850);
   };
   const skip = () => settle(true);
   events.forEach((e) => addEventListener(e, skip, { capture: true, passive: true }));
