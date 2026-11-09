@@ -812,8 +812,8 @@ function renderProject(root) {
   root.querySelectorAll('video').forEach(playWhileVisible);
   root.querySelectorAll('.cell.seq, .cell.swap').forEach((el) => playSequence(el));
 }
-/* The sketch sequences: from the first (the sketch), each picture is drawn in over the last one (which
-   stays underneath meanwhile), while on screen. The first one is drawn in on a blank cell */
+/* The sketch sequences: from the first (the sketch), each picture fades in over the last one (which
+   stays underneath meanwhile), while on screen. The first one fades in on a blank cell */
 function playSequence(el, hold = 2800) {
   const imgs = [...el.querySelectorAll('img')];
   let n = 0, timer = 0;
