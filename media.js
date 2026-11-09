@@ -208,6 +208,7 @@ const MEDIA = {
     { src: 'assets/work/allodox/18.jpg', w: 1468, h: 978 },
     { src: 'assets/work/allodox/19.jpg', w: 1254, h: 1254 },
     { src: 'assets/work/allodox/20.jpg', w: 1536, h: 1024 },
+    { type: 'video', src: 'assets/work/allodox/21.mp4', poster: 'assets/work/allodox/21-poster.jpg', w: 960, h: 540 },
   ],
   'ungreen-shop': [
     { src: 'assets/work/ungreen-shop/01.jpg', w: 3840, h: 2160 },

@@ -265,7 +265,7 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'allodox', title: 'Allodox', year: 2024, field: 'MENTAL HEALTH', tags: ['GAME DESIGN', 'UI DESIGN', 'BOOK DESIGN', 'MERCHANDISE'], cover: 7, hero: 0, color: '#171928', ink: '#6698f3',
+    slug: 'allodox', title: 'Allodox', year: 2024, field: 'MENTAL HEALTH', tags: ['GAME DESIGN', 'UI DESIGN', 'BOOK DESIGN', 'MERCHANDISE'], cover: 7, hero: 0, hoverVideo: 20, color: '#171928', ink: '#6698f3',
     subtitle: 'Mental Health Game Design, UI Design, Book Design, Merchandise',
     lead: "Allodox is an interactive pixel game that lets you live as someone who struggles to choose.",
     captions: {
@@ -274,8 +274,9 @@ const PROJECTS = [
       12: 'Rooms and streets keep the player moving from one small choice to the next.',
       16: 'The research comes off the screen as a folded guide on easing the difficulty of choice.',
     },
-    // 0: the game played through (its Begin screen is the poster), the first big picture and the GALLERY
-    // card's hover film; 7 (the Begin screen on a desk) the card's picture before the mouse comes
+    // 0: the game played through (its Begin screen is the poster), the first big picture; the GALLERY
+    // card's picture is 7 (the Begin screen on a desk); under the mouse it plays 20 (the hero standing on the
+    // Begin screen, 2.5 s, MY WORK/Allodox/主界面站立视频.mp4)
     // · the Begin screen on a desk (the first picture), then the code (three Unity scripts) ·
     // the Unity scenes · the game: two players at their screens, each over three screens from it ·
     // the book, cards and stickers last (the trifold big, then three)
