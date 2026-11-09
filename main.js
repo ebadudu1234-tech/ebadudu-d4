@@ -842,30 +842,41 @@ function renderProject(root) {
    the full width and gets shorter, filling its frame (a little of its top and foot is cut) */
 function fitHero(fig, head) {
   const name = head.querySelector('.p-title') || head;
+  const nav = document.querySelector('.p-nav'), page = fig.closest('.project'), wrap = fig.parentElement;
+  const shape = fig.classList.contains('vid') ? parseFloat(fig.style.getPropertyValue('--har')) : 1416 / 660;
+  // where the cover goes, measured on its row (so it also works while the cover fills the window): the
+  // full width of the row, as tall as its shape asks but no taller than leaves the name on screen
+  const place = () => {
+    const cs = getComputedStyle(wrap), w = wrap.getBoundingClientRect();
+    const left = w.left + parseFloat(cs.paddingLeft), width = w.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const rising = new DOMMatrixReadOnly(getComputedStyle(head).transform).m42;   // the name may still be rising in
+    const below = name.getBoundingClientRect().bottom - rising - w.bottom + 24;
+    const room = Math.max(280, innerHeight - (w.top + scrollY) - below);
+    return { left, top: w.top, width, height: Math.round(Math.min(width / shape, room)), fitted: width / shape > room };
+  };
   const fit = () => {
     if (fig.classList.contains('is-full')) return;
+    // the cover takes the room above it: its top edge is the nav pills' top, so they float over it,
+    // flush with its top corners as they are with its sides
+    const pill = nav?.querySelector('.p-back');
+    if (pill && page) page.style.paddingTop = `${Math.round(pill.getBoundingClientRect().top)}px`;
     ['height', 'aspect-ratio'].forEach((k) => fig.style.removeProperty(k));
-    fig.classList.remove('is-fit');
-    const f = fig.getBoundingClientRect(), t = name.getBoundingClientRect();
-    const room = Math.round(Math.max(280, innerHeight - (f.top + scrollY) - (t.bottom - f.bottom + 24)));
-    if (f.height > room) {
-      Object.assign(fig.style, { aspectRatio: 'auto', height: `${room}px` });
-      fig.classList.add('is-fit');
-    }
+    const p = place();
+    fig.classList.toggle('is-fit', p.fitted);
+    if (p.fitted) Object.assign(fig.style, { aspectRatio: 'auto', height: `${p.height}px` });
   };
   fit();
   addEventListener('resize', fit);
-  introHero(fig, head, fit);
+  document.fonts?.ready.then(fit);   // the name's own face is shorter than the stand-in
+  introHero(fig, head, wrap, place, fit);
 }
 /* Opening: the cover fills the window for a moment, then settles into its place while the name and
    tags rise in under it. The page itself never scrolls; any wheel, touch, key or click skips straight
    to the end. Not when the page opens part way down (coming back to it) */
-function introHero(fig, head, fit) {
+function introHero(fig, head, wrap, place, fit) {
   if (scrollY > 10) return;
-  const wrap = fig.parentElement;
-  const r = fig.getBoundingClientRect();
   const props = ['position', 'left', 'top', 'width', 'height', 'z-index', 'aspect-ratio'];
-  wrap.style.height = `${r.height}px`;
+  wrap.style.height = `${fig.getBoundingClientRect().height}px`;
   fig.classList.add('is-in', 'is-full');   // the cover's own wipe-in would fight the opening
   head.classList.add('is-waiting');
   Object.assign(fig.style, { position: 'fixed', left: '0px', top: '0px', width: `${innerWidth}px`, height: `${innerHeight}px`, zIndex: 45 });
@@ -884,9 +895,12 @@ function introHero(fig, head, fit) {
     clearTimeout(timer);
     events.forEach((e) => removeEventListener(e, skip, true));
     if (now) return end();
+    // where it settles, measured now (the name's face may have arrived since the page opened)
+    const to = place();
+    wrap.style.height = `${to.height}px`;
     fig.classList.add('is-settling');
     requestAnimationFrame(() => {
-      Object.assign(fig.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+      Object.assign(fig.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px` });
       head.classList.remove('is-waiting');
     });
     setTimeout(end, 850);
