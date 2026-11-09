@@ -776,9 +776,19 @@ function renderProject(root) {
   // own shape (scenes and main pieces); a row of three takes one column each at one height (small
   // objects); a row of two takes one column and two. 'seq' is the sequence frame. Nothing is
   // sticky: the words scroll with the page
+  // `captions` (data.js, by picture): a line under the picture, as wide as it (the big one of a row of
+  // two, the whole row otherwise)
+  const captionOf = (row) => {
+    const k = Array.isArray(row) ? row.findIndex((i) => p.captions?.[i]) : -1;
+    if (k < 0) return '';
+    const cols = row.length === 2 ? (k ? '2 / span 2' : '1 / span 1') : '1 / -1';
+    return `<p class="p-cap reveal" style="--cc:${cols}">${esc(p.captions[row[k]])}</p>`;
+  };
   const sectionsHtml = () => p.sections.map((sec, s) => {
     let n = 0;
-    const rowsHtml = sec.map((row) => {
+    const rowsHtml = sec.map((row) => rowHtml(row).replace(/<\/div>$/, `${captionOf(row)}</div>`)).join('');
+    return `<section class="p-sec"><div class="p-words reveal"><p class="p-text${s ? '' : ' first'}">${esc(p.blocks[s])}</p></div><div class="p-stack">${rowsHtml}</div></section>`;
+    function rowHtml(row) {
       if (row === 'seq') return `<div class="p-pics">${cellHtml({ kind: 'seq', m: seq[0], span: 3, dom: true }, n++)}</div>`;
       const pics = row.map((i) => pool.get(i));
       // a row of two: the second takes two columns at its own shape, the first fills that height
@@ -787,8 +797,7 @@ function renderProject(root) {
       // three in a row share one shape: between theirs, or the first one's if a film is framed to it
       const r = pics.length === 1 ? null : pics.some((m) => m.frame) ? rs[0] : Math.sqrt(Math.min(...rs) * Math.max(...rs));
       return `<div class="p-pics">${pics.map((m) => cellHtml({ kind: 'pic', m, span: pics.length === 1 ? 3 : 1, r, dom: true }, n++)).join('')}</div>`;
-    }).join('');
-    return `<section class="p-sec"><div class="p-words reveal"><p class="p-text${s ? '' : ' first'}">${esc(p.blocks[s])}</p></div><div class="p-stack">${rowsHtml}</div></section>`;
+    }
   }).join('');
   // the next work: GALLERY's six in gallery order; any other work (opened from the home page's
   // toys) in the order of all the works
@@ -801,7 +810,7 @@ function renderProject(root) {
     </div>`}
     <div class="g p-head">
       <h1 class="p-title reveal">${esc(p.title)}</h1>
-      <div class="p-meta reveal" style="--d:.05s">${tagsHtml(p.tags, p.field)}${p.lead || p.subtitle ? `<p class="p-sub">${esc(p.lead || p.subtitle)}</p>` : ''}</div>
+      <div class="p-meta reveal" style="--d:.05s">${tagsHtml(p.tags)}${p.lead || p.subtitle ? `<p class="p-sub">${esc(p.lead || p.subtitle)}</p>` : ''}</div>
     </div>
     <div class="p-body">${p.sections ? sectionsHtml() : rows.map((r) => `<div class="p-row${r.pics ? ' pics' : ''}${r.hr ? ' same' : ''}"${r.hr ? ` style="--hr:${r.hr.toFixed(4)}"` : ''}>${r.cells.map(cellHtml).join('')}</div>`).join('')}</div>
     <nav class="p-next" aria-label="${t('project.next', 'Next project')}"><span class="mono">${t('project.next', 'Next project')}</span><a href="${projectUrl(next, seqOf === gal ? 'gallery' : 'index')}"><span>${esc(next.title)} →</span><img src="${toyOf(next)}" alt=""></a></nav>`;

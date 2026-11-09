@@ -45,6 +45,13 @@ const PROJECTS = [
     slug: '550-cafe', title: '5:50 Cafe', year: 2026, field: 'CAFÉ', tags: ['BRANDING', 'RETAIL DESIGN', 'PACKAGE DESIGN', 'WEBSITE DESIGN'], cover: 0, color: '#573718', ink: '#f3cb16',
     subtitle: 'Café Branding, Retail Design, Package Design, Website Design',
     lead: "5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day.",
+    captions: {
+      1: "The counter's half circle of flower tiles turns the room into the menu.",
+      2: 'A poster on the wall invites people to collect stamps.',
+      3: 'Every stool top shows one of the eight flavours.',
+      8: 'Cups and tableware carry the same flavour patterns as the room.',
+      10: 'The "Collect the Moments" gift box holds a small box for each flavour.',
+    },
     // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
     sections: [[[1], [2], [3]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
     blocks: [
@@ -64,6 +71,12 @@ const PROJECTS = [
     slug: 'switchback', title: 'Switchback', year: 2026, field: 'PET GEAR', tags: ['PRODUCT DESIGN', 'BRANDING', 'PACKAGE DESIGN'], cover: 5, sequence: [1, 2, 3], color: '#060a06', ink: '#adb82d',
     subtitle: 'Pet Gear Product Design, Branding, Package Design',
     lead: "Switchback is a daily dog system for walks, the car and feeding.",
+    captions: {
+      4: 'Reflective piping keeps the evening walk visible.',
+      5: 'The sling pouch has a bowl on the front: feed stop in seconds.',
+      9: 'Tech-mesh straps and a silicone grip: a harness the dog will actually wear.',
+      10: 'The vest has a hood that zips on and off: hood on, hood off, fast.',
+    },
     // the moments · sketches and the walk (the pencil sketch, the line drawing and the render, each drawn in
     // over the last) · harness portraits, hang card, hood film · the feeding kit
     sections: [[[4], [5]], ['seq', [9]], [[7, 8, 13], [10]], [[11, 12, 6]]],
@@ -95,6 +108,12 @@ const PROJECTS = [
     swaps: [[1, 9], [2, 10], [3, 11]],
     subtitle: 'Gardening Package Design, Retail Display Design',
     lead: "Daily Sprout is an easy planting system for beginners.",
+    captions: {
+      4: 'Its own green store stand sets Daily Sprout apart from seed packets that look the same.',
+      5: 'The planting pen does the hard part: it drops the seeds right into the soil.',
+      7: 'Unfolded, the box becomes a ruler that teaches seed spacing and planting depth.',
+      8: 'Each plant has its own refill box and color, from strawberry to cilantro.',
+    },
     // using it · sketches (each turns into its render) · the unfolded kit and the refills · the store stand
     sections: [[[5], [6]], [[1, 2, 3]], [[7], [8]], [[4]]],
     blocks: [
@@ -167,6 +186,13 @@ const PROJECTS = [
     hide: [15],
     subtitle: "Kids' Education Branding, Exhibit Design, Website Design, App Design",
     lead: "Code For Fun is a coding education brand for kids aged 9 and up.",
+    captions: {
+      0: 'The building wears the brand: a facade of pattern tiles and the smiling screen character.',
+      1: 'At the expo booth, the brain-like rings and the aurora colors become space.',
+      4: 'The front desk carries the promise: "Where Play Meets Promise."',
+      10: 'Class names stay clear at any size, from bus stops to street screens.',
+      12: 'The website opens with "The power of joyful coding."',
+    },
     // the building and lobby · booth and pop-up · class posters · big type outdoors · web, app, AR · the small things
     sections: [[[0], [4], [5]], [[1], [2]], [[3, 7], [9, 8]], [[10], [11, 6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
     blocks: [
@@ -203,6 +229,13 @@ const PROJECTS = [
     slug: 'dada-newspaper', title: 'DADA! DADA!', year: 2025, field: 'ART HISTORY', tags: ['NEWSPAPER DESIGN'], cover: 0, color: '#e6e2dc', ink: '#b82b26',
     subtitle: 'Art History Newspaper Design',
     lead: "DADA! DADA! is a newspaper about the Dada movement.",
+    captions: {
+      1: 'The back page brings Dada into the present: "Dada never died, it just went online."',
+      4: 'The front page: huge condensed type, and a red line drawing of legs kicking over the title.',
+      8: 'A collage spread: "We don\'t make art, we expose the wound."',
+      10: 'The timeline follows Dada from Zurich to New York, Berlin, Cologne and Hanover.',
+      11: '"Object = Art": red city names run vertically down the page.',
+    },
     // reading it and the front page · the background and the Dadaists · the wound, the timeline, Object = Art
     sections: [[[1], [3], [4]], [[5], [6], [7, 9, 2]], [[8], [10], [11]]],
     blocks: [
@@ -236,6 +269,12 @@ const PROJECTS = [
     slug: 'allodox', title: 'Allodox', year: 2024, field: 'MENTAL HEALTH', tags: ['GAME DESIGN', 'UI DESIGN', 'BOOK DESIGN', 'MERCHANDISE'], cover: 7, hero: 0, color: '#171928', ink: '#6698f3',
     subtitle: 'Mental Health Game Design, UI Design, Book Design, Merchandise',
     lead: "Allodox is an interactive pixel game that lets you live as someone who struggles to choose.",
+    captions: {
+      7: 'The Begin screen sets the mood: a dark blue night city and a hero with a monitor for a head.',
+      8: 'Every choice is a dialog box, even what to wear: sportswear, a suit, bib pants or casual wear.',
+      12: 'Rooms and streets keep the player moving from one small choice to the next.',
+      16: 'The research comes off the screen as a folded guide on easing the difficulty of choice.',
+    },
     // 0: the game played through (its Begin screen is the poster), the first big picture and the GALLERY
     // card's hover film; 7 (the Begin screen on a desk) the card's picture before the mouse comes
     // · the Begin screen on a desk (the first picture), then the code (three Unity scripts) ·
