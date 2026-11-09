@@ -589,13 +589,16 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .ab-mail { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
 .ab-mail:hover { background-size: 100% 1px; }
 .ab-mail:active { opacity: .6; }
-/* the CV under the statement (Figma "CV — Zihe Wang"): a hairline, then each group under a small grey
-   monospace heading; a row is the when (grey monospace) beside the what (the name, then a grey note) */
-.ab-cv { display: grid; gap: 26px; margin-top: 18px; padding-top: 24px; border-top: 1px solid var(--line); }
-.ab-cv-head { margin: 0 0 8px; font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.ab-cv-row { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); column-gap: var(--g); padding: 5px 0; }
-.ab-cv-when { font-size: 12px; line-height: 1.6; color: var(--muted); }
-.ab-cv-what { margin: 0; font-size: clamp(14px, calc(15 * var(--u)), 15px); line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+/* the CV, under the first screen and on the four columns, read like a spec sheet: each group opens with
+   a hairline across the grid; column 1 is the group, column 2 the when (or the kind of tool), columns
+   3–4 the what. Three levels only, by colour and face, never weight: grey monospace labels, the name in
+   ink, the note in grey. Wide room between groups, tight room inside one */
+.ab-cv { padding-top: max(72px, calc(120 * var(--u))); padding-bottom: max(80px, calc(140 * var(--u))); }
+.ab-cv-group { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; row-gap: max(16px, calc(22 * var(--u))); padding: 20px 0 max(44px, calc(64 * var(--u))); border-top: 1px solid var(--line); }
+.ab-cv-head { grid-column: 1; margin: 0; padding-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.6; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ab-cv-row { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
+.ab-cv-when { grid-column: 1; padding-top: 3px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.ab-cv-what { grid-column: 2 / -1; margin: 0; max-width: 44em; font-size: 16px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
 .ab-cv-name, .ab-cv-note { display: block; }
 .ab-cv-note { color: var(--muted); }
 /* the toys' panel, on the grid: columns 3–4, from the 130px content line down to the same foot
@@ -830,6 +833,11 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .ab-text { grid-column: 1 / -1; min-height: 0; padding-right: 0; padding-bottom: 40px; }
   .ab-top { margin-top: 0; }
   .ab-panel { grid-column: 1 / -1; position: relative; top: auto; margin: 0; height: 70svh; }
+  /* the CV on a phone: one column, each label above its line */
+  .ab-cv-group { row-gap: 18px; }
+  .ab-cv-head, .ab-cv-row, .ab-cv-what { grid-column: 1 / -1; }
+  .ab-cv-row { display: block; }
+  .ab-cv-when { display: block; margin-bottom: 4px; padding-top: 0; }
   .ab-portrait { width: min(calc((100% - var(--g)) / 2), 46svh); }
 }
 
