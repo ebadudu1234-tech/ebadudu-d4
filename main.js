@@ -222,10 +222,11 @@ function setupWork() {
   const index = document.getElementById('index-view');
   const views = document.getElementById('views');
 
-  // GALLERY: six works, two a row, every card the same size (2 columns each, 3:2), so none reads as
-  // the other's sidekick and every name shows under its picture without scrolling far
-  // (it was 1 + 3 columns, then 3 + 1)
-  const ar = { 2: 3 / 2 };   // the picture's proportions for a 2-column card
+  // GALLERY: six works, rows of two cards (2 columns each, 3:2), then one wide card across the four columns
+  // (21:9), and again: a big and a small card never share a row, so none reads as
+  // the other's sidekick, the first row's names show on the first screen, and the pace changes
+  // (it was 1 + 3 columns, then 3 + 1; then all 2 + 2, which read as flat)
+  const ar = { 2: 3 / 2, 4: 21 / 9 };   // the picture's proportions for a 2-column and a 4-column card
   // `coverWhole` (data.js): no zoom on the picture, so its full height shows (only its sides are cut)
   const card = (p, span, start, d) => `
     <a class="card work-in" style="--start:${start};--span:${span};--ar:${ar[span].toFixed(4)};--d:${d}s" href="${projectUrl(p, 'gallery')}" data-slug="${p.slug}">
@@ -235,7 +236,10 @@ function setupWork() {
     </a>`;
   const list = galleryWorks();
   let html = '';
-  for (let i = 0; i < list.length; i++) html += card(list[i], 2, i % 2 ? 3 : 1, (i % 2) * 0.12);
+  list.forEach((p, i) => {
+    const k = i % 3;   // 0, 1: the pair; 2: the wide one
+    html += k === 2 ? card(p, 4, 1, 0) : card(p, 2, k ? 3 : 1, k * 0.12);
+  });
   gallery.innerHTML = html;
   setupHoverVideos(gallery);
 
