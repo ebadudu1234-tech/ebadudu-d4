@@ -790,11 +790,19 @@ function renderProject(root) {
     return `<section class="p-sec"><div class="p-words reveal"><p class="p-text${s ? '' : ' first'}">${esc(p.blocks[s])}</p></div><div class="p-stack">${rowsHtml}</div></section>`;
     function rowHtml(row) {
       if (row === 'seq') return `<div class="p-pics">${cellHtml({ kind: 'seq', m: seq[0], span: 3, dom: true }, n++)}</div>`;
-      // ['=', a, b]: two pictures side by side at one width and one shape (between theirs)
-      if (row[0] === '=') {
-        const two = row.slice(1).map((i) => pool.get(i));
-        const r = Math.sqrt(two.map(ratio).reduce((a, b) => a * b));
-        return `<div class="p-pics halves">${two.map((m) => cellHtml({ kind: 'pic', m, span: 1, r, dom: true }, n++)).join('')}</div>`;
+      // [a, b, [c, d]]: one row at one height, nothing cropped, each picture as wide as its shape asks;
+      // an inner list is a column of pictures stacked with the same gap as across. The row's height h
+      // solves  sum(widths) + gaps = 100%,  where a stack of k is (h - (k - 1) gaps) wide times its shape
+      if (row.some(Array.isArray)) {
+        const items = row.map((x) => (Array.isArray(x) ? x.map((i) => pool.get(i)) : pool.get(x)));
+        const shape = (x) => (Array.isArray(x) ? 1 / x.reduce((s, m) => s + 1 / ratio(m), 0) : ratio(x));
+        const sum = items.reduce((s, x) => s + shape(x), 0);
+        const inner = items.reduce((s, x) => s + (Array.isArray(x) ? (x.length - 1) * shape(x) : 0), 0);
+        const h = `((100% - ${items.length - 1} * var(--g) + ${inner.toFixed(4)} * var(--g)) / ${sum.toFixed(4)})`;
+        const one = (m) => cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, n++);
+        return `<div class="p-pics justified">${items.map((x) => (Array.isArray(x)
+          ? `<div class="jr-stack" style="width:calc((${h} - ${x.length - 1} * var(--g)) * ${shape(x).toFixed(4)})">${x.map(one).join('')}</div>`
+          : `<div class="jr-item" style="width:calc(${h} * ${shape(x).toFixed(4)})">${one(x)}</div>`)).join('')}</div>`;
       }
       const pics = row.map((i) => pool.get(i));
       // a row of two: the second takes two columns at its own shape, the first fills that height

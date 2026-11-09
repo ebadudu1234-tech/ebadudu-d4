@@ -521,7 +521,10 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .p-pics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); }
 .p-pics > .cell { grid-column: span var(--span); }
 .p-pics > .cell.fill { align-self: stretch; }
-.p-pics.halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* a row of two at one width (data.js: ["=", a, b]) */
+/* a row at one height, nothing cropped (data.js: [a, b, [c, d]], the inner list a stacked column) */
+.p-pics.justified { display: flex; gap: var(--g); align-items: flex-start; }
+.jr-item, .jr-stack { flex: none; min-width: 0; }
+.jr-stack { display: grid; row-gap: var(--g); }
 /* a caption under a big picture (`captions`, data.js), as wide as the picture */
 .p-cap { grid-column: var(--cc, 1 / -1); margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
@@ -786,7 +789,10 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .p-sec .p-words, .p-stack { grid-column: 1; }
   .p-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--g); }
   .p-pics > .cell { grid-column: span 2; }
-  .p-pics.halves > .cell { grid-column: span 1; }
+  /* a one-height row is too small on a phone: each picture across, a stacked column as two side by side */
+  .p-pics.justified { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--g); }
+  .jr-item { grid-column: 1 / -1; width: auto !important; }
+  .jr-stack { grid-column: 1 / -1; width: auto !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); align-items: center; }
   .p-cap { grid-column: 1 / -1; }
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }

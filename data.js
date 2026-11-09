@@ -280,8 +280,8 @@ const PROJECTS = [
     // · the Begin screen on a desk (the first picture), then the code (three Unity scripts) ·
     // the Unity scenes · the game: two players at their screens, each over three screens from it ·
     // the book and the merch last: the trifold big; the books in hand beside the open book with stickers;
-    // the game card and the cartridge side by side (21, 22)
-    sections: [[[7], [1, 2, 3]], [[4, 5, 6]], [[8], [9, 10, 11], [12], [13, 14, 15]], [[16], [18, 19], ['=', 21, 22]]],
+    // the game card and the cartridge stacked in a column at the end of that row (21, 22)
+    sections: [[[7], [1, 2, 3]], [[4, 5, 6]], [[8], [9, 10, 11], [12], [13, 14, 15]], [[16], [18, 19, [21, 22]]]],
     blocks: [
       `With so much information and so many options, choosing can feel stressful and scary, and people without decision-making paralysis find it hard to understand those who have it. Many even mistake it for depression. My game lets you live as someone who struggles to choose, to show that making choices is not so hard.`,
       `Allodox is an interactive pixel game that lets you live as someone who struggles to choose. Based on my own dilemmas and my internship in game design, I designed the levels, scenes and missions.`,
