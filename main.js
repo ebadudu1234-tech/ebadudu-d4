@@ -790,6 +790,12 @@ function renderProject(root) {
     return `<section class="p-sec"><div class="p-words reveal"><p class="p-text${s ? '' : ' first'}">${esc(p.blocks[s])}</p></div><div class="p-stack">${rowsHtml}</div></section>`;
     function rowHtml(row) {
       if (row === 'seq') return `<div class="p-pics">${cellHtml({ kind: 'seq', m: seq[0], span: 3, dom: true }, n++)}</div>`;
+      // ['=', a, b]: two pictures side by side at one width and one shape (between theirs)
+      if (row[0] === '=') {
+        const two = row.slice(1).map((i) => pool.get(i));
+        const r = Math.sqrt(two.map(ratio).reduce((a, b) => a * b));
+        return `<div class="p-pics halves">${two.map((m) => cellHtml({ kind: 'pic', m, span: 1, r, dom: true }, n++)).join('')}</div>`;
+      }
       const pics = row.map((i) => pool.get(i));
       // a row of two: the second takes two columns at its own shape, the first fills that height
       if (pics.length === 2) return `<div class="p-pics">${cellHtml({ kind: 'pic', m: pics[0], span: 1, fill: true }, n++)}${cellHtml({ kind: 'pic', m: pics[1], span: 2, dom: true }, n++)}</div>`;

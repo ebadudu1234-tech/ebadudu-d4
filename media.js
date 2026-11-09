@@ -206,9 +206,11 @@ const MEDIA = {
     { src: 'assets/work/allodox/16.jpg', w: 1279, h: 717 },
     { src: 'assets/work/allodox/17.jpg', w: 1466, h: 979 },
     { src: 'assets/work/allodox/18.jpg', w: 1468, h: 978 },
-    { src: 'assets/work/allodox/19.jpg', w: 1254, h: 1254 },
-    { src: 'assets/work/allodox/20.jpg', w: 1536, h: 1024 },
+    { src: 'assets/work/allodox/19.jpg', w: 1357, h: 1512 },
+    { src: 'assets/work/allodox/20.jpg', w: 2000, h: 1326 },
     { type: 'video', src: 'assets/work/allodox/21.mp4', poster: 'assets/work/allodox/21-poster.jpg', w: 960, h: 540 },
+    { src: 'assets/work/allodox/22.jpg', w: 768, h: 724 },
+    { src: 'assets/work/allodox/23.jpg', w: 766, h: 778 },
   ],
   'ungreen-shop': [
     { src: 'assets/work/ungreen-shop/01.jpg', w: 3840, h: 2160 },
