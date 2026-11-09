@@ -69,8 +69,8 @@ const MEDIA = {
     { type: 'video', src: 'assets/work/planting-pen/07.mp4', poster: 'assets/work/planting-pen/07-poster.jpg', w: 1280, h: 720 },
     { src: 'assets/work/planting-pen/08.jpg', w: 1376, h: 768 },
     { src: 'assets/work/planting-pen/09.jpg', w: 1264, h: 848 },
-    { src: 'assets/work/planting-pen/10.jpg', w: 1376, h: 768 },
-    { src: 'assets/work/planting-pen/11.jpg', w: 1448, h: 1086 },
+    { src: 'assets/work/planting-pen/10.jpg', w: 1376, h: 890 },
+    { src: 'assets/work/planting-pen/11.jpg', w: 1678, h: 1086 },
     { src: 'assets/work/planting-pen/12.jpg', w: 1264, h: 848 },
   ],
   'sonar': [

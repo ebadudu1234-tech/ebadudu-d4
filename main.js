@@ -767,7 +767,7 @@ function renderProject(root) {
     const cls = ['cell', 'work-in', c.dom && 'dom', c.fill && 'fill', c.span === 4 && 'span4', mspan === 1 && 'm1', c.kind === 'seq' && 'seq', c.m.swap && 'swap'].filter(Boolean).join(' ');
     const frames = c.kind === 'seq' ? seq : c.m.swap;
     const inner = frames
-      ? frames.map((m, k) => `<img src="${m.src}" alt="${esc(altOf(m))}"${k ? '' : ' class="is-on"'} loading="lazy" decoding="async">`).join('')
+      ? frames.map((m, k) => `<img src="${m.src}" alt="${esc(altOf(m))}" loading="lazy" decoding="async">`).join('')
       : mediaHtml(c.m, { alt: altOf(c.m) });
     return `<figure class="${cls}" style="${style}"><div class="wipe">${inner}</div></figure>`;
   };
@@ -812,12 +812,17 @@ function renderProject(root) {
   root.querySelectorAll('video').forEach(playWhileVisible);
   root.querySelectorAll('.cell.seq, .cell.swap').forEach((el) => playSequence(el));
 }
-/* The sequence frame: pictures cross-fade in turn from the first (the sketch) while on screen */
-function playSequence(el, hold = 1500) {
+/* The sketch sequences: from the first (the sketch), each picture is drawn in over the last one (which
+   stays underneath meanwhile), while on screen. The first one is drawn in on a blank cell */
+function playSequence(el, hold = 2800) {
   const imgs = [...el.querySelectorAll('img')];
   let n = 0, timer = 0;
   const go = () => {
-    imgs.forEach((im, i) => im.classList.toggle('is-on', i === n));
+    const under = (n + imgs.length - 1) % imgs.length;
+    imgs.forEach((im, i) => {
+      im.classList.toggle('is-on', i === n);
+      im.classList.toggle('is-under', i === under && i !== n && timer !== 0);
+    });
     timer = setTimeout(() => { n = (n + 1) % imgs.length; go(); }, hold);
   };
   new IntersectionObserver(([e]) => {

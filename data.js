@@ -64,7 +64,8 @@ const PROJECTS = [
     slug: 'switchback', title: 'Switchback', year: 2026, field: 'PET GEAR', tags: ['PRODUCT DESIGN', 'BRANDING', 'PACKAGE DESIGN'], cover: 5, sequence: [1, 2, 3], color: '#060a06', ink: '#adb82d',
     subtitle: 'Pet Gear Product Design, Branding, Package Design',
     lead: "Switchback is a daily dog system for walks, the car and feeding.",
-    // the moments · sketches and the walk · harness portraits, hang card, hood film · the feeding kit
+    // the moments · sketches and the walk (the pencil sketch, the line drawing and the render, each drawn in
+    // over the last) · harness portraits, hang card, hood film · the feeding kit
     sections: [[[4], [5]], ['seq', [9]], [[7, 8, 13], [10]], [[11, 12, 6]]],
     blocks: [
       `Most mistakes with a dog happen in small moments: leaving a building, crossing the street, getting into a car. Three owners told me they want comfort and one system, not more tech, so I designed a harness the dog will actually wear: secure without bulk.`,
