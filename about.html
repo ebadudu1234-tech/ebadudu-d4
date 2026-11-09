@@ -24,22 +24,41 @@
   </ul>
 </nav>
 
-<!-- About Me, after the split page on alexandregellard.studio: text only on the left (columns 1–2),
-     the toys on the right (from column 3 to the edge of the screen), in a full-height panel that
-     stays while the text scrolls; they float and dodge the mouse, as before. Every sentence is the
-     statement's own, word for word (rewritten 2026-10-19, edited 2026-11-02 as marked on the printed
-     page: the paragraph break before "A good toy" makes it the closing paragraph). The email is the only link. -->
+<!-- About Me, after the split page on alexandregellard.studio: everything on the left (columns 1–2), on one
+     screen with no scrolling (2026-11-09); the toys on the right (from column 3 to the edge of the screen),
+     floating and dodging the mouse, as before. The left half has four bands on the grid's own two columns:
+     the title; the statement (the first paragraph in column 1, the other two in column 2); at the foot,
+     under a hairline, the CV (experience in column 1, education and software in column 2); and the place
+     and email on the foot line. Every sentence of the statement is its own, word for word (rewritten
+     2026-10-19, edited 2026-11-02 as marked on the printed page). The email is the only link. -->
 <main class="g about ab-split" id="about">
   <div class="ab-text">
-    <div class="ab-top">
-      <h1 class="ab-title reveal" data-i18n="about.title">I Run on Toy Energy</h1>
-      <p class="ab-intro reveal" style="--d:.08s" data-i18n="about.intro">My shelves have always been full of toys, but they have never been just toys to me. They are my friends, and every time I look at them, they give me a special, happy energy. My love for toys and video games brought me to graphic design. When I could not find the part I wanted, I designed and built it with a 3D printer.</p>
+    <h1 class="ab-title reveal" data-i18n="about.title">I Run on Toy Energy</h1>
+    <p class="ab-intro reveal" style="--d:.08s" data-i18n="about.intro">My shelves have always been full of toys, but they have never been just toys to me. They are my friends, and every time I look at them, they give me a special, happy energy. My love for toys and video games brought me to graphic design. When I could not find the part I wanted, I designed and built it with a 3D printer.</p>
+    <div class="ab-more reveal" style="--d:.12s">
+      <p class="ab-small" data-i18n="about.small">I used to think graphic design was mostly about making things look better, about effects, and how to make an image look cooler. Now I care more about what happens before the image is made: how to frame it and add emotion to it.</p>
+      <p class="ab-closing" data-i18n="about.closing">A good toy does not need a manual to make someone smile. You just feel it. That is what I want people to experience from my design work, and maybe it will even earn a place on someone’s shelf.</p>
     </div>
-    <div class="ab-bottom">
-      <p class="ab-small reveal" style="--d:.16s" data-i18n="about.small">I used to think graphic design was mostly about making things look better, about effects, and how to make an image look cooler. Now I care more about what happens before the image is made: how to frame it and add emotion to it.</p>
-      <p class="ab-closing reveal" style="--d:.2s" data-i18n="about.closing">A good toy does not need a manual to make someone smile. You just feel it. That is what I want people to experience from my design work, and maybe it will even earn a place on someone’s shelf.</p>
-      <p class="mono ab-contact reveal" style="--d:.24s"><span data-i18n="about.place">Pasadena, CA</span> · <a class="ab-mail" href="mailto:ebadudu1234@gmail.com">ebadudu1234@gmail.com</a></p>
+    <!-- the CV (Figma "CV — Zihe Wang"): experience, education, software; no phone number -->
+    <div class="ab-cv" role="group" aria-label="CV" data-i18n-label="about.cv">
+      <section class="ab-cv-group">
+        <h2 class="mono ab-cv-head" data-i18n="about.cv.exp">Experience</h2>
+        <p class="ab-cv-item"><span class="mono ab-cv-when" data-i18n="about.cv.exp1.when">Jul – Oct 2023</span><span class="ab-cv-name" data-i18n="about.cv.exp1.role">Game UI Designer, iDreamSky</span><span class="ab-cv-note" data-i18n="about.cv.exp1.note">Event pages, the character selection screen and the Detective Conan crossover for the China edition of Subway Surfers.</span></p>
+        <p class="ab-cv-item"><span class="mono ab-cv-when" data-i18n="about.cv.exp2.when">Dec 2022 – Jun 2023</span><span class="ab-cv-name" data-i18n="about.cv.exp2.role">UI Design Intern, Shanghai Yitan Network Technology</span><span class="ab-cv-note" data-i18n="about.cv.exp2.note">Core screens, user flows and components for an early-stage team's MVP mobile app, and event graphics for the voice-based social app Yu'er.</span></p>
+      </section>
+      <div class="ab-cv-side">
+        <section class="ab-cv-group">
+          <h2 class="mono ab-cv-head" data-i18n="about.cv.edu">Education</h2>
+          <p class="ab-cv-item"><span class="mono ab-cv-when" data-i18n="about.cv.edu1.when">2025 – 2027 (expected)</span><span class="ab-cv-name" data-i18n="about.cv.edu1.role">MFA in Graphic Design, ArtCenter College of Design</span><span class="ab-cv-note" data-i18n="about.cv.edu1.note">Pasadena, CA · GPA 3.84</span></p>
+          <p class="ab-cv-item"><span class="mono ab-cv-when" data-i18n="about.cv.edu2.when">2021 – 2025</span><span class="ab-cv-name" data-i18n="about.cv.edu2.role">B.A. in Environmental Design, Jimei University</span><span class="ab-cv-note" data-i18n="about.cv.edu2.note">Xiamen, China</span></p>
+        </section>
+        <section class="ab-cv-group">
+          <h2 class="mono ab-cv-head" data-i18n="about.cv.soft">Software</h2>
+          <p class="ab-cv-item ab-cv-tools" data-i18n="about.cv.tools">Figma, Sketch, Photoshop, Illustrator, After Effects, Cinema 4D, Blender, SketchUp, AutoCAD, Unity, p5.js, Claude Code, Codex, FLORA AI, Basecamp, Feishu (Lark)</p>
+        </section>
+      </div>
     </div>
+    <p class="mono ab-contact reveal" style="--d:.28s"><span data-i18n="about.place">Pasadena, CA</span> · <a class="ab-mail" href="mailto:ebadudu1234@gmail.com">ebadudu1234@gmail.com</a></p>
   </div>
   <!-- my photo in the middle of the panel; the toys float around it on their own beat, slip away from
        the mouse (or a finger) and drift home -->
@@ -48,30 +67,6 @@
     <div class="ab-toys" id="ab-toys" aria-hidden="true"></div>
   </div>
 </main>
-<!-- the CV (Figma "CV — Zihe Wang") under the first screen, on the four columns: the group in column 1,
-     the when in column 2, the what in columns 3–4. Experience, education, software;
-     no phone number, the email above stays the only way in -->
-<section class="g ab-cv" aria-label="CV" data-i18n-label="about.cv">
-  <div class="ab-cv-group">
-    <h2 class="mono ab-cv-head" data-i18n="about.cv.exp">Experience</h2>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.exp1.when">Jul – Oct 2023</span><p class="ab-cv-what"><span class="ab-cv-name" data-i18n="about.cv.exp1.role">Game UI Designer, iDreamSky</span><span class="ab-cv-note" data-i18n="about.cv.exp1.note">Event pages, the character selection screen and the Detective Conan crossover for the China edition of Subway Surfers.</span></p></div>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.exp2.when">Dec 2022 – Jun 2023</span><p class="ab-cv-what"><span class="ab-cv-name" data-i18n="about.cv.exp2.role">UI Design Intern, Shanghai Yitan Network Technology</span><span class="ab-cv-note" data-i18n="about.cv.exp2.note">Core screens, user flows and components for an early-stage team's MVP mobile app, and event graphics for the voice-based social app Yu'er.</span></p></div>
-  </div>
-  <div class="ab-cv-group">
-    <h2 class="mono ab-cv-head" data-i18n="about.cv.edu">Education</h2>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.edu1.when">2025 – 2027 (expected)</span><p class="ab-cv-what"><span class="ab-cv-name" data-i18n="about.cv.edu1.role">MFA in Graphic Design, ArtCenter College of Design</span><span class="ab-cv-note" data-i18n="about.cv.edu1.note">Pasadena, CA · GPA 3.84</span></p></div>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.edu2.when">2021 – 2025</span><p class="ab-cv-what"><span class="ab-cv-name" data-i18n="about.cv.edu2.role">B.A. in Environmental Design, Jimei University</span><span class="ab-cv-note" data-i18n="about.cv.edu2.note">Xiamen, China</span></p></div>
-  </div>
-  <div class="ab-cv-group">
-    <h2 class="mono ab-cv-head" data-i18n="about.cv.soft">Software</h2>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.soft1">UI &amp; Prototyping</span><p class="ab-cv-what">Figma, Sketch</p></div>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.soft2">Graphic Design</span><p class="ab-cv-what">Photoshop, Illustrator</p></div>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.soft3">Motion &amp; 3D</span><p class="ab-cv-what">After Effects, Cinema 4D, Blender</p></div>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.soft4">Spatial &amp; CAD</span><p class="ab-cv-what">SketchUp, AutoCAD, Unity</p></div>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.soft5">Creative Coding &amp; AI</span><p class="ab-cv-what">p5.js, Claude Code, Codex, FLORA AI</p></div>
-    <div class="ab-cv-row"><span class="mono ab-cv-when" data-i18n="about.cv.soft6">Collaboration</span><p class="ab-cv-what" data-i18n="about.cv.soft6.tools">Basecamp, Feishu (Lark)</p></div>
-  </div>
-</section>
 
 <div class="lid" id="lid" aria-hidden="true"><span class="lid-word">ZIHE WANG</span></div>
 <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

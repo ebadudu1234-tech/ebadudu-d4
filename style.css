@@ -562,45 +562,53 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .p-missing a { color: var(--ink); text-decoration: underline; }
 
 /* ============ About: split page (after alexandregellard.studio) ============
-   Left, columns 1–2: text only, the title and the first paragraph at the top, "More about me"
-   and the rest at the foot of the screen. Right, from column 3 to the edge of the screen: a
-   full-height panel that stays while the text scrolls, with the toys floating in it. */
-.ab-split { --ab-foot: max(24px, calc(64 * var(--u)));   /* the foot line: 36pt, moved up another 36pt, then down 8pt (2026-10-19) */ --ab-title: clamp(40px, calc(72 * var(--u)), 72px); --ab-cap: calc(var(--ab-title) * .125); min-height: 100vh; min-height: 100svh; align-items: stretch; }
+   Left, columns 1–2: everything, on one screen. Right, from column 3 to the edge of the screen: a
+   full-height panel with the toys floating in it. */
+.ab-split {
+  /* --a: the about page's unit, the smaller of the width unit and a height unit, so on a short screen
+     the left half shrinks instead of scrolling (everything sits on one screen, 2026-11-09) */
+  --a: min(var(--u), calc(100svh / 960));
+  --ab-foot: max(24px, calc(64 * var(--u)));   /* the foot line: 36pt, moved up another 36pt, then down 8pt (2026-10-19) */
+  --ab-title: clamp(32px, calc(56 * var(--a)), 56px);   /* one line: the title is about 11.4 times its size wide */
+  --ab-cap: calc(var(--ab-title) * .125);
+  --ab-body: clamp(12px, calc(16 * var(--a)), 16px);
+  --ab-cv: clamp(11.5px, calc(14 * var(--a)), 14px);
+  min-height: 100vh; min-height: 100svh; align-items: stretch;   /* a very short screen grows the page rather than overlap */
+}
+/* the left half, on the grid's own columns 1 and 2, in four bands: the title, the statement, (room), the
+   CV at the foot, the place and email on the foot line. The text keeps 36pt clear of the toys' panel */
 .ab-text {
   grid-column: 1 / 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
-  min-height: 100vh;
-  min-height: 100svh;
-  /* the text stops 60pt short of the column-2 line (24 + 36), so it keeps clear of the toys' panel */
-  padding: var(--top) calc(60 * var(--u)) var(--ab-foot) 0;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--top) - 28 * var(--u)) calc(36 * var(--u)) var(--ab-foot) 0;
 }
-/* the title and the first paragraph sit 28pt above the content line (36pt up, then everything down 8pt) */
-.ab-top { display: grid; gap: max(16px, calc(24 * var(--u))); margin-top: calc(-28 * var(--u)); }
-.ab-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--ab-title); line-height: 1.05; text-wrap: balance; }
-/* all three paragraphs share one size (2026-10-19) */
-.ab-intro, .ab-small, .ab-closing { margin: 0; font-size: clamp(14px, calc(16 * var(--u)), 16px); line-height: 1.4; color: var(--ink); text-wrap: pretty; }
-/* the text at the foot fills columns 1–2 like the paragraph above, ending on the same grid line */
-.ab-bottom { display: grid; gap: 14px; }
-.ab-closing { margin-top: 6px; }
-.ab-contact { margin-top: 10px; color: var(--ink); }
+.ab-title { grid-column: 1 / -1; grid-row: 1; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--ab-title); line-height: 1.05; text-wrap: balance; }
+/* the statement in two columns: the first paragraph in column 1, the other two in column 2, both
+   starting on one line; all three share one size */
+.ab-intro, .ab-more { grid-row: 2; margin: calc(28 * var(--a)) 0 0; }
+.ab-intro { grid-column: 1; padding-right: calc(24 * var(--u)); }
+.ab-more { grid-column: 2; display: grid; align-content: start; gap: calc(12 * var(--a)); }
+.ab-intro, .ab-small, .ab-closing { margin-bottom: 0; font-size: var(--ab-body); line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.ab-small, .ab-closing { margin-top: 0; }
+/* the CV at the foot, read like a spec sheet under one hairline: experience in column 1, education and
+   software in column 2. Three levels only, by colour and face, never weight: grey monospace labels, the
+   name in ink, the note in grey */
+.ab-cv { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: subgrid; align-items: start; padding-top: calc(16 * var(--a)); border-top: 1px solid var(--line); }
+.ab-cv > .ab-cv-group { grid-column: 1; padding-right: calc(24 * var(--u)); }
+.ab-cv-side { grid-column: 2; display: grid; gap: calc(22 * var(--a)); }
+.ab-cv-group { display: grid; gap: calc(12 * var(--a)); }
+.ab-cv-head { margin: 0; font-size: 11px; font-weight: 400; line-height: 1.4; letter-spacing: .06em; color: var(--ink); }
+.ab-cv-item { margin: 0; font-size: var(--ab-cv); line-height: 1.38; color: var(--ink); text-wrap: pretty; }
+.ab-cv-when, .ab-cv-name, .ab-cv-note { display: block; }
+.ab-cv-when { margin-bottom: 2px; font-size: 11px; line-height: 1.4; }
+.ab-cv-note { color: var(--muted); }
+.ab-contact { grid-column: 1 / -1; grid-row: 5; margin-top: calc(22 * var(--a)); color: var(--ink); }
 .ab-mail { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
 .ab-mail:hover { background-size: 100% 1px; }
 .ab-mail:active { opacity: .6; }
-/* the CV, under the first screen and on the four columns, read like a spec sheet: each group opens with
-   a hairline across the grid; column 1 is the group, column 2 the when (or the kind of tool), columns
-   3–4 the what. Three levels only, by colour and face, never weight: grey monospace labels, the name in
-   ink, the note in grey. Wide room between groups, tight room inside one */
-.ab-cv { padding-top: max(72px, calc(120 * var(--u))); padding-bottom: max(80px, calc(140 * var(--u))); }
-.ab-cv-group { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; row-gap: max(16px, calc(22 * var(--u))); padding: 20px 0 max(44px, calc(64 * var(--u))); border-top: 1px solid var(--line); }
-.ab-cv-head { grid-column: 1; margin: 0; padding-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.6; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.ab-cv-row { grid-column: 2 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
-.ab-cv-when { grid-column: 1; padding-top: 3px; font-size: 12px; line-height: 1.6; color: var(--muted); }
-.ab-cv-what { grid-column: 2 / -1; margin: 0; max-width: 44em; font-size: 16px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
-.ab-cv-name, .ab-cv-note { display: block; }
-.ab-cv-note { color: var(--muted); }
 /* the toys' panel, on the grid: columns 3–4, from the 130px content line down to the same foot
    line as the text; it stays put while the text scrolls */
 .ab-panel {
@@ -829,15 +837,15 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .ball-name { width: 70vw; font-size: 18px; }
   .p-next .mono, .p-next a { grid-column: 1 / -1; }
   .p-next a { margin-top: 10px; }
-  /* ABOUT: the text first, then the toys' panel below it at full width */
-  .ab-text { grid-column: 1 / -1; min-height: 0; padding-right: 0; padding-bottom: 40px; }
-  .ab-top { margin-top: 0; }
+  /* ABOUT on a phone: one screen cannot hold it all, so the page scrolls again: the text in one column
+     (the statement, then the CV, each group under the last), then the toys' panel at full width */
+  .ab-split { --a: 1px; --ab-title: 40px; --ab-body: 14px; --ab-cv: 14px; }
+  .ab-text { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 0; padding: var(--top) 0 40px; }
+  .ab-intro, .ab-more { margin-top: 20px; padding-right: 0; }
+  .ab-more { margin-top: 12px; }
+  .ab-cv { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
+  .ab-cv > .ab-cv-group, .ab-cv-side { grid-column: 1; padding-right: 0; }
   .ab-panel { grid-column: 1 / -1; position: relative; top: auto; margin: 0; height: 70svh; }
-  /* the CV on a phone: one column, each label above its line */
-  .ab-cv-group { row-gap: 18px; }
-  .ab-cv-head, .ab-cv-row, .ab-cv-what { grid-column: 1 / -1; }
-  .ab-cv-row { display: block; }
-  .ab-cv-when { display: block; margin-bottom: 4px; padding-top: 0; }
   .ab-portrait { width: min(calc((100% - var(--g)) / 2), 46svh); }
 }
 

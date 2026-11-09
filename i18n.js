@@ -75,6 +75,7 @@ const ZH = {
     'about.cv.exh2.when': '2026 年 1 月 – 6 月', 'about.cv.exh2.role': 'ArtCenter 学生画廊', 'about.cv.exh2.note': 'Code For Fun（海报）',
     'about.cv.soft1': 'UI 与原型', 'about.cv.soft2': '平面设计', 'about.cv.soft3': '动态与三维', 'about.cv.soft4': '空间与 CAD',
     'about.cv.soft5': '创意编程与 AI', 'about.cv.soft6': '协作工具', 'about.cv.soft6.tools': 'Basecamp、飞书（Lark）',
+    'about.cv.tools': 'Figma、Sketch、Photoshop、Illustrator、After Effects、Cinema 4D、Blender、SketchUp、AutoCAD、Unity、p5.js、Claude Code、Codex、FLORA AI、Basecamp、飞书（Lark）',
     'about.cv.lang1': '中文普通话（母语）、英语（流利）',
   },
 

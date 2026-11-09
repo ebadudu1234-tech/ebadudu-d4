@@ -73,6 +73,8 @@
 <script src="data.js"></script>
 <script src="i18n.js"></script>
 <script src="main.js"></script>
-<script type="module" src="play.js"></script>
+<!-- if the scene cannot even start (opened straight from the disk as file://, where browsers refuse module
+     scripts, or the script fails to arrive), stop the loader and leave the still picture of the machine -->
+<script type="module" src="play.js" onerror="document.getElementById('play-load').hidden=true"></script>
 </body>
 </html>
