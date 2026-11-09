@@ -857,3 +857,4 @@
 | `a6e1d68` | Code For Fun 悬停视频只留结尾 Logo 动画（5.7 秒） |
 | `b1b7ca5` | Allodox 进 WORK 页（视频 + 代码/场景/游戏/周边），The Eye That Dreams 进 Play Area |
 | `171c568` | 作品页标签下一句短描述；Allodox 游戏段加三张样机图 |
+| `3e52ba8` | 六个作品第一段改为挑战 → 方案；Allodox 开始界面样机放第一张 |
