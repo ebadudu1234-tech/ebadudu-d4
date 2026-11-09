@@ -528,7 +528,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
    corners line up with the cells beside them */
 .cell.seq img, .cell.swap img { opacity: 0; }
 .cell.seq img.is-under, .cell.swap img.is-under { opacity: 1; z-index: 1; }
-.cell.seq img.is-on, .cell.swap img.is-on { z-index: 2; animation: seq-fade 1.4s ease-in-out forwards; }
+.cell.seq img.is-on, .cell.swap img.is-on { z-index: 2; animation: seq-fade .8s ease-in-out forwards; }
 @keyframes seq-fade { from { opacity: 0; } to { opacity: 1; } }
 /* next work: a line across the four columns, the toy of the next work beside its name */
 .p-next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--g); align-items: center; margin: clamp(80px, 9vw, 140px) var(--m) 0; padding-top: 20px; border-top: 1px solid var(--line); }

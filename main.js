@@ -814,7 +814,7 @@ function renderProject(root) {
 }
 /* The sketch sequences: from the first (the sketch), each picture fades in over the last one (which
    stays underneath meanwhile), while on screen. The first one fades in on a blank cell */
-function playSequence(el, hold = 2800) {
+function playSequence(el, hold = 1600) {
   const imgs = [...el.querySelectorAll('img')];
   let n = 0, timer = 0;
   const go = () => {
