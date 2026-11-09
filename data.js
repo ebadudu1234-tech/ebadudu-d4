@@ -44,6 +44,7 @@ const PROJECTS = [
   {
     slug: '550-cafe', title: '5:50 Cafe', year: 2026, field: 'CAFÉ', tags: ['BRANDING', 'RETAIL DESIGN', 'PACKAGE DESIGN', 'WEBSITE DESIGN'], cover: 0, color: '#573718', ink: '#f3cb16',
     subtitle: 'Café Branding, Retail Design, Package Design, Website Design',
+    lead: "5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day.",
     // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
     sections: [[[1], [2], [3]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
     blocks: [
@@ -62,6 +63,7 @@ const PROJECTS = [
     // sequence: hand sketch → line drawing → labelled render, taking turns under the intro
     slug: 'switchback', title: 'Switchback', year: 2026, field: 'PET GEAR', tags: ['PRODUCT DESIGN', 'BRANDING', 'PACKAGE DESIGN'], cover: 5, sequence: [1, 2, 3], color: '#060a06', ink: '#adb82d',
     subtitle: 'Pet Gear Product Design, Branding, Package Design',
+    lead: "Switchback is a daily dog system for walks, the car and feeding.",
     // the moments · sketches and the walk · harness portraits, hang card, hood film · the feeding kit
     sections: [[[4], [5]], ['seq', [9]], [[7, 8, 13], [10]], [[11, 12, 6]]],
     blocks: [
@@ -91,6 +93,7 @@ const PROJECTS = [
     slug: 'planting-pen', title: 'Daily Sprout', year: 2026, field: 'GARDENING', tags: ['PACKAGE DESIGN', 'RETAIL DISPLAY DESIGN'], cover: 0, color: '#366836', ink: '#e8d303',
     swaps: [[1, 9], [2, 10], [3, 11]],
     subtitle: 'Gardening Package Design, Retail Display Design',
+    lead: "Daily Sprout is an easy planting system for beginners.",
     // using it · sketches (each turns into its render) · the unfolded kit and the refills · the store stand
     sections: [[[5], [6]], [[1, 2, 3]], [[7], [8]], [[4]]],
     blocks: [
@@ -162,6 +165,7 @@ const PROJECTS = [
     // 15: the AR glasses' inner view (blocks on the grid) is left off
     hide: [15],
     subtitle: "Kids' Education Branding, Exhibit Design, Website Design, App Design",
+    lead: "Code For Fun is a coding education brand for kids aged 9 and up.",
     // the building and lobby · booth and pop-up · class posters · big type outdoors · web, app, AR · the small things
     sections: [[[0], [4], [5]], [[1], [2]], [[3, 7], [9, 8]], [[10], [11, 6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
     blocks: [
@@ -197,6 +201,7 @@ const PROJECTS = [
   {
     slug: 'dada-newspaper', title: 'DADA! DADA!', year: 2025, field: 'ART HISTORY', tags: ['NEWSPAPER DESIGN'], cover: 0, color: '#e6e2dc', ink: '#b82b26',
     subtitle: 'Art History Newspaper Design',
+    lead: "A newspaper about the Dada movement.",
     // reading it and the front page · the background and the Dadaists · the wound, the timeline, Object = Art
     sections: [[[1], [3], [4]], [[5], [6], [7, 9, 2]], [[8], [10], [11]]],
     blocks: [
@@ -229,10 +234,12 @@ const PROJECTS = [
   {
     slug: 'allodox', title: 'Allodox', year: 2024, field: 'MENTAL HEALTH', tags: ['GAME DESIGN', 'UI DESIGN', 'BOOK DESIGN', 'MERCHANDISE'], cover: 0, hero: 0, color: '#171928', ink: '#6698f3',
     subtitle: 'Mental Health Game Design, UI Design, Book Design, Merchandise',
+    lead: "Allodox is an interactive pixel game that lets you live as someone who struggles to choose.",
     // 0: the game played through (its Begin screen is the poster), the first big picture and the GALLERY
-    // card's hover film · the code (three Unity scripts) · the Unity scenes · nine screens from the game ·
+    // card's hover film · the code (three Unity scripts) · the Unity scenes · the game: the Begin screen on a
+    // desk, then two players at their screens, each over three screens from the game ·
     // the book, cards and stickers last (the trifold big, then three)
-    sections: [[[1, 2, 3]], [[4, 5, 6]], [[7, 8, 9], [10, 11, 12], [13, 14, 15]], [[16], [17, 18, 19]]],
+    sections: [[[1, 2, 3]], [[4, 5, 6]], [[7], [8], [9, 10, 11], [12], [13, 14, 15]], [[16], [17, 18, 19]]],
     blocks: [
       `My inspiration comes from daily life. Today we have so much information and so many options, and choosing can feel stressful and scary. But people who don't have decision-making paralysis find it hard to understand people who do. Many people even mistake it for depression and don't pay attention to it.`,
       `Allodox is an interactive pixel game that lets you live as someone who struggles to choose. Based on my own dilemmas and my internship in game design, I designed the levels, scenes and missions.`,

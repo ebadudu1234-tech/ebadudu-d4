@@ -801,7 +801,7 @@ function renderProject(root) {
     </div>`}
     <div class="g p-head">
       <h1 class="p-title reveal">${esc(p.title)}</h1>
-      <div class="p-meta reveal" style="--d:.05s">${tagsHtml(p.tags, p.field)}${p.subtitle ? `<p class="p-sub">${esc(p.subtitle)}</p>` : ''}</div>
+      <div class="p-meta reveal" style="--d:.05s">${tagsHtml(p.tags, p.field)}${p.lead || p.subtitle ? `<p class="p-sub">${esc(p.lead || p.subtitle)}</p>` : ''}</div>
     </div>
     <div class="p-body">${p.sections ? sectionsHtml() : rows.map((r) => `<div class="p-row${r.pics ? ' pics' : ''}${r.hr ? ' same' : ''}"${r.hr ? ` style="--hr:${r.hr.toFixed(4)}"` : ''}>${r.cells.map(cellHtml).join('')}</div>`).join('')}</div>
     <nav class="p-next" aria-label="${t('project.next', 'Next project')}"><span class="mono">${t('project.next', 'Next project')}</span><a href="${projectUrl(next, seqOf === gal ? 'gallery' : 'index')}"><span>${esc(next.title)} →</span><img src="${toyOf(next)}" alt=""></a></nav>`;

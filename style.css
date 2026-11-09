@@ -488,7 +488,8 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   text-wrap: balance;
 }
 .p-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: max(12px, calc(19 * var(--u))); }
-.p-sub { margin: 0; font-size: 16px; color: var(--muted); }
+/* under the tags, on a line of its own: what the work is (`lead`, data.js), or its subtitle */
+.p-sub { flex-basis: 100%; margin: 0; font-size: 16px; color: var(--muted); }
 .p-body { display: grid; row-gap: var(--row); margin-top: max(32px, calc(54 * var(--u))); }
 /* a row of the grid: every cell starts on a column and spans whole columns (--start, --span);
    empty columns are left as they fall. In a row of pictures, the widest one sets the height

@@ -722,6 +722,15 @@
 - 页面：`sections` 四段，每段配原说明的一部分（原文按顺序拆开，未改字）：代码三张一行 → 场景三张一行 → 游戏三行×三张 → 周边一大三小。
 - 标签（按课件规则）：Mental Health｜Game Design, UI Design, Book Design, Merchandise；中文同步。
 
+### 3CJ. 作品页标签下改为一句短描述；Allodox 游戏段加样机图
+
+需求：「work页信息重复了，标签第一行，简短描述第二行，然后思考六个项目的description怎么重写」（附课件 Project Descriptions：先点明客户，再写挑战和方案）；之后：「中间这张放到第一张，大图，接下来两张和实际截图搭配，上面一张大的样机，下面三张小的截图」。
+
+- 作品页 `.p-meta`：第一行行业 + 标签；第二行 `.p-sub` 单独一行（`flex-basis: 100%`），显示 `lead`（一句话说明作品是什么），没有 `lead` 的作品显示原副标题。
+- 六个作品的 `lead` 都直接取自原文第一句（中文取自原中文），例如 「Allodox is an interactive pixel game that lets you live as someone who struggles to choose.」。
+- Allodox 游戏段（`MY WORK/Allodox` 新放的三张样机）：开始界面样机大图（08）→ 网吧选装备样机大图（09）+ 开灯房间、咖啡杯、是否对话框（10–12）→ 卧室公交站样机大图（13，缩到 2000 宽）+ 商店、老虎机、办公室（14–16）。样机屏幕上已有的换装、街道截图和文字风暴不再单独放。仍是 9 张，周边编号不变。
+- 六个作品的长描述按课件重写：先给方案，等用户确认后再改。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
