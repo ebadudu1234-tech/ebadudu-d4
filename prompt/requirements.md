@@ -1039,3 +1039,5 @@
 | `b4a6810` | About Me 加入 CV 内容 |
 | `6ecfa1d` | About Me 的 CV 改为第一屏之后的规格表排版，去掉展览和语言 |
 | `83c2ed5` | About Me 的 CV 始终可见 |
+| `91a7f58` | Allodox 抽奖机、办公室两张截图换成新导出 |
+| `032aad4` | About Me 一屏不滚动：CV 收进左半边；Play 脚本起不来时关掉 loading |
