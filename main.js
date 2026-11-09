@@ -159,12 +159,16 @@ function startParallax() {
 }
 
 /* ============ Home intro (D3): a capsule-toy machine ============
-   The counter runs to 100, the capsule wobbles and pops, the toys drop into the box.
+   The counter is the real load: the toys' pictures (90) and the fonts (10). It never runs ahead of
+   them, nor faster than its old 1.2 s curve, so on a fast line it looks as it always did and on a slow
+   one it waits. Halfway the capsule wobbles; at 100 it pops and the toys, all there, drop into the box.
    Once per visit; SKIP INTRO, a click or any key skips it. */
-async function playIntro(intro, onOpen) {
+function playIntro(intro, onOpen, toys) {
   const capsule = intro.querySelector('#capsule');
   const count = intro.querySelector('#count');
-  let done = false;
+  let done = false, fonts = false;
+  document.fonts?.ready.then(() => { fonts = true; });
+  if (!document.fonts) fonts = true;
   const finish = () => {
     if (done) return;
     done = true;
@@ -175,18 +179,26 @@ async function playIntro(intro, onOpen) {
   };
   intro.addEventListener('click', finish);
   addEventListener('keydown', finish, { once: true });
+  const real = () => {
+    const imgs = [...toys.querySelectorAll('img')];
+    const got = imgs.length ? imgs.filter((im) => im.complete).length / imgs.length : 1;
+    return got * 90 + (fonts ? 10 : 0);
+  };
   const t0 = performance.now(), RUN = 1200;
+  let shown = 0, full = 0;
   const run = (now) => {
     if (done) return;
     const t = Math.min(1, (now - t0) / RUN);
-    count.textContent = Math.round((1 - (1 - t) ** 3) * 100);
-    if (t < 1) requestAnimationFrame(run);
+    shown = Math.max(shown, Math.min(real(), (1 - (1 - t) ** 3) * 100));
+    count.textContent = Math.floor(shown);
+    if (shown >= 55) capsule.classList.add('is-shaking');
+    if (shown >= 100) {
+      if (!full) full = now;
+      if (now - full >= 450) return finish();
+    }
+    requestAnimationFrame(run);
   };
   requestAnimationFrame(run);
-  await wait(RUN * 0.55);
-  capsule.classList.add('is-shaking');
-  await wait(RUN * 0.45 + 450);
-  finish();
 }
 
 /* The wordmark spans the four columns exactly: its size is set so the word is as wide as the grid */
@@ -1277,7 +1289,7 @@ if (box) {
   try { seen = sessionStorage.getItem('d4-intro') === '1'; } catch (e) {}
   if (intro && !seen) {
     try { sessionStorage.setItem('d4-intro', '1'); } catch (e) {}
-    playIntro(intro, drop);
+    playIntro(intro, drop, document.getElementById('toys'));
   } else {
     intro?.remove();
     drop();
