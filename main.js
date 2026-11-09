@@ -838,17 +838,20 @@ function renderProject(root) {
   if (heroFig) fitHero(heroFig, root.querySelector('.p-head'));
 }
 /* The work's cover always leaves room for its name on the first screen, at any window size: the
-   height left between the top of the cover and the foot of the name. A film keeps all of its frame
-   and gets narrower (--hero-max); a picture keeps the full width and gets shorter */
+   height left between the top of the cover and the foot of the name. Picture or film, the cover keeps
+   the full width and gets shorter, filling its frame (a little of its top and foot is cut) */
 function fitHero(fig, head) {
   const name = head.querySelector('.p-title') || head;
   const fit = () => {
     if (fig.classList.contains('is-full')) return;
-    ['--hero-max', 'height', 'aspect-ratio'].forEach((k) => fig.style.removeProperty(k));
+    ['height', 'aspect-ratio'].forEach((k) => fig.style.removeProperty(k));
+    fig.classList.remove('is-fit');
     const f = fig.getBoundingClientRect(), t = name.getBoundingClientRect();
     const room = Math.round(Math.max(280, innerHeight - (f.top + scrollY) - (t.bottom - f.bottom + 24)));
-    if (fig.classList.contains('vid')) fig.style.setProperty('--hero-max', `${room}px`);
-    else if (f.height > room) Object.assign(fig.style, { aspectRatio: 'auto', height: `${room}px` });
+    if (f.height > room) {
+      Object.assign(fig.style, { aspectRatio: 'auto', height: `${room}px` });
+      fig.classList.add('is-fit');
+    }
   };
   fit();
   addEventListener('resize', fit);

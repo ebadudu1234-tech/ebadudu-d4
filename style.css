@@ -476,9 +476,9 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
    with no parallax zoom */
 .p-hero.vid { aspect-ratio: var(--har); }
 .p-hero.vid .wipe video { object-fit: contain; }
-/* the cover leaves room for the name on the first screen (main.js fitHero): a picture keeps the full
-   width and gets shorter (its height set there), a film keeps its shape and gets narrower (--hero-max) */
-.p-hero.vid { width: min(100%, calc(var(--hero-max, 100vh) * var(--har))); }
+/* the cover leaves room for the name on the first screen (main.js fitHero): it keeps the full width,
+   its height is set there, and a film then fills the frame too (.is-fit) */
+.p-hero.is-fit .wipe video { object-fit: cover; }
 /* the opening (main.js introHero): the cover fills the window, then settles into its place while the
    name and tags rise in */
 .p-hero.is-full .wipe > :is(img, video) { object-fit: cover; }
