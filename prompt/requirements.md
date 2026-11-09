@@ -684,6 +684,14 @@
 - 行距：`.gallery-view` 的 row-gap 改为最大 64px，明显大于左右卡片间距，名字跟上面的图片归为一组。
 - 结果（1440×900）：卡片 659×439，第一排名字和标签在 731px 以内，第二排从 778px 露出。1280×800、1920×1080、900、375 宽度都没有横向溢出，六张卡片尺寸一致。
 
+### 3CF. Code For Fun 卡片悬停视频剪成 15 秒精华
+
+需求：「code for fun 在鼠标触碰时的出现的视频帮我剪辑一下，只需要最精华的15s」。
+
+- 从原素材 `MY WORK/Code for fun/click_2.mp4`（9.3 Mbps，和网站上的 18.mp4 是同一版）剪三段，切点都在原片的转场处：4.7–5.67 秒吉祥物放大，9.74–13.74 秒网站接 App，18.0–28.0 秒 MAKER HUB → HTML HERO → ROBO LAB。跳过开头 4 秒打代码和结尾 Logo。
+- `assets/work/code-for-fun/18-hover.mp4`：15.0 秒，1920×1080，29.97 fps，无声（悬停时本来就静音），约 5.1 Mbps，9.6 MB；封面帧 `18-hover-poster.jpg`。
+- `media.js` 新增第 26 项，`data.js` 的 `hoverVideo` 从 17 改为 26。作品页头图仍是完整的 18.mp4。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

@@ -179,6 +179,7 @@ const MEDIA = {
     { src: 'assets/work/code-for-fun/24.jpg', w: 2400, h: 1663 },
     { src: 'assets/work/code-for-fun/25.jpg', w: 1602, h: 2400 },
     { src: 'assets/work/code-for-fun/26.jpg', w: 2000, h: 825 },
+    { type: 'video', src: 'assets/work/code-for-fun/18-hover.mp4', poster: 'assets/work/code-for-fun/18-hover-poster.jpg', w: 1920, h: 1080 },
   ],
   'modular-typefaces': [
     { src: 'assets/work/modular-typefaces/01.jpg', w: 1600, h: 2400 },

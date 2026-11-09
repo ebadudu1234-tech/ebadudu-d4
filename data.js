@@ -148,11 +148,12 @@ const PROJECTS = [
   },
   {
     slug: 'code-for-fun', title: 'Code For Fun', year: 2025, field: "KIDS' EDUCATION", tags: ['BRANDING', 'EXHIBIT DESIGN', 'WEBSITE DESIGN', 'APP DESIGN'], cover: 25, big: [2, 10, 12], right: [3], size: { 3: 0.7 }, color: '#31b6cb', ink: '#093a58',
-    // 17: the click film (no sound) opens the page and plays when the GALLERY card is touched
+    // 17: the click film (no sound) opens the page; 26: its best 15 s (the mascot, the website and app, the
+    // three classes, cut from MY WORK/Code for fun/click_2.mp4), played when the GALLERY card is touched
     // 25: the building by night, the GALLERY card's picture only (not among the sections); the card keeps
     // the others' shape, its sides are cut, but it is never zoomed: the whole building, roof to floor
     coverWhole: true,
-    hero: 17, hoverVideo: 17,
+    hero: 17, hoverVideo: 26,
     // 12: the laptop mockup film; 13 + 14: the two phone mockup films, side by side at exactly one size
     same: [[13, 14]],
     // the two phones framed alike: both phone bodies the same height, level at the top and bottom, with 5%
