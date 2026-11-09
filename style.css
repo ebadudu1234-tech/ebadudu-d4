@@ -476,6 +476,15 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
    with no parallax zoom */
 .p-hero.vid { aspect-ratio: var(--har); }
 .p-hero.vid .wipe video { object-fit: contain; }
+/* the cover leaves room for the name on the first screen (main.js fitHero): a picture keeps the full
+   width and gets shorter (its height set there), a film keeps its shape and gets narrower (--hero-max) */
+.p-hero.vid { width: min(100%, calc(var(--hero-max, 100vh) * var(--har))); }
+/* the opening (main.js introHero): the cover fills the window, then settles into its place while the
+   name and tags rise in */
+.p-hero.is-full .wipe > :is(img, video) { object-fit: cover; }
+.p-hero.is-settling { transition: left .8s var(--ease-wipe), top .8s var(--ease-wipe), width .8s var(--ease-wipe), height .8s var(--ease-wipe); }
+.p-head { transition: opacity .6s ease .2s, transform .8s var(--ease-settle) .15s; }
+.p-head.is-waiting { opacity: 0; transform: translateY(24px); transition: none; }   /* hidden at once, risen in when it ends */
 /* the name (36px under the cover), its tags 19px under the name, 54px to the first row */
 .p-head { margin-top: max(20px, calc(36 * var(--u))); }
 .p-title {

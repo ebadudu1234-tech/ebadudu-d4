@@ -834,6 +834,63 @@ function renderProject(root) {
   // every film plays by itself while on screen (and pauses when it scrolls away)
   root.querySelectorAll('video').forEach(playWhileVisible);
   root.querySelectorAll('.cell.seq, .cell.swap').forEach((el) => playSequence(el));
+  const heroFig = root.querySelector('.p-hero');
+  if (heroFig) fitHero(heroFig, root.querySelector('.p-head'));
+}
+/* The work's cover always leaves room for its name on the first screen, at any window size: the
+   height left between the top of the cover and the foot of the name. A film keeps all of its frame
+   and gets narrower (--hero-max); a picture keeps the full width and gets shorter */
+function fitHero(fig, head) {
+  const name = head.querySelector('.p-title') || head;
+  const fit = () => {
+    if (fig.classList.contains('is-full')) return;
+    ['--hero-max', 'height', 'aspect-ratio'].forEach((k) => fig.style.removeProperty(k));
+    const f = fig.getBoundingClientRect(), t = name.getBoundingClientRect();
+    const room = Math.round(Math.max(280, innerHeight - (f.top + scrollY) - (t.bottom - f.bottom + 24)));
+    if (fig.classList.contains('vid')) fig.style.setProperty('--hero-max', `${room}px`);
+    else if (f.height > room) Object.assign(fig.style, { aspectRatio: 'auto', height: `${room}px` });
+  };
+  fit();
+  addEventListener('resize', fit);
+  introHero(fig, head, fit);
+}
+/* Opening: the cover fills the window for a moment, then settles into its place while the name and
+   tags rise in under it. The page itself never scrolls; any wheel, touch, key or click skips straight
+   to the end. Not when the page opens part way down (coming back to it) */
+function introHero(fig, head, fit) {
+  if (scrollY > 10) return;
+  const wrap = fig.parentElement;
+  const r = fig.getBoundingClientRect();
+  const props = ['position', 'left', 'top', 'width', 'height', 'z-index', 'aspect-ratio'];
+  wrap.style.height = `${r.height}px`;
+  fig.classList.add('is-in', 'is-full');   // the cover's own wipe-in would fight the opening
+  head.classList.add('is-waiting');
+  Object.assign(fig.style, { position: 'fixed', left: '0px', top: '0px', width: `${innerWidth}px`, height: `${innerHeight}px`, zIndex: 45 });
+  const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  let done = false;
+  const end = () => {
+    props.forEach((k) => fig.style.removeProperty(k));
+    wrap.style.removeProperty('height');
+    fig.classList.remove('is-full', 'is-settling');
+    head.classList.remove('is-waiting');
+    fit();   // back to the fitted size, exactly where the opening ended
+  };
+  const settle = (now) => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    events.forEach((e) => removeEventListener(e, skip, true));
+    if (now) return end();
+    fig.classList.add('is-settling');
+    requestAnimationFrame(() => {
+      Object.assign(fig.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+      head.classList.remove('is-waiting');
+    });
+    setTimeout(end, 850);
+  };
+  const skip = () => settle(true);
+  events.forEach((e) => addEventListener(e, skip, { capture: true, passive: true }));
+  const timer = setTimeout(() => settle(false), 1100);
 }
 /* The sketch sequences: from the first (the sketch), each picture fades in over the last one (which
    stays underneath meanwhile), while on screen. The first one fades in on a blank cell */
