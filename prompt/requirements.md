@@ -707,6 +707,21 @@
 - `18-hover.mp4` 重剪为原片结尾的 Logo 动画：`click_2.mp4` 29.64–35.36 秒（ROBO LAB 淡成白底之后开始；吉祥物 Logo +「Where Play Meets Promise」→ 水滴转场 → 青绿底拼出「CodeForFun」，停在完整字样）。5.7 秒，无声，0.6 MB（原来 15 秒 9.6 MB）。封面帧同步更新。
 - 之后每次改动只提交，不运行 `tools/make-deploy.ps1`，等用户说要打包再打。
 
+### 3CI. Allodox 进 WORK 页，The Eye That Dreams 进 Play Area
+
+需求：「the eye that dreams换成allodox， the eye that dreams 放入play area，规则按照play area来，然后allodox 顺序是先代码，代码截图直接三张一行，unity场景截图三张一行，游戏截图三张一行 ，共九张，然后周边四张放到最后，我已更新alldox文件夹，视频规则一样，触碰播放，第一张大图放视频」；之后又说「不对，游戏截图换成八张，一张大的，下面三张小的」，再改为「不对还是改成小图九章吧」。
+
+- WORK：`GALLERY` 第一位从 after-dada 换成 allodox。`galleryWorks()` 不再把带视频的作品挪进大格子（现在一排两张一样大），顺序完全按 data.js。
+- Play Area：`SHEET` 去掉 allodox，加 `'after-dada': [0, 2, 7, 9, 14]`（封面、云中之眼、礼帽人、蒙面恋人、123456 时间线）；`BALLS` 用封面碎石的深蓝和杂志的浅蓝渐变。`tools/sheet-thumbs.ps1` 重跑。The Eye That Dreams 的作品页不变。
+- Allodox 素材（来自 `MY WORK/Allodox`，旧的 01–06 删除）：
+  - 01.mp4：新录屏，去掉音轨（网站视频都是静音），1280×720；封面帧取 1 秒处的开始界面。作品页头图和 WORK 卡片悬停都播放它。
+  - 02–04.png：代码截图 Asset 7、8、9（`code/6x`；Asset 10 没放，九张的规则是每组三张）。
+  - 05–07.jpg：Unity 场景（`场景搭建`）。
+  - 08–16.jpg：游戏截图九张（`实际截图` 里选：文字风暴、开灯房间、咖啡杯、是否对话框、街道、商店、换装、老虎机、办公室）。
+  - 17–20.jpg：周边，三折页（大图）、卡片、两本书、打开的书配贴纸。
+- 页面：`sections` 四段，每段配原说明的一部分（原文按顺序拆开，未改字）：代码三张一行 → 场景三张一行 → 游戏三行×三张 → 周边一大三小。
+- 标签（按课件规则）：Mental Health｜Game Design, UI Design, Book Design, Merchandise；中文同步。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

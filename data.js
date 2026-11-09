@@ -227,8 +227,18 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'allodox', title: 'Allodox', year: 2024, tags: ['GAME', 'INTERACTIVE'], cover: 0, color: '#171928', ink: '#6698f3',
-    subtitle: 'Interactive game',
+    slug: 'allodox', title: 'Allodox', year: 2024, field: 'MENTAL HEALTH', tags: ['GAME DESIGN', 'UI DESIGN', 'BOOK DESIGN', 'MERCHANDISE'], cover: 0, hero: 0, color: '#171928', ink: '#6698f3',
+    subtitle: 'Mental Health Game Design, UI Design, Book Design, Merchandise',
+    // 0: the game played through (its Begin screen is the poster), the first big picture and the GALLERY
+    // card's hover film · the code (three Unity scripts) · the Unity scenes · nine screens from the game ·
+    // the book, cards and stickers last (the trifold big, then three)
+    sections: [[[1, 2, 3]], [[4, 5, 6]], [[7, 8, 9], [10, 11, 12], [13, 14, 15]], [[16], [17, 18, 19]]],
+    blocks: [
+      `My inspiration comes from daily life. Today we have so much information and so many options, and choosing can feel stressful and scary. But people who don't have decision-making paralysis find it hard to understand people who do. Many people even mistake it for depression and don't pay attention to it.`,
+      `Allodox is an interactive pixel game that lets you live as someone who struggles to choose. Based on my own dilemmas and my internship in game design, I designed the levels, scenes and missions.`,
+      `The main character has a monitor for a head, with a blue screen face, and wears a suit and a red tie. The world is a dark blue night city with rooms and streets, and small choices keep popping up as dialog boxes.`,
+      `I also designed the logo, the Begin, Exit and Game Over screens, a character sprite sheet and a book that explains the research. The goal is to help people see that making choices is not so hard.`,
+    ],
     text: [
       `My inspiration comes from daily life. Today we have so much information and so many options, and choosing can feel stressful and scary. But people who don't have decision-making paralysis find it hard to understand people who do. Many people even mistake it for depression and don't pay attention to it.`,
       `Allodox is an interactive pixel game that lets you live as someone who struggles to choose. Based on my own dilemmas and my internship in game design, I designed the levels, scenes and missions. The main character has a monitor for a head, with a blue screen face, and wears a suit and a red tie. The world is a dark blue night city with rooms and streets, and small choices keep popping up as dialog boxes. I also designed the logo, the Begin, Exit and Game Over screens, a character sprite sheet and a book that explains the research. The goal is to help people see that making choices is not so hard.`,
@@ -280,13 +290,13 @@ const PROJECTS = [
   },
 ];
 
-/* WORK page, GALLERY mode (D4): the six works shown big, in this order, two a row
-   (small · large, then large · small). Works with a video move into the large cell of
-   their row, unless written { slug, keep: true }. Change the six here. */
+/* WORK page, GALLERY mode (D4): the six works, in this order: a pair, one wide card, a pair, one wide
+   card (main.js setupWork). Change the six here.
+   */
 // `field` + `tags` on these six (the WORK page): the client's field, then what was designed, named for what it is
 // (Package Design, Exhibit Design...), never the broad words (Editorial, Spatial, Print, Merch, Collateral)
 const GALLERY = [
-  'after-dada', '550-cafe',
+  'allodox', '550-cafe',
   'code-for-fun', 'dada-newspaper',
   'planting-pen', 'switchback',
 ];
@@ -296,7 +306,7 @@ const GALLERY = [
    They are shown mixed up, in a new order every visit. */
 const SHEET = {
   'under-the-cyber-skin': [1, 4, 3, 5, 0], sonar: [0, 2, 1, 4, 6], toyukukoku: [2, 11, 6, 7, 9], lotus: [0], ocupus: [0],
-  leviairab: [0, 2, 4, 1, 3], 'game-zine': [0, 3, 1, 5, 6], 'modular-typefaces': [0, 1, 2, 3], allodox: [0, 3, 1, 5, 4],
+  leviairab: [0, 2, 4, 1, 3], 'game-zine': [0, 3, 1, 5, 6], 'modular-typefaces': [0, 1, 2, 3], 'after-dada': [0, 2, 7, 9, 14],
   'ungreen-shop': [0, 4, 5, 3, 6], yiwugo: [0, 5, 4, 1, 3], 'nuclear-tide': [0, 4, 2, 3, 1], 'old-street': [0, 5, 2, 4, 6],
   restaurant: [0, 5, 4, 2, 3],
 };
@@ -306,7 +316,7 @@ const SHEET = {
 const BALLS = {
   'under-the-cyber-skin': ['#f87a47', '#dc8ca2'], sonar: ['#2f62b5', '#5b2a9e'], toyukukoku: ['#f0efee', '#6f6f6f'],
   lotus: ['#ca87a8', '#417e6c'], ocupus: ['#20207a', '#ba7699'], leviairab: ['#176384', '#c9a691'], 'game-zine': ['#ca2785'],
-  'modular-typefaces': ['#e8e9ea', '#444446'], allodox: ['#6698f3'], 'ungreen-shop': ['#d11af8', '#ec71db'], yiwugo: ['#fbd74e'],
+  'modular-typefaces': ['#e8e9ea', '#444446'], 'after-dada': ['#1d5a86', '#a8c8e2'], 'ungreen-shop': ['#d11af8', '#ec71db'], yiwugo: ['#fbd74e'],
   'nuclear-tide': ['#03fdc2'], 'old-street': ['#e19c4b'], restaurant: ['#f79725'],
 };
 

@@ -26,20 +26,9 @@ const coverSrcset = (p) => { const m = coverItem(p); return m ? `${thumbOf(p)} 9
 // newest first; the number a work carries on the shelf (№ 01, 02 …)
 const ORDER = [...PROJECTS].sort((a, b) => b.year - a.year);
 const numberOf = (p) => String(ORDER.indexOf(p) + 1).padStart(2, '0');
-// GALLERY's six works in the order they show: two a row, small · large then large · small, and a
-// work with a film takes the large cell of its row (unless the other is written with keep: true)
-const galleryWorks = () => {
-  const hasVideo = (p) => !!(p && hoverVideoOf(p));
-  const list = GALLERY.map((f) => (typeof f === 'string' ? { slug: f } : f))
-    .map((f) => ({ p: bySlug(f.slug), keep: !!f.keep })).filter((x) => x.p);
-  const out = list.slice(0, 6);
-  for (let i = 0; i + 1 < out.length; i += 2) {
-    const [sa, sb] = (i / 2) % 2 === 1 ? [3, 1] : [1, 3];
-    const [a, b] = [out[i], out[i + 1]];
-    if (!a.keep && !b.keep && ((sa < sb && hasVideo(a.p) && !hasVideo(b.p)) || (sa > sb && hasVideo(b.p) && !hasVideo(a.p)))) [out[i], out[i + 1]] = [b, a];
-  }
-  return out.map((x) => x.p);
-};
+// GALLERY's six works, in the order data.js lists them (the cards are no longer small and large, so a
+// work with a film no longer moves into the large cell)
+const galleryWorks = () => GALLERY.map((f) => bySlug(typeof f === 'string' ? f : f.slug)).filter(Boolean).slice(0, 6);
 // tags come from each description's category line; every work with a film gets VIDEO
 PROJECTS.forEach((p) => {
   if (!p.field && mediaOf(p).some((m) => m.type === 'video') && !p.tags.includes('VIDEO')) p.tags.push('VIDEO');
