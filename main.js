@@ -222,9 +222,10 @@ function setupWork() {
   const index = document.getElementById('index-view');
   const views = document.getElementById('views');
 
-  // GALLERY: D1's main page, six works, two a row, small · large then large · small
-  // (1 + 3 columns, then 3 + 1); a work with a film takes the large cell of its row
-  const ar = { 1: 345 / 244, 3: 1059 / 666 };   // the picture's proportions for 1 and 3 columns (D1's small · large)
+  // GALLERY: six works, two a row, every card the same size (2 columns each, 3:2), so none reads as
+  // the other's sidekick and every name shows under its picture without scrolling far
+  // (it was 1 + 3 columns, then 3 + 1)
+  const ar = { 2: 3 / 2 };   // the picture's proportions for a 2-column card
   // `coverWhole` (data.js): no zoom on the picture, so its full height shows (only its sides are cut)
   const card = (p, span, start, d) => `
     <a class="card work-in" style="--start:${start};--span:${span};--ar:${ar[span].toFixed(4)};--d:${d}s" href="${projectUrl(p, 'gallery')}" data-slug="${p.slug}">
@@ -234,11 +235,7 @@ function setupWork() {
     </a>`;
   const list = galleryWorks();
   let html = '';
-  for (let i = 0; i < list.length; i += 2) {
-    const [sa, sb] = (i / 2) % 2 === 1 ? [3, 1] : [1, 3];
-    const [a, b] = [list[i], list[i + 1]];
-    html +=b ? card(a, sa, 1, 0) + card(b, sb, 1 + sa, 0.12) : card(a, 3, 1, 0);
-  }
+  for (let i = 0; i < list.length; i++) html += card(list[i], 2, i % 2 ? 3 : 1, (i % 2) * 0.12);
   gallery.innerHTML = html;
   setupHoverVideos(gallery);
 
