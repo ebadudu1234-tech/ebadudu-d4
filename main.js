@@ -42,9 +42,10 @@ const galleryWorks = () => {
 };
 // tags come from each description's category line; every work with a film gets VIDEO
 PROJECTS.forEach((p) => {
-  if (mediaOf(p).some((m) => m.type === 'video') && !p.tags.includes('VIDEO')) p.tags.push('VIDEO');
+  if (!p.field && mediaOf(p).some((m) => m.type === 'video') && !p.tags.includes('VIDEO')) p.tags.push('VIDEO');
 });
-const tagsHtml = (tags) => `<ul class="tags">${tags.map((tag) => `<li>${esc(tagName(tag))}</li>`).join('')}</ul>`;
+// `field`: the client's field, plain text before the pills (what was designed)
+const tagsHtml = (tags, field) => `<ul class="tags">${field ? `<li class="field">${esc(tagName(field))}</li>` : ''}${tags.map((tag) => `<li>${esc(tagName(tag))}</li>`).join('')}</ul>`;
 
 /* A steady random number source for a string: the same work always gets the same numbers */
 function seeded(str) {
@@ -229,7 +230,7 @@ function setupWork() {
     <a class="card work-in" style="--start:${start};--span:${span};--ar:${ar[span].toFixed(4)};--d:${d}s" href="${projectUrl(p, 'gallery')}" data-slug="${p.slug}">
       <div class="card-media${p.coverWhole ? ' whole' : ' parallax'}"><img src="${coverOf(p)}" srcset="${coverSrcset(p)}" sizes="(max-width: 720px) 100vw, ${span * 24}vw" width="${coverItem(p)?.w || 1600}" height="${coverItem(p)?.h || 1000}" alt="" decoding="async"></div>
       <p class="card-title">${esc(p.title)}</p>
-      ${tagsHtml(p.tags)}
+      ${tagsHtml(p.tags, p.field)}
     </a>`;
   const list = galleryWorks();
   let html = '';
@@ -249,7 +250,7 @@ function setupWork() {
     </div>
     ${ORDER.map((p) => `<div class="index-row" role="row" data-href="${projectUrl(p, 'index')}">
       <span class="i-name" role="cell"><span class="no">${numberOf(p)}</span><a href="${projectUrl(p, 'index')}">${esc(p.title)}</a></span>
-      <span class="i-tags" role="cell">${tagsHtml(p.tags)}</span>
+      <span class="i-tags" role="cell">${tagsHtml(p.tags, p.field)}</span>
       <span class="yr" role="cell">${p.year}</span>
     </div>`).join('')}`;
   index.querySelectorAll('.index-row[data-href]').forEach((row) => row.addEventListener('click', (e) => {
@@ -810,7 +811,7 @@ function renderProject(root) {
     </div>`}
     <div class="g p-head">
       <h1 class="p-title reveal">${esc(p.title)}</h1>
-      <div class="p-meta reveal" style="--d:.05s">${tagsHtml(p.tags)}${p.subtitle ? `<p class="p-sub">${esc(p.subtitle)}</p>` : ''}</div>
+      <div class="p-meta reveal" style="--d:.05s">${tagsHtml(p.tags, p.field)}${p.subtitle ? `<p class="p-sub">${esc(p.subtitle)}</p>` : ''}</div>
     </div>
     <div class="p-body">${p.sections ? sectionsHtml() : rows.map((r) => `<div class="p-row${r.pics ? ' pics' : ''}${r.hr ? ' same' : ''}"${r.hr ? ` style="--hr:${r.hr.toFixed(4)}"` : ''}>${r.cells.map(cellHtml).join('')}</div>`).join('')}</div>
     <nav class="p-next" aria-label="${t('project.next', 'Next project')}"><span class="mono">${t('project.next', 'Next project')}</span><a href="${projectUrl(next, seqOf === gal ? 'gallery' : 'index')}"><span>${esc(next.title)} →</span><img src="${toyOf(next)}" alt=""></a></nav>`;

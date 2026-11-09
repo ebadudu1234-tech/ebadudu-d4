@@ -659,6 +659,21 @@
 - `coverWhole` 现在只表示不放大：无视差（1.1 倍）、无悬停放大，入场动画结束后缩放为 1。图片高度铺满卡片，只裁两侧。
 - 显示范围（原图 2000 宽）：桌面 344–1656，手机 450–1550；大楼约在 505–1515，屋顶、地面和整栋楼都在里面。
 
+### 3CD. 主页六个作品重新分类，重做标签
+
+需求：课件「Writing Text for Websites: Project Names」的照片，「重新对我的主页六个项目进行分类，重新制作标签」。
+
+- 规则：每个作品要有具体的设计类别（Call it what it is），不用 Transmedia、Print、Editorial、Spatial、Rebrand、Merch、Collateral；写法是「行业 + 设计类别」。
+- 新增 `field`（行业，灰字放在标签前）和新的 `tags`，副标题也改成同一句话：
+  - The Eye That Dreams：Art History｜Zine Design
+  - 5:50 Cafe：Café｜Branding, Retail Design, Package Design, Website Design
+  - Code For Fun：Kids' Education｜Branding, Exhibit Design, Website Design, App Design
+  - DADA! DADA!：Art History｜Newspaper Design
+  - Daily Sprout：Gardening｜Package Design, Retail Display Design
+  - Switchback：Pet Gear｜Product Design, Branding, Package Design
+- 有 `field` 的作品不再自动加 VIDEO 标签（VIDEO 是媒介，不是设计类别）。
+- 中文：标签和副标题都有翻译（`i18n.js`）。其他 14 个作品（INDEX，目前隐藏）不变。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

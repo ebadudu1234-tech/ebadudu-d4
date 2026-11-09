@@ -259,6 +259,7 @@ body.show-grid .guides { display: grid; }
 
 /* ============ Parts ============ */
 .tags { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tags li.field { padding: 0 2px 0 0; border-color: transparent; color: var(--muted); }   /* the client's field, before the pills */
 .tags li, .chip {
   display: inline-flex;
   align-items: center;

@@ -42,8 +42,8 @@
    ========================================================= */
 const PROJECTS = [
   {
-    slug: '550-cafe', title: '5:50 Cafe', year: 2026, tags: ['BRAND', 'SPACE', 'PACKAGING', 'WEB'], cover: 0, color: '#573718', ink: '#f3cb16',
-    subtitle: 'Brand identity, space, packaging, web',
+    slug: '550-cafe', title: '5:50 Cafe', year: 2026, field: 'CAFÉ', tags: ['BRANDING', 'RETAIL DESIGN', 'PACKAGE DESIGN', 'WEBSITE DESIGN'], cover: 0, color: '#573718', ink: '#f3cb16',
+    subtitle: 'Café Branding, Retail Design, Package Design, Website Design',
     // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
     sections: [[[1], [2], [3]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
     blocks: [
@@ -60,8 +60,8 @@ const PROJECTS = [
   },
   {
     // sequence: hand sketch → line drawing → labelled render, taking turns under the intro
-    slug: 'switchback', title: 'Switchback', year: 2026, tags: ['PRODUCT', 'BRAND'], cover: 5, sequence: [1, 2, 3], color: '#060a06', ink: '#adb82d',
-    subtitle: 'Product design, brand',
+    slug: 'switchback', title: 'Switchback', year: 2026, field: 'PET GEAR', tags: ['PRODUCT DESIGN', 'BRANDING', 'PACKAGE DESIGN'], cover: 5, sequence: [1, 2, 3], color: '#060a06', ink: '#adb82d',
+    subtitle: 'Pet Gear Product Design, Branding, Package Design',
     // the moments · sketches and the walk · harness portraits, hang card, hood film · the feeding kit
     sections: [[[4], [5]], ['seq', [9]], [[7, 8, 13], [10]], [[11, 12, 6]]],
     blocks: [
@@ -88,9 +88,9 @@ const PROJECTS = [
   },
   {
     // each sketch takes turns with its render (cup box, book box, two-layer box) inside a normal gallery image
-    slug: 'planting-pen', title: 'Daily Sprout', year: 2026, tags: ['PACKAGING'], cover: 0, color: '#366836', ink: '#e8d303',
+    slug: 'planting-pen', title: 'Daily Sprout', year: 2026, field: 'GARDENING', tags: ['PACKAGE DESIGN', 'RETAIL DISPLAY DESIGN'], cover: 0, color: '#366836', ink: '#e8d303',
     swaps: [[1, 9], [2, 10], [3, 11]],
-    subtitle: 'Package design',
+    subtitle: 'Gardening Package Design, Retail Display Design',
     // using it · sketches (each turns into its render) · the unfolded kit and the refills · the store stand
     sections: [[[5], [6]], [[1, 2, 3]], [[7], [8]], [[4]]],
     blocks: [
@@ -147,7 +147,7 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'code-for-fun', title: 'Code For Fun', year: 2025, tags: ['BRAND', 'SPACE', 'UI'], cover: 25, big: [2, 10, 12], right: [3], size: { 3: 0.7 }, color: '#31b6cb', ink: '#093a58',
+    slug: 'code-for-fun', title: 'Code For Fun', year: 2025, field: "KIDS' EDUCATION", tags: ['BRANDING', 'EXHIBIT DESIGN', 'WEBSITE DESIGN', 'APP DESIGN'], cover: 25, big: [2, 10, 12], right: [3], size: { 3: 0.7 }, color: '#31b6cb', ink: '#093a58',
     // 17: the click film (no sound) opens the page and plays when the GALLERY card is touched
     // 25: the building by night, the GALLERY card's picture only (not among the sections); the card keeps
     // the others' shape, its sides are cut, but it is never zoomed: the whole building, roof to floor
@@ -160,7 +160,7 @@ const PROJECTS = [
     frame: { 13: [0.0083, 0.0244, 0.9367, 0.9018], 14: [0.0449, 0.0363, 0.9102, 0.9310] },
     // 15: the AR glasses' inner view (blocks on the grid) is left off
     hide: [15],
-    subtitle: 'Brand identity, space, UI',
+    subtitle: "Kids' Education Branding, Exhibit Design, Website Design, App Design",
     // the building and lobby · booth and pop-up · class posters · big type outdoors · web, app, AR · the small things
     sections: [[[0], [4], [5]], [[1], [2]], [[3, 7], [9, 8]], [[10], [11, 6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
     blocks: [
@@ -178,8 +178,8 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'after-dada', title: 'The Eye That Dreams', year: 2025, tags: ['EDITORIAL', 'ZINE'], cover: 0, color: '#0a3648', ink: '#fbfdc7',
-    subtitle: 'Editorial design, zine',
+    slug: 'after-dada', title: 'The Eye That Dreams', year: 2025, field: 'ART HISTORY', tags: ['ZINE DESIGN'], cover: 0, color: '#0a3648', ink: '#fbfdc7',
+    subtitle: 'Art History Zine Design',
     // overview · cut-outs and the bowler hat · Breton and the painters · the ballet and the timeline
     sections: [[[1], [2], [3, 4, 5]], [[6], [7], [8, 9, 11]], [[10], [12]], [[13], [14]]],
     blocks: [
@@ -194,8 +194,8 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'dada-newspaper', title: 'DADA! DADA!', year: 2025, tags: ['EDITORIAL', 'NEWSPAPER'], cover: 0, color: '#e6e2dc', ink: '#b82b26',
-    subtitle: 'Editorial design, newspaper',
+    slug: 'dada-newspaper', title: 'DADA! DADA!', year: 2025, field: 'ART HISTORY', tags: ['NEWSPAPER DESIGN'], cover: 0, color: '#e6e2dc', ink: '#b82b26',
+    subtitle: 'Art History Newspaper Design',
     // reading it and the front page · the background and the Dadaists · the wound, the timeline, Object = Art
     sections: [[[1], [3], [4]], [[5], [6], [7, 9, 2]], [[8], [10], [11]]],
     blocks: [
@@ -282,6 +282,8 @@ const PROJECTS = [
 /* WORK page, GALLERY mode (D4): the six works shown big, in this order, two a row
    (small · large, then large · small). Works with a video move into the large cell of
    their row, unless written { slug, keep: true }. Change the six here. */
+// `field` + `tags` on these six (the WORK page): the client's field, then what was designed, named for what it is
+// (Package Design, Exhibit Design...), never the broad words (Editorial, Spatial, Print, Merch, Collateral)
 const GALLERY = [
   'after-dada', '550-cafe',
   'code-for-fun', 'dada-newspaper',
