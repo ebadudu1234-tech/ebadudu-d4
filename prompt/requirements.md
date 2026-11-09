@@ -889,3 +889,4 @@
 | `8b186ae` | Allodox WORK 卡片封面换成开始界面样机 |
 | `8b502ec` | 草图序列渐进显现；Daily Sprout 草图行边角对齐 |
 | `ef10544` | 草图序列改为整体淡入 |
+| `3a373ce` | 修复 Daily Sprout 成品图黑边 |
