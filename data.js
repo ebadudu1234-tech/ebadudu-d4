@@ -232,11 +232,12 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'allodox', title: 'Allodox', year: 2024, field: 'MENTAL HEALTH', tags: ['GAME DESIGN', 'UI DESIGN', 'BOOK DESIGN', 'MERCHANDISE'], cover: 0, hero: 0, color: '#171928', ink: '#6698f3',
+    slug: 'allodox', title: 'Allodox', year: 2024, field: 'MENTAL HEALTH', tags: ['GAME DESIGN', 'UI DESIGN', 'BOOK DESIGN', 'MERCHANDISE'], cover: 7, hero: 0, color: '#171928', ink: '#6698f3',
     subtitle: 'Mental Health Game Design, UI Design, Book Design, Merchandise',
     lead: "Allodox is an interactive pixel game that lets you live as someone who struggles to choose.",
     // 0: the game played through (its Begin screen is the poster), the first big picture and the GALLERY
-    // card's hover film · the Begin screen on a desk (the first picture), then the code (three Unity scripts) ·
+    // card's hover film; 7 (the Begin screen on a desk) the card's picture before the mouse comes
+    // · the Begin screen on a desk (the first picture), then the code (three Unity scripts) ·
     // the Unity scenes · the game: two players at their screens, each over three screens from it ·
     // the book, cards and stickers last (the trifold big, then three)
     sections: [[[7], [1, 2, 3]], [[4, 5, 6]], [[8], [9, 10, 11], [12], [13, 14, 15]], [[16], [17, 18, 19]]],

@@ -739,6 +739,12 @@
 - 六个作品 `blocks` 的第一段换成方案里的英文（第二行短描述已说明客户，所以第一段只写挑战和方案），`i18n.js` 同步中文。其余段落不变。
 - DADA! DADA! 的 `lead` 改为「DADA! DADA! is a newspaper about the Dada movement.」（中文「DADA! DADA! 是一份关于达达运动的报纸。」）。
 
+### 3CL. Allodox 的 WORK 卡片封面换成开始界面样机
+
+需求：「主页在鼠标未接触时也放中间这张图」。
+
+- `data.js` Allodox `cover` 从 0（视频）改为 7（开始界面样机，08.jpg）；`assets/thumbs/allodox.jpg` 重新生成。鼠标移上去仍播放游戏视频（01.mp4），作品页头图也仍是视频。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
