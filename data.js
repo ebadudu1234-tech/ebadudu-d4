@@ -48,12 +48,11 @@ const PROJECTS = [
     captions: {
       1: "The counter's half circle of flower tiles turns the room into the menu.",
       2: 'A poster on the wall invites people to collect stamps.',
-      3: 'Every stool top shows one of the eight flavours.',
       8: 'Cups and tableware carry the same flavour patterns as the room.',
       10: 'The "Collect the Moments" gift box holds a small box for each flavour.',
     },
     // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
-    sections: [[[1], [2], [3]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
+    sections: [[[1], [2]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
     blocks: [
       `Most boba is too sweet, and brown sugar is seen as an ingredient, not a snack. My design makes brown sugar the star: walk in, choose your brown sugar, pair it with a bite and take a seat, in a room where flower tiles and flavour stools become the menu.`,
       `The whole system comes from eight flavours: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavour became a small flower-like icon with its own shape and color, and the icons repeat into pattern tiles. Staff wear green patterned aprons with enamel pins of the flavour icons, and the takeaway bag is closed with a flavour sticker. The cups have their own patterns too, so warm, balanced milk tea and small bites come to the table in the same language as the room.`,
