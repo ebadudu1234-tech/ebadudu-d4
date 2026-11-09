@@ -589,6 +589,15 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .ab-mail { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
 .ab-mail:hover { background-size: 100% 1px; }
 .ab-mail:active { opacity: .6; }
+/* the CV under the statement (Figma "CV — Zihe Wang"): a hairline, then each group under a small grey
+   monospace heading; a row is the when (grey monospace) beside the what (the name, then a grey note) */
+.ab-cv { display: grid; gap: 26px; margin-top: 18px; padding-top: 24px; border-top: 1px solid var(--line); }
+.ab-cv-head { margin: 0 0 8px; font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ab-cv-row { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); column-gap: var(--g); padding: 5px 0; }
+.ab-cv-when { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.ab-cv-what { margin: 0; font-size: clamp(14px, calc(15 * var(--u)), 15px); line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+.ab-cv-name, .ab-cv-note { display: block; }
+.ab-cv-note { color: var(--muted); }
 /* the toys' panel, on the grid: columns 3–4, from the 130px content line down to the same foot
    line as the text; it stays put while the text scrolls */
 .ab-panel {
