@@ -1184,3 +1184,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `b77fefd` | 鼠标滚轮更灵敏（每格 ×1.6） |
 | `d665c84` | caption 12px |
 | `e1a1f25` | caption 16px |
+| `91b0ad1` | 详情页简短描述 20px |
