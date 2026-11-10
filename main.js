@@ -855,7 +855,8 @@ function renderProject(root) {
 function fitHero(fig, head) {
   const name = head.querySelector('.p-title') || head;
   const page = fig.closest('.project'), wrap = fig.parentElement;
-  const shape = fig.classList.contains('vid') ? parseFloat(fig.style.getPropertyValue('--har')) : 1416 / 660;
+  const film = fig.classList.contains('vid');
+  const shape = film ? parseFloat(fig.style.getPropertyValue('--har')) : 1416 / 660;
   // where the cover goes, measured on its row (so it also works while the cover fills the window): the
   // full width of the row, as tall as its shape asks but no taller than leaves the name on screen
   const place = () => {
@@ -869,6 +870,9 @@ function fitHero(fig, head) {
     const room = Math.max(280, innerHeight - (w.top + scrollY) - below);
     // a cover not held back by the name takes its own shape plus the same, cut to fill like a fitted one
     const tall = width / shape + more;
+    // a film is shown whole (2026-11-09): the frame takes its own shape at the full width, nothing cut,
+    // even when that sends the name below the first screen
+    if (film) return { left, top: w.top, width, height: Math.round(width / shape), fitted: false };
     return { left, top: w.top, width, height: Math.round(Math.min(tall, room)), fitted: true };
   };
   const fit = () => {
