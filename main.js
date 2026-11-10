@@ -1216,6 +1216,37 @@ const project = document.getElementById('project');
 if (project) renderProject(project);
 const about = document.getElementById('about');
 if (about) setupAbout(about);
+/* A mouse wheel goes further on every page (2026-11-09): each notch scrolls WHEEL times as far,
+   eased over a few frames so it stays smooth. A trackpad (many small steps) keeps its own feel, and
+   so does anything that scrolls by itself under the pointer (the Play Area's sheet, a list) */
+const WHEEL = 1.6;
+(() => {
+  let target = null, raf = 0;
+  const stop = () => { target = null; cancelAnimationFrame(raf); raf = 0; };
+  const step = () => {
+    const d = target - scrollY;
+    if (Math.abs(d) < 1) { scrollTo({ top: target, behavior: 'instant' }); stop(); return; }
+    scrollTo({ top: scrollY + d * 0.2, behavior: 'instant' });
+    raf = requestAnimationFrame(step);
+  };
+  addEventListener('wheel', (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const px = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+    if (Math.abs(px) < 40) return;   // a trackpad's small steps
+    for (let el = e.target instanceof Element ? e.target : null; el && el !== document.body; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return;
+    }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max <= 0) return;
+    e.preventDefault();
+    if (target === null) target = scrollY;
+    target = Math.max(0, Math.min(max, target + px * WHEEL));
+    if (STILL) { scrollTo({ top: target, behavior: 'instant' }); stop(); return; }
+    if (!raf) raf = requestAnimationFrame(step);
+  }, { passive: false });
+  // any other way of scrolling (keys, the scrollbar, a touch) takes over at once
+  ['keydown', 'pointerdown', 'touchstart'].forEach((n) => addEventListener(n, stop, { passive: true }));
+})();
 startReveals();
 
 // home: the capsule opens once per visit, then the toys fall in
