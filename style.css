@@ -410,14 +410,14 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 }
 .headline .line { display: inline-block; vertical-align: top; overflow: hidden; }   /* the two lines run as one, and wrap on a phone */
 .headline .line > span { display: inline-block; }
-/* the ball after the name (2026-11-09, in place of the ":)"): the Play Area's yellow ball in sunglasses,
+/* the ball after the name (2026-11-09, in place of the ":)"): the Play Area's ball in sunglasses, in black and white,
    drawn flat in 2D; its face turns toward the mouse as if the ball turned to it (main.js setupEyes,
    after the eye on x.ai/bot) */
 .headline .eyes-mark { display: inline-block; width: .82em; height: .82em; margin-left: .02em; vertical-align: -.06em; }
 .eyes-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.eyes-mark circle { fill: #ffc21a; }   /* the ball's yellow (claw_machine.py, Smiley yellow) */
-.eyes-mark .cool-fill { fill: #121214; }   /* the lenses */
-.eyes-mark .cool-line { fill: none; stroke: #121214; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }   /* the bridge and the smile */
+.eyes-mark circle { fill: var(--ink); }   /* black and white (2026-11-09): a black ball */
+.eyes-mark .cool-fill { fill: var(--bg); }   /* white lenses */
+.eyes-mark .cool-line { fill: none; stroke: var(--bg); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }   /* the bridge and the smile */
 /* the second line: what I am good at, under the headline in the text face */
 .headline-sub { grid-column: 1 / 4; grid-row: 2; margin: max(6px, calc(10 * var(--u))) 0 0; font-size: clamp(16px, calc(20 * var(--u)), 20px); line-height: 1.4; color: var(--ink); }
 /* the GALLERY / INDEX switch ends on the right margin, level with the foot of the headline */
