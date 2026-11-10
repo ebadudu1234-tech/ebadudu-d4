@@ -217,6 +217,72 @@ function fitWordmark(mark) {
   addEventListener('resize', fit);
 }
 
+/* The eyes after the name (2026-11-09; the idea from the eye on x.ai/bot): two eyes painted on a ball
+   that turns toward the mouse. Each eye sits on the ball's surface; the ball turns (up to about 34°
+   each way), and an eye near the rim slides toward it and narrows, as a painted dot would. The turn
+   eases in, the eyes blink every few seconds, and with no mouse (a phone) they glance around now and
+   then. Reduced motion: they still look at the mouse (it is the mouse that moves them), but at once,
+   with no easing, no blinking and no glancing around */
+function setupEyes(mark) {
+  const svg = mark.querySelector('svg'), eyes = [...mark.querySelectorAll('.eye')];
+  const R = 47, MAX = 0.6;
+  const spots = [[-13, -4], [13, -4]].map(([x, y]) => [x, y, Math.sqrt(R * R - x * x - y * y)]);
+  let yaw = 0, pitch = 0, toYaw = 0, toPitch = 0, blink = 1, blinkAt = 0, raf = 0, lastMove = 0;
+  const draw = () => {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    spots.forEach(([x, y, z], i) => {
+      const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;   // turn left / right
+      const y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp;   // turn up / down
+      const f = Math.max(0.05, z2 / R);   // how squarely the eye faces us
+      const a = (Math.atan2(y2, x1) * 180) / Math.PI;
+      eyes[i].setAttribute('transform', `translate(${x1.toFixed(2)} ${y2.toFixed(2)}) rotate(${a.toFixed(1)}) scale(${f.toFixed(3)} 1) rotate(${(-a).toFixed(1)}) scale(1 ${blink.toFixed(3)})`);
+    });
+  };
+  const frame = (now) => {
+    raf = 0;
+    const k = STILL ? 1 : 0.14;
+    yaw += (toYaw - yaw) * k;
+    pitch += (toPitch - pitch) * k;
+    // a blink: shut in 70ms, open in 110ms
+    const t = now - blinkAt;
+    blink = t < 0 || t > 180 ? 1 : t < 70 ? 1 - (t / 70) * 0.92 : 0.08 + ((t - 70) / 110) * 0.92;
+    draw();
+    if (Math.abs(toYaw - yaw) > 0.002 || Math.abs(toPitch - pitch) > 0.002 || (t >= 0 && t <= 180)) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const lookAt = (px, py) => {
+    const r = svg.getBoundingClientRect();
+    const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+    toYaw = MAX * Math.tanh(dx / 320);
+    toPitch = MAX * Math.tanh(dy / 260);
+    wake();
+  };
+  draw();
+  // (the listener comes first: under reduced motion only the blinking and glancing stay off)
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    lastMove = performance.now();
+    lookAt(e.clientX, e.clientY);
+  }, { passive: true });
+  // the mouse leaves the window: look ahead again
+  document.addEventListener('mouseleave', () => { toYaw = 0; toPitch = 0; wake(); });
+  if (STILL) return;
+  const blinkSoon = () => setTimeout(() => {
+    if (!document.hidden) { blinkAt = performance.now(); wake(); }
+    blinkSoon();
+  }, 2400 + Math.random() * 3600);
+  blinkSoon();
+  // no mouse for a while (or none at all): glance somewhere, then back
+  const glance = () => setTimeout(() => {
+    if (performance.now() - lastMove > 4000 && !document.hidden) {
+      const k = Math.random();
+      [toYaw, toPitch] = k < 0.35 ? [0, 0] : [(Math.random() * 2 - 1) * MAX * 0.8, (Math.random() * 2 - 1) * MAX * 0.5];
+      wake();
+    }
+    glance();
+  }, 1800 + Math.random() * 2600);
+  glance();
+}
 /* ============ Work: GALLERY (D1 big pictures, six works) and INDEX (a table of every work) ============ */
 function setupWork() {
   const gallery = document.getElementById('gallery-view');
@@ -1216,6 +1282,8 @@ const project = document.getElementById('project');
 if (project) renderProject(project);
 const about = document.getElementById('about');
 if (about) setupAbout(about);
+const eyesMark = document.getElementById('eyes-mark');
+if (eyesMark) setupEyes(eyesMark);
 /* A mouse wheel goes further on every page (2026-11-09): each notch scrolls WHEEL times as far,
    eased over a few frames so it stays smooth. A trackpad (many small steps) keeps its own feel, and
    so does anything that scrolls by itself under the pointer (the Play Area's sheet, a list) */

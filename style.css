@@ -410,12 +410,18 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 }
 .headline .line { display: inline-block; vertical-align: top; overflow: hidden; }   /* the two lines run as one, and wrap on a phone */
 .headline .line > span { display: inline-block; }
-/* the smiley after the name: its two marks set closer together than the face spaces them */
-.headline .smile { margin-left: -.22em; letter-spacing: -.26em; }   /* a little nearer the name, too */
-.headline .smile .eyes { position: relative; top: .1em; }   /* the eyes sit a little lower, in the middle of the mouth */
+/* the eyes after the name (2026-11-09, in place of the ":)"): my two eyes on a black ball, drawn in 2D;
+   they look toward the mouse as if painted on a ball that turns to it, and blink now and then
+   (main.js setupEyes, after the eye on x.ai/bot) */
+.headline .eyes-mark { display: inline-block; width: .82em; height: .82em; margin-left: .02em; vertical-align: -.06em; }
+.eyes-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.eyes-mark circle { fill: var(--ink); }
+.eyes-mark .eye { fill: var(--bg); }
+/* the second line: what I am good at, under the headline in the text face */
+.headline-sub { grid-column: 1 / 4; grid-row: 2; margin: max(6px, calc(10 * var(--u))) 0 0; font-size: clamp(16px, calc(20 * var(--u)), 20px); line-height: 1.4; color: var(--ink); }
 /* the GALLERY / INDEX switch ends on the right margin, level with the foot of the headline */
 .views[hidden] { display: none; }
-.views { grid-column: 4; justify-self: end; display: flex; gap: 24px; margin-bottom: .5em; }
+.views { grid-column: 4; grid-row: 1 / span 2; justify-self: end; display: flex; gap: 24px; margin-bottom: -8px; }   /* level with the foot of the second line (the buttons carry 8px of padding) */
 .gallery-view, .index-view { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(24px, calc(40 * var(--u)), 40px); }
 .gallery-view[hidden], .index-view[hidden] { display: none; }
 /* GALLERY: a pair (2 + 2 columns, 3:2), then one wide card (4 columns, 21:9), and again; the cards line up at the top */
@@ -815,8 +821,8 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .wordmark { padding-top: 26vh; }
   .box-hint { display: none; }
   /* WORK */
-  .headline { grid-column: 1 / -1; }
-  .views { grid-column: 1 / -1; justify-self: start; margin: 24px 0 0; }
+  .headline, .headline-sub { grid-column: 1 / -1; }
+  .views { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 24px 0 0; }
   .gallery-view, .index-view { margin-top: 32px; }
   .card { grid-column: 1 / -1; }
   .card .card-media { aspect-ratio: 4 / 3; }

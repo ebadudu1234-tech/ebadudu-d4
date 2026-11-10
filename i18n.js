@@ -42,6 +42,7 @@ const ZH = {
 
     'work.hi': '哈喽喽喽喽，',
     'work.name': '我是 Zihe Wang',
+    'work.good': '我擅长动态设计和 UI 设计。',
     'work.view': '视图',
     'work.gallery': '大图',
     'work.index': '列表',
