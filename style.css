@@ -260,9 +260,12 @@ body.show-grid .guides { display: grid; }
 .nav .lang button { height: 36px; padding: 0 14px 0 12px; border: 0; background: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink); cursor: pointer; }
 
 /* ============ Parts ============ */
-.tags { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.tags li.field { padding: 0 2px 0 0; border-color: transparent; color: var(--muted); }   /* the client's field, before the pills */
-.tags li, .chip {
+/* the disciplines (and on a WORK card the client's field first): plain grey words in a row, a dot
+   between them, no pills (2026-11-09) */
+.tags { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 12px; line-height: 1.5; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.tags li + li::before { content: '·'; }
+.chip {
   display: inline-flex;
   align-items: center;
   height: 23px;
@@ -424,7 +427,9 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .card:hover .card-media img { transform: scale(1.035); filter: brightness(.96); }
 .card:hover .card-media.whole img { transform: none; }   /* `coverWhole`: never zoomed, so the full height shows */
 .card:hover .card-media video { transform: scale(1.035); }
-.card-title { margin: 16px 0 8px; font-size: 18px; }
+.card-title { margin: 16px 0 6px; font-size: 18px; }
+/* under the name: what the work is, in ink; then the field and disciplines in grey (2026-11-09) */
+.card-lead { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
 .hover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease, transform .9s var(--ease-out); }
 .is-playing > .hover-video { opacity: 1; }
 /* the hover icon (main.js setupTrinkets): the touched work's small object trails the mouse inside
@@ -501,9 +506,10 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   text-transform: uppercase;
   text-wrap: balance;
 }
-.p-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: max(12px, calc(19 * var(--u))); }
-/* under the tags, on a line of its own: what the work is (`lead`, data.js), or its subtitle */
-.p-sub { flex-basis: 100%; margin: 0; font-size: 16px; color: var(--muted); }
+.p-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: max(12px, calc(19 * var(--u))); }
+/* under the name, on a line of its own and in ink: what the work is (`lead`, data.js), or its subtitle;
+   the disciplines follow under it in grey (2026-11-09) */
+.p-sub { flex-basis: 100%; margin: 0; font-size: 16px; color: var(--ink); }
 .p-body { display: grid; row-gap: var(--row); margin-top: max(32px, calc(54 * var(--u))); }
 /* a row of the grid: every cell starts on a column and spans whole columns (--start, --span);
    empty columns are left as they fall. In a row of pictures, the widest one sets the height
@@ -764,9 +770,10 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
 .parallax :is(.card-media, .wipe) > :is(img, video) { translate: 0 var(--py, 0px); }
 .work-in.is-in .card-media, .work-in.is-in > .wipe { clip-path: inset(0 0 0 0 round var(--photo-radius)); }
 .work-in.is-in :is(.card-media, .wipe) > :is(img, video) { scale: var(--rest, 1); filter: none; }
-.card.work-in .card-title, .card.work-in .tags { opacity: 0; translate: 0 14px; transition: opacity .7s ease, translate .9s var(--ease-settle); transition-delay: calc(var(--d, 0s) + .45s); }
+.card.work-in :is(.card-title, .card-lead), .card.work-in .tags { opacity: 0; translate: 0 14px; transition: opacity .7s ease, translate .9s var(--ease-settle); transition-delay: calc(var(--d, 0s) + .45s); }
+.card.work-in .card-lead { transition-delay: calc(var(--d, 0s) + .5s); }
 .card.work-in .tags { transition-delay: calc(var(--d, 0s) + .55s); }
-.card.work-in.is-in .card-title, .card.work-in.is-in .tags { opacity: 1; translate: none; }
+.card.work-in.is-in :is(.card-title, .card-lead), .card.work-in.is-in .tags { opacity: 1; translate: none; }
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0s); }
 .reveal.is-in { opacity: 1; transform: none; }
 .headline .line > span.reveal { transform: translateY(105%); opacity: 1; }

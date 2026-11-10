@@ -233,6 +233,7 @@ function setupWork() {
     <a class="card work-in" style="--start:${start};--span:${span};--ar:${ar[span].toFixed(4)};--d:${d}s" href="${projectUrl(p, 'gallery')}" data-slug="${p.slug}">
       <div class="card-media${p.coverWhole ? ' whole' : ' parallax'}"><img src="${coverOf(p)}" srcset="${coverSrcset(p)}" sizes="(max-width: 720px) 100vw, ${span * 24}vw" width="${coverItem(p)?.w || 1600}" height="${coverItem(p)?.h || 1000}" alt="" decoding="async"></div>
       <p class="card-title">${esc(p.title)}</p>
+      ${p.lead ? `<p class="card-lead">${esc(p.lead)}</p>` : ''}
       ${tagsHtml(p.tags, p.field)}
     </a>`;
   const list = galleryWorks();
@@ -836,7 +837,7 @@ function renderProject(root) {
     </div>`}
     <div class="g p-head">
       <h1 class="p-title reveal">${esc(p.title)}</h1>
-      <div class="p-meta reveal" style="--d:.05s">${tagsHtml(p.tags)}${p.lead || p.subtitle ? `<p class="p-sub">${esc(p.lead || p.subtitle)}</p>` : ''}</div>
+      <div class="p-meta reveal" style="--d:.05s">${p.lead || p.subtitle ? `<p class="p-sub">${esc(p.lead || p.subtitle)}</p>` : ''}${tagsHtml(p.tags)}</div>
     </div>
     <div class="p-body">${p.sections ? sectionsHtml() : rows.map((r) => `<div class="p-row${r.pics ? ' pics' : ''}${r.hr ? ' same' : ''}"${r.hr ? ` style="--hr:${r.hr.toFixed(4)}"` : ''}>${r.cells.map(cellHtml).join('')}</div>`).join('')}</div>
     <nav class="p-next" aria-label="${t('project.next', 'Next project')}"><span class="mono">${t('project.next', 'Next project')}</span><a href="${projectUrl(next, seqOf === gal ? 'gallery' : 'index')}"><span>${esc(next.title)} →</span><img src="${toyOf(next)}" alt=""></a></nav>`;
