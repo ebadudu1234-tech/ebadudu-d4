@@ -426,7 +426,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .gallery-view, .index-view { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(24px, calc(40 * var(--u)), 40px); }
 .gallery-view[hidden], .index-view[hidden] { display: none; }
 /* GALLERY: a pair (2 + 2 columns, 3:2), then one wide card (4 columns, 21:9), and again; the cards line up at the top */
-.gallery-view { row-gap: clamp(40px, calc(64 * var(--u)), 64px); align-items: start; }   /* well over the gap between the two cards, so a name belongs to the picture above it */
+.gallery-view { column-gap: calc(8 * var(--u)); row-gap: clamp(40px, calc(64 * var(--u)), 64px); align-items: start; }   /* cards 8pt apart side by side (2026-11-09); rows well over that, so a name belongs to the picture above it */
 .card { display: block; grid-column: var(--start) / span var(--span); transition: scale .35s var(--ease-out); }
 .card:active { scale: .985; transition-duration: .12s; }
 .card-media { position: relative; aspect-ratio: var(--ar); background: var(--block); overflow: hidden; }
@@ -546,9 +546,9 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 /* a caption under a big picture (`captions`, data.js), as wide as the picture */
 .p-cap { grid-column: var(--cc, 1 / -1); margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 /* a GALLERY work after Figma "GRID SYSTEM" (2026-11-09): rows of at most two pictures across the four
-   columns, 4px apart (across and down), and the words in a row of their own over columns 1–2: 40pt under the pictures
+   columns, 8pt apart (across and down), and the words in a row of their own over columns 1–2: 40pt under the pictures
    above them, 96pt over the pictures below (main.js sectionsHtml) */
-.p-flow { --pg: 4px; padding-inline: var(--m); }   /* --pg: the gap between pictures, across and down (4px, 2026-11-09) */
+.p-flow { --pg: calc(8 * var(--u)); padding-inline: var(--m); }   /* --pg: the gap between pictures, across and down (8pt, 2026-11-09) */
 .pf-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--pg); align-items: start; }
 .pf-row > .cell { grid-column: var(--pc, 1 / -1); grid-row: 1; }
 .pf-row.pf-pair > .cell { grid-column: span 2; }
