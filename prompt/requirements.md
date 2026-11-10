@@ -1027,6 +1027,13 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 
 - `.p-cap` 12px → 16px，行高 1.45，仍是灰色。全站详情页通用，手机同样。
 
+### 3DQ. 详情页简短描述 20px
+
+需求：「Allodox is an interactive pixel game that lets you live as someone who struggles to choose. 这个改成20」。
+
+- 详情页名字下的简短描述 `.p-sub`：16px → 20px，行高 1.4，黑字。六个作品通用。
+- WORK 主页卡片上的同一句（`.card-lead`）不变，仍是 14px。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
