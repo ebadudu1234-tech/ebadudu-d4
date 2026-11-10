@@ -217,37 +217,50 @@ function fitWordmark(mark) {
   addEventListener('resize', fit);
 }
 
-/* The eyes after the name (2026-11-09; the idea from the eye on x.ai/bot): two eyes painted on a ball
-   that turns toward the mouse. Each eye sits on the ball's surface; the ball turns (up to about 34°
-   each way), and an eye near the rim slides toward it and narrows, as a painted dot would. The turn
-   eases in, the eyes blink every few seconds, and with no mouse (a phone) they glance around now and
-   then. Reduced motion: they still look at the mouse (it is the mouse that moves them), but at once,
-   with no easing, no blinking and no glancing around */
+/* The ball after the name (2026-11-09): the Play Area's yellow ball in sunglasses (claw_machine.py,
+   the "cool" face), flat in 2D, and like the eye on x.ai/bot its face turns toward the mouse. The lenses,
+   the bridge and the smile are points on the ball's surface; the ball turns (up to about 34° each way)
+   and each point is drawn where it then shows, so the face slides toward the mouse and narrows near
+   the rim. The turn eases in; with no mouse (a phone), or the mouse still for a while, it glances
+   around now and then. Reduced motion: it still looks at the mouse (it is the mouse that moves it), but
+   at once and without glancing around */
 function setupEyes(mark) {
-  const svg = mark.querySelector('svg'), eyes = [...mark.querySelectorAll('.eye')];
+  const svg = mark.querySelector('svg'), fill = mark.querySelector('.cool-fill'), line = mark.querySelector('.cool-line');
   const R = 47, MAX = 0.6;
-  const spots = [[-13, -4], [13, -4]].map(([x, y]) => [x, y, Math.sqrt(R * R - x * x - y * y)]);
-  let yaw = 0, pitch = 0, toYaw = 0, toPitch = 0, blink = 1, blinkAt = 0, raf = 0, lastMove = 0;
+  // the face in the model's own measures: u across, v up, both in radii (claw_machine.py, face 'cool')
+  const lens = (cu, cv) => {   // a rounded box 0.44 wide, 0.30 high, corners 0.1
+    const w = 0.22, h = 0.15, k = 0.1, pts = [];
+    [[w - k, h - k, 0], [-w + k, h - k, 90], [-w + k, -h + k, 180], [w - k, -h + k, 270]].forEach(([x, y, a0]) => {
+      for (let i = 0; i <= 6; i++) { const a = ((a0 + i * 15) * Math.PI) / 180; pts.push([cu + x + k * Math.cos(a), cv + y + k * Math.sin(a)]); }
+    });
+    return pts;
+  };
+  const arc = (cu, cv, r, a0, a1, n = 18) => Array.from({ length: n + 1 }, (_, i) => {
+    const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
+    return [cu + r * Math.cos(a), cv + r * Math.sin(a)];
+  });
+  const shapes = [lens(-0.3, 0.2), lens(0.3, 0.2)];
+  const lines = [[[-0.12, 0.27], [0.12, 0.27]], arc(0, 0.04, 0.4, 202, 338)];
+  // each point on the ball, in the SVG's measures (y down, z toward us)
+  const onBall = (set) => set.map((pts) => pts.map(([u, v]) => [u * R, -v * R, R * Math.sqrt(Math.max(0, 1 - u * u - v * v))]));
+  const shapes3 = onBall(shapes), lines3 = onBall(lines);
+  let yaw = 0, pitch = 0, toYaw = 0, toPitch = 0, raf = 0, lastMove = 0;
   const draw = () => {
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    spots.forEach(([x, y, z], i) => {
+    const at = ([x, y, z]) => {
       const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;   // turn left / right
-      const y2 = y * cp + z1 * sp, z2 = -y * sp + z1 * cp;   // turn up / down
-      const f = Math.max(0.05, z2 / R);   // how squarely the eye faces us
-      const a = (Math.atan2(y2, x1) * 180) / Math.PI;
-      eyes[i].setAttribute('transform', `translate(${x1.toFixed(2)} ${y2.toFixed(2)}) rotate(${a.toFixed(1)}) scale(${f.toFixed(3)} 1) rotate(${(-a).toFixed(1)}) scale(1 ${blink.toFixed(3)})`);
-    });
+      return `${x1.toFixed(2)} ${(y * cp + z1 * sp).toFixed(2)}`;   // turn up / down
+    };
+    fill.setAttribute('d', shapes3.map((pts) => `M${pts.map(at).join('L')}Z`).join(''));
+    line.setAttribute('d', lines3.map((pts) => `M${pts.map(at).join('L')}`).join(''));
   };
-  const frame = (now) => {
+  const frame = () => {
     raf = 0;
     const k = STILL ? 1 : 0.14;
     yaw += (toYaw - yaw) * k;
     pitch += (toPitch - pitch) * k;
-    // a blink: shut in 70ms, open in 110ms
-    const t = now - blinkAt;
-    blink = t < 0 || t > 180 ? 1 : t < 70 ? 1 - (t / 70) * 0.92 : 0.08 + ((t - 70) / 110) * 0.92;
     draw();
-    if (Math.abs(toYaw - yaw) > 0.002 || Math.abs(toPitch - pitch) > 0.002 || (t >= 0 && t <= 180)) raf = requestAnimationFrame(frame);
+    if (Math.abs(toYaw - yaw) > 0.002 || Math.abs(toPitch - pitch) > 0.002) raf = requestAnimationFrame(frame);
   };
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
   const lookAt = (px, py) => {
@@ -258,7 +271,6 @@ function setupEyes(mark) {
     wake();
   };
   draw();
-  // (the listener comes first: under reduced motion only the blinking and glancing stay off)
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     lastMove = performance.now();
@@ -267,16 +279,10 @@ function setupEyes(mark) {
   // the mouse leaves the window: look ahead again
   document.addEventListener('mouseleave', () => { toYaw = 0; toPitch = 0; wake(); });
   if (STILL) return;
-  const blinkSoon = () => setTimeout(() => {
-    if (!document.hidden) { blinkAt = performance.now(); wake(); }
-    blinkSoon();
-  }, 2400 + Math.random() * 3600);
-  blinkSoon();
   // no mouse for a while (or none at all): glance somewhere, then back
   const glance = () => setTimeout(() => {
     if (performance.now() - lastMove > 4000 && !document.hidden) {
-      const k = Math.random();
-      [toYaw, toPitch] = k < 0.35 ? [0, 0] : [(Math.random() * 2 - 1) * MAX * 0.8, (Math.random() * 2 - 1) * MAX * 0.5];
+      [toYaw, toPitch] = Math.random() < 0.35 ? [0, 0] : [(Math.random() * 2 - 1) * MAX * 0.8, (Math.random() * 2 - 1) * MAX * 0.5];
       wake();
     }
     glance();
