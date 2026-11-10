@@ -995,6 +995,13 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 现在文字下面是剩下两张代码截图（ShutdownTrigger、SceneTeleporter）并排一行。
 - 文件保留，只是不再显示。
 
+### 3DM. 详情页正文 24px
+
+需求：「GRID SYSTEM 正文字体换成24」。
+
+- `.pf-words .p-text`（详情页第 1–2 栏的文字）：18px → 24px，行高 1.35。中文版仍是 1.7 行高。
+- 手机上 24px 太大，保持 18px。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

@@ -553,7 +553,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .pf-row + .pf-row { margin-top: var(--pg); }
 .pf-row:has(> .p-cap) + .pf-row, .pf-cap + .pf-row { margin-top: max(24px, calc(32 * var(--u))); }
 .pf-words { width: calc((100% - var(--g)) / 2); margin-top: max(28px, calc(40 * var(--u))); }
-.pf-words .p-text { margin: 0; color: var(--ink); }
+.pf-words .p-text { margin: 0; font-size: 24px; line-height: 1.35; color: var(--ink); }   /* 24px (2026-11-09) */
 .pf-words + .pf-row { margin-top: max(56px, calc(96 * var(--u))); }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
 .cell.seq .wipe, .cell.swap .wipe { background: #fff; }
@@ -850,6 +850,7 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .pf-row.pf-just { flex-direction: column; }
   .pf-row.pf-just .jr-item { width: 100% !important; }
   .pf-words { width: auto; }
+  .pf-words .p-text { font-size: 18px; line-height: 1.45; }   /* 24px is too big on a phone */
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
   /* PLAY AREA: the sheet comes up over the lower part of the page; the ball hangs above it */
