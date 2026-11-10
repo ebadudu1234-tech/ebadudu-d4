@@ -1148,3 +1148,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `823618c` | 名字 → 简短描述（黑）→ 分类（灰字，无标签框），详情页和主页 |
 | `1c4ae22` | 作品详情页按 Figma GRID SYSTEM 重排：首图满屏无动画，图一行文字一行，每行最多两张，间隔 4px |
 | `cc4ed73` | Allodox 删掉 GameOverManager 代码截图 |
+| `7ac27c7` | 详情页正文 24px |
