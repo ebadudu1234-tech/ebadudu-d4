@@ -902,6 +902,15 @@
 - 手机仍可滚动：单栏，自述 → CV → 照片面板；标题 40px。
 - Play 一直 loading：线上和 localhost 都正常加载。卡住的是直接双击打开的 `file:///…/play.html`：浏览器在 file:// 下拒绝 module 脚本，play.js 根本不运行，loading 就没人关。现在 play.js 的 `<script>` 加载失败时（file:// 或脚本没到）会关掉 loading，留下机器静帧。要玩 3D 请用线上地址或本地 preview（http://localhost:8785）。
 
+### 3DF. Allodox 详情页视频换成高清原片
+
+需求：「给我work详情页视频切换成这个」（`MY WORK/Allodox/独立游戏allodox demo.MOV/…allodox demo.MOV`）。
+
+- 新原片和旧 01.mp4 内容一样（1:13），但是 1920×1080、HEVC 12 Mbps；旧的是 1280×720、1 Mbps，字和像素边都糊。
+- 新 01.mp4：1920×1080 H.264（nvenc，cq 28，最高 8 Mbps，faststart），无声（和以前一样），26 MB。和原片 SSIM 0.992，放大看与原片无差别。
+- 封面帧 01-poster.jpg 仍取第 1.0 秒的 Begin 画面，改为 1920×1080。media.js 尺寸同步为 1920×1080。
+- 它仍是 Allodox 详情页第一张大图（hero）；WORK 卡片的悬停视频还是 21.mp4，不变。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

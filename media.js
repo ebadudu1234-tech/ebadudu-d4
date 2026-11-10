@@ -188,7 +188,7 @@ const MEDIA = {
     { src: 'assets/work/modular-typefaces/04.jpg', w: 1600, h: 2400 },
   ],
   'allodox': [
-    { type: 'video', src: 'assets/work/allodox/01.mp4', poster: 'assets/work/allodox/01-poster.jpg', w: 1280, h: 720 },
+    { type: 'video', src: 'assets/work/allodox/01.mp4', poster: 'assets/work/allodox/01-poster.jpg', w: 1920, h: 1080 },
     { src: 'assets/work/allodox/02.png', w: 1362, h: 1249 },
     { src: 'assets/work/allodox/03.png', w: 1441, h: 1252 },
     { src: 'assets/work/allodox/04.png', w: 1613, h: 1352 },
