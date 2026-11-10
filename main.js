@@ -893,12 +893,13 @@ function renderProject(root) {
     // picture alone costs nothing if it was alone in data.js, a little if it leaves its group. A
     // portrait picture that can find no partner at all is left out (and named in the console)
     const wide = (m) => ratio(m) >= 1.2;
+    const minor = new Set(p.minor || []);   // data.js: small things on a plain ground, never alone either
     const arrange = (run) => {
       const n = run.length, best = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(0);
       best[0] = 0;
       for (let i = 1; i <= n; i++) {
         const a = run[i - 1];
-        if (wide(a.m) && best[i - 1] + (a.alone ? 0 : 0.3) < best[i]) { best[i] = best[i - 1] + (a.alone ? 0 : 0.3); from[i] = 1; }
+        if (wide(a.m) && !minor.has(a.m.idx) && best[i - 1] + (a.alone ? 0 : 0.3) < best[i]) { best[i] = best[i - 1] + (a.alone ? 0 : 0.3); from[i] = 1; }
         if (i < 2) continue;
         const b = run[i - 2];
         const c = best[i - 2] + 0.5 * Math.abs(Math.log(ratio(a.m) / ratio(b.m))) + (a.row === b.row ? 0 : 0.4) + (a.alone || b.alone ? 0.3 : 0);
@@ -906,8 +907,8 @@ function renderProject(root) {
       }
       if (best[n] === Infinity) {
         // no way to pair them all: leave out the portrait picture whose absence costs least
-        const tries = run.map((x, k) => (wide(x.m) ? null : { k, rows: arrange(run.filter((_, j) => j !== k)) })).filter((t) => t && t.rows);
-        const pick = tries.sort((s, t) => s.rows.cost - t.rows.cost)[0];
+        const tries = run.map((x, k) => (wide(x.m) && !minor.has(x.m.idx) ? null : { k, rows: arrange(run.filter((_, j) => j !== k)) })).filter((t) => t && t.rows);
+        const pick = tries.sort((s, t) => s.rows.cost - t.rows.cost || t.k - s.k)[0];   // a tie: the later one goes
         if (!pick) return null;
         console.warn(`${p.slug}: picture ${run[pick.k].m.idx} has no partner for a row, left out`);
         return pick.rows;

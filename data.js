@@ -52,6 +52,8 @@ const PROJECTS = [
       10: 'The "Collect the Moments" gift box holds a small box for each flavour.',
     },
     // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
+    // minor: small things on a plain ground (the laptop pages, the paper bag) never get a row to themselves
+    minor: [11, 12, 13, 15],
     sections: [[[1], [2]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
     blocks: [
       `Most boba is too sweet, and brown sugar is seen as an ingredient, not a snack. My design makes brown sugar the star: walk in, choose your brown sugar, pair it with a bite and take a seat, in a room where flower tiles and flavour stools become the menu.`,
@@ -114,6 +116,8 @@ const PROJECTS = [
       8: 'Each plant has its own refill box and color, from strawberry to cilantro.',
     },
     // using it · sketches (each turns into its render) · the unfolded kit and the refills · the store stand
+    // minor: the line sketches and the strawberry boxes on white never get a row to themselves
+    minor: [1, 2, 3, 8],
     sections: [[[5], [6]], [[1, 2, 3]], [[7], [8]], [[4]]],
     blocks: [
       `For a 26-year-old renter with a small balcony, gardening feels intimidating, seed packets all look the same, and it is hard to remember what was planted. My planting pen does the hard part, dropping the seeds right into the soil, and the box unfolds into a ruler that teaches spacing and depth.`,
@@ -193,6 +197,8 @@ const PROJECTS = [
       12: 'The website opens with "The power of joyful coding."',
     },
     // the building and lobby · booth and pop-up · class posters · big type outdoors · web, app, AR · the small things
+    // minor: the website on a laptop never gets a row to itself
+    minor: [12],
     sections: [[[0], [4], [5]], [[1], [2]], [[3, 7], [9, 8]], [[10], [11, 6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
     blocks: [
       `Kids want fun, parents want real outcomes, and schools need something that can scale, but most platforms are only playful or too academic. I designed one brand that is playful but serious, with its promise behind the front desk: "Where Play Meets Promise."`,
