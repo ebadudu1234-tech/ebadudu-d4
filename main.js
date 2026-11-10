@@ -784,48 +784,51 @@ function renderProject(root) {
       : mediaHtml(c.m, { alt: altOf(c.m) });
     return `<figure class="${cls}" style="${style}"><div class="wipe">${inner}</div></figure>`;
   };
-  // `sections` (the GALLERY works): the words in column 1, the pictures in columns 2–4. A section is
-  // one block of words and the rows beside it. A row of one picture takes all three columns at its
-  // own shape (scenes and main pieces); a row of three takes one column each at one height (small
-  // objects); a row of two takes one column and two. 'seq' is the sequence frame. Nothing is
-  // sticky: the words scroll with the page
-  // `captions` (data.js, by picture): a line under the picture, as wide as it (the big one of a row of
-  // two, the whole row otherwise)
-  const captionOf = (row) => {
-    const k = Array.isArray(row) ? row.findIndex((i) => p.captions?.[i]) : -1;
-    if (k < 0) return '';
-    const cols = row.length === 2 ? (k ? '2 / span 2' : '1 / span 1') : '1 / -1';
-    return `<p class="p-cap reveal" style="--cc:${cols}">${esc(p.captions[row[k]])}</p>`;
-  };
-  const sectionsHtml = () => p.sections.map((sec, s) => {
+  // `sections` (the GALLERY works), laid out after Figma "GRID SYSTEM" (2026-11-09): rows of pictures
+  // across the four columns, never more than two in a row, and the words in a row of their own over
+  // columns 1–2. Each section shows its first row of pictures, then its words, then the rest of its
+  // pictures. A group of pictures from data.js is split into twos (an odd one out goes first, alone).
+  //   alone, landscape: all four columns, in its own shape (a portrait one: the middle two columns,
+  //     in its own shape, so it does not run three screens tall)
+  //   two of a like shape: two columns each, at one height (each cut a little to it)
+  //   two of very different shapes: side by side at one height in their own shapes, nothing cut
+  // `captions` (data.js, by picture): a line under its row, under the picture it belongs to
+  const sectionsHtml = () => {
     let n = 0;
-    const rowsHtml = sec.map((row) => rowHtml(row).replace(/<\/div>$/, `${captionOf(row)}</div>`)).join('');
-    return `<section class="p-sec"><div class="p-words reveal"><p class="p-text${s ? '' : ' first'}">${esc(p.blocks[s])}</p></div><div class="p-stack">${rowsHtml}</div></section>`;
-    function rowHtml(row) {
-      if (row === 'seq') return `<div class="p-pics">${cellHtml({ kind: 'seq', m: seq[0], span: 3, dom: true }, n++)}</div>`;
-      // [a, b, [c, d]]: one row at one height, nothing cropped, each picture as wide as its shape asks;
-      // an inner list is a column of pictures stacked with the same gap as across. The row's height h
-      // solves  sum(widths) + gaps = 100%,  where a stack of k is (h - (k - 1) gaps) wide times its shape
-      if (row.some(Array.isArray)) {
-        const items = row.map((x) => (Array.isArray(x) ? x.map((i) => pool.get(i)) : pool.get(x)));
-        const shape = (x) => (Array.isArray(x) ? 1 / x.reduce((s, m) => s + 1 / ratio(m), 0) : ratio(x));
-        const sum = items.reduce((s, x) => s + shape(x), 0);
-        const inner = items.reduce((s, x) => s + (Array.isArray(x) ? (x.length - 1) * shape(x) : 0), 0);
-        const h = `((100% - ${items.length - 1} * var(--g) + ${inner.toFixed(4)} * var(--g)) / ${sum.toFixed(4)})`;
-        const one = (m) => cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, n++);
-        return `<div class="p-pics justified">${items.map((x) => (Array.isArray(x)
-          ? `<div class="jr-stack" style="width:calc((${h} - ${x.length - 1} * var(--g)) * ${shape(x).toFixed(4)})">${x.map(one).join('')}</div>`
-          : `<div class="jr-item" style="width:calc(${h} * ${shape(x).toFixed(4)})">${one(x)}</div>`)).join('')}</div>`;
+    const capOf = (ms, at) => {
+      const k = ms.findIndex((m) => m !== 'seq' && p.captions?.[m.idx] !== undefined);
+      return k < 0 ? '' : `<p class="p-cap reveal" style="--cc:${at(k)}">${esc(p.captions[ms[k].idx])}</p>`;
+    };
+    const rowOf = (ms) => {
+      if (ms.length === 1) {
+        const m = ms[0] === 'seq' ? seq[0] : ms[0];
+        const wide = ratio(m) >= 1.2;
+        const col = wide ? '1 / -1' : '2 / span 2';
+        const cell = cellHtml({ kind: ms[0] === 'seq' ? 'seq' : 'pic', m, span: 4, dom: true }, n++);
+        return `<div class="pf-row" style="--pc:${col}">${cell}${capOf(ms, () => col)}</div>`;
       }
-      const pics = row.map((i) => pool.get(i));
-      // a row of two: the second takes two columns at its own shape, the first fills that height
-      if (pics.length === 2) return `<div class="p-pics">${cellHtml({ kind: 'pic', m: pics[0], span: 1, fill: true }, n++)}${cellHtml({ kind: 'pic', m: pics[1], span: 2, dom: true }, n++)}</div>`;
-      const rs = pics.map(ratio);
-      // three in a row share one shape: between theirs, or the first one's if a film is framed to it
-      const r = pics.length === 1 ? null : pics.some((m) => m.frame) ? rs[0] : Math.sqrt(Math.min(...rs) * Math.max(...rs));
-      return `<div class="p-pics">${pics.map((m) => cellHtml({ kind: 'pic', m, span: pics.length === 1 ? 3 : 1, r, dom: true }, n++)).join('')}</div>`;
-    }
-  }).join('');
+      const [a, b] = ms;
+      const ra = ratio(a), rb = ratio(b);
+      if (Math.max(ra, rb) / Math.min(ra, rb) <= 1.35) {
+        const r = Math.sqrt(ra * rb);   // one height for both, between their own
+        return `<div class="pf-row pf-pair">${ms.map((m) => cellHtml({ kind: 'pic', m, span: 2, r, dom: true }, n++)).join('')}${capOf(ms, (k) => (k ? '3 / span 2' : '1 / span 2'))}</div>`;
+      }
+      const w = (r) => `calc((100% - var(--pg)) * ${(r / (ra + rb)).toFixed(4)})`;
+      return `<div class="pf-row pf-just">${ms.map((m) => `<div class="jr-item" style="width:${w(ratio(m))}">${cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, n++)}</div>`).join('')}</div>${capOf(ms, () => '1 / -1').replace('p-cap', 'p-cap pf-cap')}`;
+    };
+    const rowsOf = (sec) => sec.flatMap((row) => {
+      if (row === 'seq') return [['seq']];
+      const ms = row.flat().map((i) => pool.get(i)).filter(Boolean);
+      const out = ms.length % 2 ? [[ms.shift()]] : [];
+      while (ms.length) out.push(ms.splice(0, 2));
+      return out;
+    });
+    const words = (s) => (p.blocks?.[s] ? `<div class="pf-words reveal"><p class="p-text">${esc(p.blocks[s])}</p></div>` : '');
+    return `<div class="p-flow">${p.sections.map((sec, s) => {
+      const rows = rowsOf(sec).map(rowOf);
+      return rows.slice(0, 1).join('') + words(s) + rows.slice(1).join('');
+    }).join('')}</div>`;
+  };
   // the next work: GALLERY's six in gallery order; any other work (opened from the home page's
   // toys) in the order of all the works
   const gal = galleryWorks();
@@ -833,7 +836,7 @@ function renderProject(root) {
   const next = seqOf[(seqOf.indexOf(p) + 1) % seqOf.length];
   root.innerHTML = `
     ${heroInRow ? '' : `<div class="g p-hero-row">
-      <figure class="p-hero work-in${hero?.type === 'video' ? ' vid' : p.fit === 'contain' ? ' contain' : ' parallax'}"${hero?.type === 'video' ? ` style="--har:${(hero.w / hero.h).toFixed(4)}"` : ''}><div class="wipe">${hero ? mediaHtml(hero, { hero: true, alt: p.title }) : ''}</div></figure>
+      <figure class="p-hero${hero?.type === 'video' ? ' vid' : p.fit === 'contain' ? ' contain' : ' parallax'}"${hero?.type === 'video' ? ` style="--har:${(hero.w / hero.h).toFixed(4)}"` : ''}><div class="wipe">${hero ? mediaHtml(hero, { hero: true, alt: p.title }) : ''}</div></figure>
     </div>`}
     <div class="g p-head">
       <h1 class="p-title reveal">${esc(p.title)}</h1>
@@ -848,88 +851,14 @@ function renderProject(root) {
   root.querySelectorAll('video').forEach(playWhileVisible);
   root.querySelectorAll('.cell.seq, .cell.swap').forEach((el) => playSequence(el));
   const heroFig = root.querySelector('.p-hero');
-  if (heroFig) fitHero(heroFig, root.querySelector('.p-head'));
+  if (heroFig) fitHero(heroFig);
 }
-/* The work's cover always leaves room for its name on the first screen, at any window size: the
-   height left between the top of the cover and the foot of the name. Picture or film, the cover keeps
-   the full width and gets shorter, filling its frame (a little of its top and foot is cut) */
-function fitHero(fig, head) {
-  const name = head.querySelector('.p-title') || head;
-  const page = fig.closest('.project'), wrap = fig.parentElement;
-  const film = fig.classList.contains('vid');
-  const shape = film ? parseFloat(fig.style.getPropertyValue('--har')) : 1416 / 660;
-  // where the cover goes, measured on its row (so it also works while the cover fills the window): the
-  // full width of the row, as tall as its shape asks but no taller than leaves the name on screen
-  const place = () => {
-    const cs = getComputedStyle(wrap), w = wrap.getBoundingClientRect();
-    const left = w.left + parseFloat(cs.paddingLeft), width = w.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const rising = new DOMMatrixReadOnly(getComputedStyle(head).transform).m42;   // the name may still be rising in
-    // the cover reaches 16px + 36pt further down than before (2026-11-09: first 16px, then 36pt more;
-    // pt = the grid unit, 1/1512 of the window width), so the foot of the name may run off the first screen
-    const more = 16 + 36 * innerWidth / 1512;
-    const below = name.getBoundingClientRect().bottom - rising - w.bottom + 24 - more;
-    const room = Math.max(280, innerHeight - (w.top + scrollY) - below);
-    // a cover not held back by the name takes its own shape plus the same, cut to fill like a fitted one
-    const tall = width / shape + more;
-    // a film is shown whole (2026-11-09): the frame takes its own shape at the full width, nothing cut,
-    // even when that sends the name below the first screen
-    if (film) return { left, top: w.top, width, height: Math.round(width / shape), fitted: false };
-    return { left, top: w.top, width, height: Math.round(Math.min(tall, room)), fitted: true };
-  };
-  const fit = () => {
-    if (fig.classList.contains('is-full')) return;
-    // the cover fills the window edge to edge from its very top (.p-hero-row); the nav pills float on it
-    if (page) page.style.paddingTop = '0px';
-    ['height', 'aspect-ratio'].forEach((k) => fig.style.removeProperty(k));
-    const p = place();
-    fig.classList.toggle('is-fit', p.fitted);
-    if (p.fitted) Object.assign(fig.style, { aspectRatio: 'auto', height: `${p.height}px` });
-  };
-  fit();
-  addEventListener('resize', fit);
-  document.fonts?.ready.then(fit);   // the name's own face is shorter than the stand-in
-  introHero(fig, head, wrap, place, fit);
-}
-/* Opening: the cover fills the window for a moment, then settles into its place while the name and
-   tags rise in under it. The page itself never scrolls; any wheel, touch, key or click skips straight
-   to the end. Not when the page opens part way down (coming back to it) */
-function introHero(fig, head, wrap, place, fit) {
-  if (scrollY > 10) return;
-  const props = ['position', 'left', 'top', 'width', 'height', 'z-index', 'aspect-ratio'];
-  wrap.style.height = `${fig.getBoundingClientRect().height}px`;
-  fig.classList.add('is-in', 'is-full');   // the cover's own wipe-in would fight the opening
-  head.classList.add('is-waiting');
-  Object.assign(fig.style, { position: 'fixed', left: '0px', top: '0px', width: `${innerWidth}px`, height: `${innerHeight}px`, zIndex: 45 });
-  const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
-  let done = false, ended = false;
-  const end = () => {
-    ended = true;
-    props.forEach((k) => fig.style.removeProperty(k));
-    wrap.style.removeProperty('height');
-    fig.classList.remove('is-full', 'is-settling');
-    head.classList.remove('is-waiting');
-    fit();   // back to the fitted size, exactly where the opening ended
-  };
-  const settle = (now) => {
-    if (done) return;
-    done = true;
-    clearTimeout(timer);
-    events.forEach((e) => removeEventListener(e, skip, true));
-    if (now) return end();
-    // where it settles, measured now (the name's face may have arrived since the page opened)
-    const to = place();
-    wrap.style.height = `${to.height}px`;
-    fig.classList.add('is-settling');
-    requestAnimationFrame(() => {
-      if (ended) return;   // a late frame (a hidden tab) must not undo the end
-      Object.assign(fig.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px` });
-      head.classList.remove('is-waiting');
-      setTimeout(end, 850);
-    });
-  };
-  const skip = () => settle(true);
-  events.forEach((e) => addEventListener(e, skip, { capture: true, passive: true }));
-  const timer = setTimeout(() => settle(false), 1100);
+/* The work's cover (Figma "GRID SYSTEM", 2026-11-09): it fills the first screen edge to edge, at once,
+   with no opening and no wipe; the name follows under it. A picture is cut to fill the screen
+   (CSS .p-hero:not(.vid)); a film is shown whole, at the full width in its own shape */
+function fitHero(fig) {
+  const page = fig.closest('.project');
+  if (page) page.style.paddingTop = '0px';   // the cover starts at the very top; the nav pills float on it
 }
 /* The sketch sequences: from the first (the sketch), each picture fades in over the last one (which
    stays underneath meanwhile), while on screen. The first one fades in on a blank cell */

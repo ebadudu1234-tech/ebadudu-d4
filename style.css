@@ -486,17 +486,10 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
    with no parallax zoom */
 .p-hero.vid { aspect-ratio: var(--har); }
 .p-hero.vid .wipe video { object-fit: contain; }
-/* the cover leaves room for the name on the first screen (main.js fitHero): it keeps the full width,
-   its height is set there, and a film then fills the frame too (.is-fit) */
-.p-hero.is-fit .wipe video { object-fit: cover; }
-/* the opening (main.js introHero): the cover fills the window, then settles into its place while the
-   name and tags rise in */
-.p-hero.is-full .wipe > :is(img, video) { object-fit: cover; }
-.p-hero.is-settling { transition: left .8s var(--ease-wipe), top .8s var(--ease-wipe), width .8s var(--ease-wipe), height .8s var(--ease-wipe); }
-.p-head { transition: opacity .6s ease .2s, transform .8s var(--ease-settle) .15s; }
-.p-head.is-waiting { opacity: 0; transform: translateY(24px); transition: none; }   /* hidden at once, risen in when it ends */
-/* the name (36px under the cover), its tags 19px under the name, 54px to the first row */
-.p-head { margin-top: max(20px, calc(36 * var(--u))); }
+/* a picture at the top fills the first screen (Figma "GRID SYSTEM", 2026-11-09), cut to fit; no opening */
+.p-hero:not(.vid) { aspect-ratio: auto; height: 100vh; height: 100svh; }
+/* the name 24pt under the cover, its line and tags under it, 26pt to the first row */
+.p-head { margin-top: max(16px, calc(24 * var(--u))); }
 .p-title {
   grid-column: 1 / 4;
   margin: 0;
@@ -510,7 +503,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 /* under the name, on a line of its own and in ink: what the work is (`lead`, data.js), or its subtitle;
    the disciplines follow under it in grey (2026-11-09) */
 .p-sub { flex-basis: 100%; margin: 0; font-size: 16px; color: var(--ink); }
-.p-body { display: grid; row-gap: var(--row); margin-top: max(32px, calc(54 * var(--u))); }
+.p-body { display: grid; row-gap: var(--row); margin-top: max(20px, calc(26 * var(--u))); }
 /* a row of the grid: every cell starts on a column and spans whole columns (--start, --span);
    empty columns are left as they fall. In a row of pictures, the widest one sets the height
    (.dom keeps its own proportions) and the others fill that height, cropped at the edges */
@@ -547,6 +540,21 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .jr-stack { display: grid; row-gap: var(--g); }
 /* a caption under a big picture (`captions`, data.js), as wide as the picture */
 .p-cap { grid-column: var(--cc, 1 / -1); margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+/* a GALLERY work after Figma "GRID SYSTEM" (2026-11-09): rows of at most two pictures across the four
+   columns, 4px apart (across and down), and the words in a row of their own over columns 1–2: 40pt under the pictures
+   above them, 96pt over the pictures below (main.js sectionsHtml) */
+.p-flow { --pg: 4px; padding-inline: var(--m); }   /* --pg: the gap between pictures, across and down (4px, 2026-11-09) */
+.pf-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--pg); align-items: start; }
+.pf-row > .cell { grid-column: var(--pc, 1 / -1); grid-row: 1; }
+.pf-row.pf-pair > .cell { grid-column: span 2; }
+.pf-row > .cell.span4 { max-height: none; }
+.pf-row > .p-cap { grid-row: 2; }
+.pf-row.pf-just { display: flex; gap: var(--pg); align-items: flex-start; }
+.pf-row + .pf-row { margin-top: var(--pg); }
+.pf-row:has(> .p-cap) + .pf-row, .pf-cap + .pf-row { margin-top: max(24px, calc(32 * var(--u))); }
+.pf-words { width: calc((100% - var(--g)) / 2); margin-top: max(28px, calc(40 * var(--u))); }
+.pf-words .p-text { margin: 0; color: var(--ink); }
+.pf-words + .pf-row { margin-top: max(56px, calc(96 * var(--u))); }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
 .cell.seq .wipe, .cell.swap .wipe { background: #fff; }
 /* the sketch sequences (seq, swap): each picture fades in as a whole over the one before, which stays
@@ -835,6 +843,13 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .jr-item { grid-column: 1 / -1; width: auto !important; }
   .jr-stack { grid-column: 1 / -1; width: auto !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); align-items: center; }
   .p-cap { grid-column: 1 / -1; }
+  /* the GALLERY flow on a phone: one picture under another, each in its own shape; the words full width */
+  .pf-row, .pf-row.pf-pair { grid-template-columns: minmax(0, 1fr); row-gap: var(--pg); }
+  .pf-row > .cell, .pf-row.pf-pair > .cell { grid-column: 1; grid-row: auto; }
+  .pf-row > .p-cap { grid-row: auto; grid-column: 1; }
+  .pf-row.pf-just { flex-direction: column; }
+  .pf-row.pf-just .jr-item { width: 100% !important; }
+  .pf-words { width: auto; }
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
   /* PLAY AREA: the sheet comes up over the lower part of the page; the ball hangs above it */
