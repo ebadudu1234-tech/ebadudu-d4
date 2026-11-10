@@ -862,9 +862,11 @@ function fitHero(fig, head) {
     const cs = getComputedStyle(wrap), w = wrap.getBoundingClientRect();
     const left = w.left + parseFloat(cs.paddingLeft), width = w.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const rising = new DOMMatrixReadOnly(getComputedStyle(head).transform).m42;   // the name may still be rising in
-    const below = name.getBoundingClientRect().bottom - rising - w.bottom + 24;
+    const below = name.getBoundingClientRect().bottom - rising - w.bottom + 8;   // 24px under the name, minus 16 the cover reaches further down (2026-11-09)
     const room = Math.max(280, innerHeight - (w.top + scrollY) - below);
-    return { left, top: w.top, width, height: Math.round(Math.min(width / shape, room)), fitted: width / shape > room };
+    // every cover reaches 16px further down than its own shape (2026-11-09), cut to fill like a fitted one
+    const tall = width / shape + 16;
+    return { left, top: w.top, width, height: Math.round(Math.min(tall, room)), fitted: true };
   };
   const fit = () => {
     if (fig.classList.contains('is-full')) return;
