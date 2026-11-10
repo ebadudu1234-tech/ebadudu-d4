@@ -986,6 +986,15 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 手机：单栏，每张图按自身比例，文字全宽。
 - 六个作品都已渲染检查；Allodox 用 Edge 无头整页截图看过。
 
+### 3DL. Allodox 删掉 GameOverManager 代码截图
+
+需求：「删除这张图」（GameOverManager 的代码截图）。
+
+- 这张图是 `assets/work/allodox/02.png`（media 序号 1）。
+- data.js Allodox 第一段从 `[[7], [1, 2, 3]]` 改成 `[[7], [2, 3]]`。
+- 现在文字下面是剩下两张代码截图（ShutdownTrigger、SceneTeleporter）并排一行。
+- 文件保留，只是不再显示。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
