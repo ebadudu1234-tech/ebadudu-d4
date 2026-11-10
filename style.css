@@ -539,7 +539,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .jr-item, .jr-stack { flex: none; min-width: 0; }
 .jr-stack { display: grid; row-gap: var(--g); }
 /* a caption under a big picture (`captions`, data.js), as wide as the picture */
-.p-cap { grid-column: var(--cc, 1 / -1); margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.p-cap { grid-column: var(--cc, 1 / -1); margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 /* a GALLERY work after Figma "GRID SYSTEM" (2026-11-09): rows of at most two pictures across the four
    columns, 4px apart (across and down), and the words in a row of their own over columns 1–2: 40pt under the pictures
    above them, 96pt over the pictures below (main.js sectionsHtml) */
