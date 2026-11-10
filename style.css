@@ -419,7 +419,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .eyes-mark .cool-fill { fill: var(--bg); }   /* white lenses */
 .eyes-mark .cool-line { fill: none; stroke: var(--bg); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }   /* the bridge and the smile */
 /* the second line: what I am good at, under the headline */
-.headline-sub { grid-column: 1 / 4; grid-row: 2; margin: max(6px, calc(10 * var(--u))) 0 0; font-size: clamp(16px, calc(20 * var(--u)), 20px); line-height: 1.4; color: var(--ink); }
+.headline-sub { grid-column: 1 / 4; grid-row: 2; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, calc(40 * var(--u)), 40px); line-height: 1.2; color: var(--ink); }   /* in the headline's own face and size (2026-11-09) */
 /* the GALLERY / INDEX switch ends on the right margin, level with the foot of the headline */
 .views[hidden] { display: none; }
 .views { grid-column: 4; grid-row: 1 / span 2; justify-self: end; display: flex; gap: 24px; margin-bottom: -8px; }   /* level with the foot of the second line (the buttons carry 8px of padding) */
@@ -435,10 +435,6 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .card:hover .card-media.whole img { transform: none; }   /* `coverWhole`: never zoomed, so the full height shows */
 .card:hover .card-media video { transform: scale(1.035); }
 .card-title { margin: 16px 0 6px; font-size: 18px; }
-/* under the name: what the work is, in ink; then the field and disciplines */
-.card-lead { margin: 0 0 6px; font-size: 14px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
-/* on a WORK card the field and the disciplines are in ink, like the line above them (2026-11-09) */
-.card .tags li { color: var(--ink); }
 .hover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease, transform .9s var(--ease-out); }
 .is-playing > .hover-video { opacity: 1; }
 /* the hover icon (main.js setupTrinkets): the touched work's small object trails the mouse inside
@@ -787,10 +783,9 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
 .parallax :is(.card-media, .wipe) > :is(img, video) { translate: 0 var(--py, 0px); }
 .work-in.is-in .card-media, .work-in.is-in > .wipe { clip-path: inset(0 0 0 0 round var(--photo-radius)); }
 .work-in.is-in :is(.card-media, .wipe) > :is(img, video) { scale: var(--rest, 1); filter: none; }
-.card.work-in :is(.card-title, .card-lead), .card.work-in .tags { opacity: 0; translate: 0 14px; transition: opacity .7s ease, translate .9s var(--ease-settle); transition-delay: calc(var(--d, 0s) + .45s); }
-.card.work-in .card-lead { transition-delay: calc(var(--d, 0s) + .5s); }
+.card.work-in .card-title, .card.work-in .tags { opacity: 0; translate: 0 14px; transition: opacity .7s ease, translate .9s var(--ease-settle); transition-delay: calc(var(--d, 0s) + .45s); }
 .card.work-in .tags { transition-delay: calc(var(--d, 0s) + .55s); }
-.card.work-in.is-in :is(.card-title, .card-lead), .card.work-in.is-in .tags { opacity: 1; translate: none; }
+.card.work-in.is-in .card-title, .card.work-in.is-in .tags { opacity: 1; translate: none; }
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0s); }
 .reveal.is-in { opacity: 1; transform: none; }
 .headline .line > span.reveal { transform: translateY(105%); opacity: 1; }

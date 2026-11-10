@@ -305,7 +305,6 @@ function setupWork() {
     <a class="card work-in" style="--start:${start};--span:${span};--ar:${ar[span].toFixed(4)};--d:${d}s" href="${projectUrl(p, 'gallery')}" data-slug="${p.slug}">
       <div class="card-media${p.coverWhole ? ' whole' : ' parallax'}"><img src="${coverOf(p)}" srcset="${coverSrcset(p)}" sizes="(max-width: 720px) 100vw, ${span * 24}vw" width="${coverItem(p)?.w || 1600}" height="${coverItem(p)?.h || 1000}" alt="" decoding="async"></div>
       <p class="card-title">${esc(p.title)}</p>
-      ${p.lead ? `<p class="card-lead">${esc(p.lead)}</p>` : ''}
       ${tagsHtml(p.tags, p.field)}
     </a>`;
   const list = galleryWorks();
