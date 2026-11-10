@@ -858,9 +858,8 @@ function renderProject(root) {
   // `sections` (the GALLERY works), laid out after Figma "GRID SYSTEM" (2026-11-09): rows of pictures
   // across the four columns, never more than two in a row, and the words in a row of their own over
   // columns 1–2. Each section shows its first row of pictures, then its words, then the rest of its
-  // pictures. A group of pictures from data.js is split into twos (an odd one out goes first, alone).
-  //   alone, landscape: all four columns, in its own shape (a portrait one: the middle two columns,
-  //     in its own shape, so it does not run three screens tall)
+  // pictures, in ones and twos (rowsOf below: only a landscape picture may stand alone).
+  //   alone (landscape only): all four columns, in its own shape
   //   two of a like shape: two columns each, at one height (each cut a little to it)
   //   two of very different shapes: side by side at one height in their own shapes, nothing cut
   // `captions` (data.js, by picture): a line under its row, under the picture it belongs to
@@ -887,13 +886,49 @@ function renderProject(root) {
       const w = (r) => `calc((100% - var(--pg)) * ${(r / (ra + rb)).toFixed(4)})`;
       return `<div class="pf-row pf-just">${ms.map((m) => `<div class="jr-item" style="width:${w(ratio(m))}">${cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, n++)}</div>`).join('')}</div>${capOf(ms, () => '1 / -1').replace('p-cap', 'p-cap pf-cap')}`;
     };
-    const rowsOf = (sec) => sec.flatMap((row) => {
-      if (row === 'seq') return [['seq']];
-      const ms = row.flat().map((i) => pool.get(i)).filter(Boolean);
-      const out = ms.length % 2 ? [[ms.shift()]] : [];
-      while (ms.length) out.push(ms.splice(0, 2));
+    // how a section's pictures fall into rows (2026-11-09): only a landscape picture may stand alone;
+    // a portrait or square one always shares its row. Over each run of pictures (a 'seq' breaks it),
+    // the split into ones and twos that costs least: a pair costs the difference of its shapes, more
+    // if its two came from different groups in data.js or one was meant to stand alone; a landscape
+    // picture alone costs nothing if it was alone in data.js, a little if it leaves its group. A
+    // portrait picture that can find no partner at all is left out (and named in the console)
+    const wide = (m) => ratio(m) >= 1.2;
+    const arrange = (run) => {
+      const n = run.length, best = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(0);
+      best[0] = 0;
+      for (let i = 1; i <= n; i++) {
+        const a = run[i - 1];
+        if (wide(a.m) && best[i - 1] + (a.alone ? 0 : 0.3) < best[i]) { best[i] = best[i - 1] + (a.alone ? 0 : 0.3); from[i] = 1; }
+        if (i < 2) continue;
+        const b = run[i - 2];
+        const c = best[i - 2] + 0.5 * Math.abs(Math.log(ratio(a.m) / ratio(b.m))) + (a.row === b.row ? 0 : 0.4) + (a.alone || b.alone ? 0.3 : 0);
+        if (c < best[i]) { best[i] = c; from[i] = 2; }
+      }
+      if (best[n] === Infinity) {
+        // no way to pair them all: leave out the portrait picture whose absence costs least
+        const tries = run.map((x, k) => (wide(x.m) ? null : { k, rows: arrange(run.filter((_, j) => j !== k)) })).filter((t) => t && t.rows);
+        const pick = tries.sort((s, t) => s.rows.cost - t.rows.cost)[0];
+        if (!pick) return null;
+        console.warn(`${p.slug}: picture ${run[pick.k].m.idx} has no partner for a row, left out`);
+        return pick.rows;
+      }
+      const rows = [];
+      for (let i = n; i > 0; i -= from[i]) rows.unshift(run.slice(i - from[i], i).map((x) => x.m));
+      rows.cost = best[n];
+      return rows;
+    };
+    const rowsOf = (sec) => {
+      const out = [];
+      let run = [];
+      const flush = () => { if (run.length) out.push(...(arrange(run) || [])); run = []; };
+      sec.forEach((row, r) => {
+        if (row === 'seq') { flush(); out.push(['seq']); return; }
+        const ms = row.flat().map((i) => pool.get(i)).filter(Boolean);
+        ms.forEach((m) => run.push({ m, row: r, alone: ms.length === 1 }));
+      });
+      flush();
       return out;
-    });
+    };
     const words = (s) => (p.blocks?.[s] ? `<div class="pf-words reveal"><p class="p-text">${esc(p.blocks[s])}</p></div>` : '');
     return `<div class="p-flow">${p.sections.map((sec, s) => {
       const rows = rowsOf(sec).map(rowOf);
