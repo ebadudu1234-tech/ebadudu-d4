@@ -418,8 +418,8 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .eyes-mark circle { fill: var(--ink); }   /* black and white (2026-11-09): a black ball */
 .eyes-mark .cool-fill { fill: var(--bg); }   /* white lenses */
 .eyes-mark .cool-line { fill: none; stroke: var(--bg); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }   /* the bridge and the smile */
-/* the second line: what I am good at, under the headline in the text face */
-.headline-sub { grid-column: 1 / 4; grid-row: 2; margin: max(6px, calc(10 * var(--u))) 0 0; font-size: clamp(16px, calc(20 * var(--u)), 20px); line-height: 1.4; color: var(--ink); }
+/* the second line: what I am good at, under the headline */
+.headline-sub { grid-column: 1 / 4; grid-row: 2; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, calc(40 * var(--u)), 40px); line-height: 1.2; color: var(--ink); }   /* in the headline's own face and size (2026-11-09) */
 /* the GALLERY / INDEX switch ends on the right margin, level with the foot of the headline */
 .views[hidden] { display: none; }
 .views { grid-column: 4; grid-row: 1 / span 2; justify-self: end; display: flex; gap: 24px; margin-bottom: -8px; }   /* level with the foot of the second line (the buttons carry 8px of padding) */
