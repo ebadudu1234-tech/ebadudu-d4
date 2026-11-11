@@ -42,24 +42,25 @@
    ========================================================= */
 const PROJECTS = [
   {
-    slug: '550-cafe', title: '5:50 Cafe', year: 2026, field: 'CAFÉ', tags: ['BRANDING', 'RETAIL DESIGN', 'PACKAGE DESIGN', 'WEBSITE DESIGN'], cover: 0, color: '#573718', ink: '#f3cb16',
-    subtitle: 'Café Branding, Retail Design, Package Design, Website Design',
-    lead: "5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day.",
+    slug: '550-cafe', title: '5:50 Cafe', year: 2026, field: 'CAFÉ', tags: ['BRANDING', 'RETAIL DESIGN', 'PACKAGE DESIGN'], cover: 0, color: '#573718', ink: '#f3cb16',
+    subtitle: 'Café Branding, Retail Design, Package Design',
+    lead: "5:50 is a brown sugar café for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day.",
     captions: {
       1: "The counter's half circle of flower tiles turns the room into the menu.",
       2: 'A poster on the wall invites people to collect stamps.',
-      8: 'Cups and tableware carry the same flavour patterns as the room.',
-      10: 'The "Collect the Moments" gift box holds a small box for each flavour.',
+      8: 'Cups and tableware carry the same flavor patterns as the room.',
+      10: 'The "Collect the Moments" gift box holds a small box for each flavor.',
     },
-    // the room · apron, pins, bag, then the table · posters, carrier, then the gift box · the three web pages
-    // minor: small things on a plain ground (the laptop pages, the paper bag) never get a row to themselves
-    minor: [11, 12, 13, 15],
-    sections: [[[1], [2]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]], [[11, 12, 13]]],
+    // the room · apron, pins, bag, then the table · posters, carrier, then the gift box (the website pages
+    // were taken out on 2026-11-11, case study review: they did not help the story)
+    // minor: small things on a plain ground (the paper bag) never get a row to themselves
+    minor: [15],
+    sections: [[[1], [2]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]]],
+    // the words (case study review, 2026-11-11): why the café exists, then the one decision behind the
+    // whole look; the logo and palette paragraph went (it described, it did not show a choice)
     blocks: [
-      `Most boba is too sweet, and brown sugar is seen as an ingredient, not a snack. My design makes brown sugar the star: walk in, choose your brown sugar, pair it with a bite and take a seat, in a room where flower tiles and flavour stools become the menu.`,
-      `The whole system comes from eight flavours: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavour became a small flower-like icon with its own shape and color, and the icons repeat into pattern tiles. Staff wear green patterned aprons with enamel pins of the flavour icons, and the takeaway bag is closed with a flavour sticker. The cups have their own patterns too, so warm, balanced milk tea and small bites come to the table in the same language as the room.`,
-      `The logo is simple: a soft yellow circle with one small dark dot, and the name 5:50 in a curvy display type. The palette has six names: Still, Caramel, Fuji Apples, Freshness, Sun Light and Warm Light. A poster on the wall invites people to collect stamps, and the "GO NUTS! AT 5:50 CAFE" posters take the tiles out to the street. The "Collect the Moments" gift box has small flavour boxes inside.`,
-      `The website gives each flavour its own page, with its icon, its pattern and one line. Cashew: "Toasted caramel sweetness, not loud sugar." The big 5:50 CAFE letters and the tiles from the storefront open the site, so it feels like the same place.`,
+      `Brown sugar nuts are a snack from my hometown, but few people know them. I kept asking how a small local snack like this could reach the world, so I designed a café to promote brown sugar culture. Most boba is too sweet, and brown sugar is usually just an ingredient. Here it is the star: walk in, choose your brown sugar, pair it with a bite and take a seat.`,
+      `The patterns come from Chinese window paper-cuts. I wanted to use them without the look of traditional Chinese decoration, so I turned the cut-out flowers into the café's eight flavors: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavor is a small flower with its own shape and color, and the flowers repeat into tiles on the walls, the stools, the aprons, the cups and the bag.`,
     ],
     text: [
       `Most boba and desserts are too sweet. Online, many people call traditional boba "cloyingly sweet" or even "gross." At the same time, brown sugar is usually seen as an ingredient, not a snack. I wanted to change that. 5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day. It offers warm, balanced milk tea and small bites, not loud, over-sweet boba. The visit is simple: walk in, choose your brown sugar, pair it with a bite and take a seat.`,
@@ -285,14 +286,17 @@ const PROJECTS = [
     // Begin screen, 2.5 s, MY WORK/Allodox/主界面站立视频.mp4)
     // · the Begin screen on a desk (the first picture), then the code (three Unity scripts) ·
     // the Unity scenes · the game: two players at their screens, each over three screens from it ·
-    // the book and the merch last: the trifold big; the books in hand beside the open book with stickers;
-    // the game card and the cartridge stacked in a column at the end of that row (21, 22)
-    sections: [[[7], [2, 3]], [[4, 5, 6]], [[8], [9, 10, 11], [12], [13, 14, 15]], [[16], [18, 19, [21, 22]]]],
+    // the book last: the trifold big, then the books in hand beside the open book with stickers. The game
+    // card and the cartridge (21, 22) were taken out on 2026-11-11 (case study review: merch that only
+    // proved it was made; the card still had Illustrator handles on it)
+    // order (case study review, 2026-11-11): the Begin screen and why the game exists; the code and how
+    // I worked with the coder; the game and why the hero became a robot; the book
+    sections: [[[7]], [[2, 3], [4, 5, 6]], [[8], [9, 10, 11], [12], [13, 14, 15]], [[16], [18, 19]]],
     blocks: [
-      `With so much information and so many options, choosing can feel stressful and scary, and people without decision-making paralysis find it hard to understand those who have it. Many even mistake it for depression. My game lets you live as someone who struggles to choose, to show that making choices is not so hard.`,
-      `Allodox is an interactive pixel game that lets you live as someone who struggles to choose. Based on my own dilemmas and my internship in game design, I designed the levels, scenes and missions.`,
-      `The main character has a monitor for a head, with a blue screen face, and wears a suit and a red tie. The world is a dark blue night city with rooms and streets, and small choices keep popping up as dialog boxes.`,
-      `I also designed the logo, the Begin, Exit and Game Over screens, a character sprite sheet and a book that explains the research. The goal is to help people see that making choices is not so hard.`,
+      `With so much information and so many options, choosing can feel stressful and scary. My game lets you live as someone who struggles to choose, to show that making choices is not so hard.`,
+      `The idea comes from my own life: I often get stuck on choices that don't really matter, so I turned that state into a game. Allodox is a real, playable game, and I made almost all of its art myself, without AI. A classmate wrote the code while I kept the ideas. AI could not help much back then, so I had to tell him exactly which function I needed and where. For each feature I wrote a short requirement note and drew diagrams and prototypes, so someone outside design could see what I meant. That was new for me: learning how to ask for what I need, and how to work with people from other fields.`,
+      `At first I only thought of the hero as a person. But the more I learned about people who struggle to choose, the more they seemed like a precise machine where every part works together: the more work comes in, the slower the whole system runs. So the hero became a robot, with a monitor for a head and a blue screen for a face, lost in a dark blue city where small choices keep popping up.`,
+      `Outside the game, I put the research into a book.`,
     ],
     text: [
       `My inspiration comes from daily life. Today we have so much information and so many options, and choosing can feel stressful and scary. But people who don't have decision-making paralysis find it hard to understand people who do. Many people even mistake it for depression and don't pay attention to it.`,
