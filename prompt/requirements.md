@@ -1345,3 +1345,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `3aa80df` | 首页小表情放大 10% |
 | `ad2c8ec` | 竖图 / 方图不再单独居中一行，自动两张一行 |
 | `3d7be47` | 不重要的小物件不单独占一整行（minor 名单） |
+| `dadd02a` | Allodox、5:50 Cafe 按 case study 反思重写（删卡带、删网站） |
