@@ -610,6 +610,7 @@ const sheet = document.getElementById('sheet'), sheetGrid = document.getElementB
 const ballName = document.getElementById('ball-name');
 const lb = document.getElementById('lightbox'), lbMedia = document.getElementById('lb-media');
 const lbName = document.getElementById('lb-name'), lbBack = document.getElementById('lb-back');
+const lbCap = document.getElementById('lb-cap');
 const show = { on: false, k: 0, pan: 0, lb: 0, holder: new THREE.Group(), from: new THREE.Vector3(), to: new THREE.Vector3(), r: 150, cx: 0, cy: 0 };
 // the work's material on the ball: a skin just over its surface, printed straight on from the front; the
 // sunglasses and the smile stand proud of it, so only the ball's material changes
@@ -680,7 +681,7 @@ const shuffled = (list) => {
 const sheetItems = shuffled(Object.entries(SHEET).flatMap(([slug, picks]) => {
   const p = PROJECTS.find((x) => x.slug === slug);
   // thumb: the small copy the sheet shows (tools/sheet-thumbs.ps1); src: the picture itself, for the lightbox
-  return picks.map((i) => ({ slug, year: p.year, title: p.title, m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src, thumb: `assets/sheet/${slug}-${i}.jpg`, ball: BALLS[slug] }));
+  return picks.map((i) => ({ slug, year: p.year, title: p.title, cap: p.captions?.[i] || '', m: MEDIA[slug][i], src: MEDIA[slug][i].poster || MEDIA[slug][i].src, thumb: `assets/sheet/${slug}-${i}.jpg`, ball: BALLS[slug] }));
 }));
 // the sheet never ends: near its bottom the same pictures come again. Each goes to the shortest
 // column, so what is already there never moves. Newer works are likelier to come first (a weighted
@@ -731,17 +732,28 @@ sheetGrid.addEventListener('pointerover', (e) => { const it = itemOf(e); if (it)
 sheetGrid.addEventListener('focusin', (e) => { const it = itemOf(e); if (it) showPicture(it); });
 let lbFrom = null, lbItem = null;
 const lbRect = { x: 0, y: 0, w: 0, h: 0 };
-// the picture at its own shape, as big as fits under the name; the ball sits on its top left corner,
-// the cross in its top right corner, the name on a tag running out from under the ball
+// the picture at its own shape, as big as fits under the name and over its caption; the ball sits on
+// its top left corner, the cross in its top right corner, the name on a tag running out from under the
+// ball, the caption on a white tag 8px under the picture (2026-11-11)
 function layoutLightbox() {
-  const W = innerWidth, H = innerHeight, side = W < 720 ? 16 : 40, top = 76, bottom = 28;
-  const a = lbItem.m.w / lbItem.m.h, w = Math.min(W - 2 * side, (H - top - bottom) * a), h = w / a;
+  const W = innerWidth, H = innerHeight, side = W < 720 ? 16 : 40, top = 76;
+  const a = lbItem.m.w / lbItem.m.h;
+  const fit = (bottom) => Math.min(W - 2 * side, (H - top - bottom) * a);
+  // the room the caption needs: measured as wide as the picture will be (it wraps at the picture's width)
+  let w = fit(28), capBlock = 0;
+  if (lbItem.cap) {
+    lbCap.style.maxWidth = `${Math.max(w, 320)}px`;
+    capBlock = lbCap.offsetHeight + 8;
+    w = fit(28 + capBlock);
+  }
+  const h = w / a, bottom = 28 + capBlock;
   Object.assign(lbRect, { x: (W - w) / 2, y: top + (H - top - bottom - h) / 2, w, h });
   Object.assign(lbMedia.style, { left: `${lbRect.x}px`, top: `${lbRect.y}px`, width: `${w}px`, height: `${h}px` });
   // the cross matches the name's tag: same height, same line, both flush with the picture's top edge
   Object.assign(lbBack.style, { left: `${lbRect.x + w - 34}px`, top: `${lbRect.y}px` });
   // the name's white tag starts under the ball (which is drawn above the lightbox) and runs out from it
   Object.assign(lbName.style, { left: `${lbRect.x + 12}px`, top: `${lbRect.y}px`, maxWidth: `${w - 80}px` });
+  Object.assign(lbCap.style, { left: `${lbRect.x}px`, top: `${lbRect.y + h + 8}px`, maxWidth: `${Math.max(w, 320)}px` });
 }
 addEventListener('resize', () => { if (lbItem && !lb.hidden) layoutLightbox(); });
 sheetGrid.addEventListener('click', (e) => {
@@ -753,9 +765,11 @@ sheetGrid.addEventListener('click', (e) => {
     ? `<video src="${it.m.src}" poster="${it.src}" autoplay muted loop playsinline></video>`
     : `<img src="${it.m.src}" alt="${it.title.replace(/"/g, '&quot;')}">`;
   lbName.textContent = it.title;
+  lbCap.textContent = it.cap;
+  lbCap.hidden = !it.cap;
   lbItem = it;
+  lb.hidden = false;   // shown (still clear) before the layout, so the caption can be measured
   layoutLightbox();
-  lb.hidden = false;
   document.body.classList.add('is-lightbox');
   requestAnimationFrame(() => { lb.classList.add('is-on'); lbBack.focus(); });
   ballTo(1);

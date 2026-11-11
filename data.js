@@ -98,6 +98,13 @@ const PROJECTS = [
   {
     slug: 'under-the-cyber-skin', title: 'Modern Myths: Under the Cyber Skin', year: 2026, tags: ['EDITORIAL', 'EXHIBITION'], cover: 0, color: '#061419', ink: '#f87a47',
     subtitle: 'Editorial design, exhibition',
+    captions: {
+      1: `The title wall wraps "under the Cyber skin" around a sculpture.`,
+      4: `A white gallery for the paintings and a sculpture.`,
+      3: `A dark room with large projection screens.`,
+      5: `A poster cube takes the show out to the street.`,
+      0: `The cover: "MODERN MYTHS" in tall pink letters, cut and stretched.`,
+    },
     text: [
       `A magazine about how artists today build new myths from bodies, technology and history. It has parts like "Art and Myth" and "Myth and Art," with essays, interviews and artist sections, including Qiu Anxiong and Matthew Barney.`,
       `On the cover, "MODERN MYTHS" is set in tall pink letters that are cut and stretched, with "Under the Cyber Skin" in a small black italic next to it. Inside, the long text is in a classic serif, and big artwork images break the grid. Some spreads run images edge to edge, and some cut figures out like silhouettes.`,
@@ -135,6 +142,13 @@ const PROJECTS = [
   {
     slug: 'sonar', title: 'Sónar', year: 2026, tags: ['EVENT', 'MOTION', 'MERCH'], cover: 0, hoverVideo: 4, color: '#260546', ink: '#a7b948',
     subtitle: 'Event identity, motion, merch',
+    captions: {
+      0: `The glowing symbol on the main stage LED wall, behind the artists.`,
+      2: `The posters in three colorways, with the lineup in big bold type.`,
+      1: `A white version of the symbol, mapped with lasers over the crowd.`,
+      4: `On stage, the symbol changes color with the night.`,
+      6: `A black bucket hat with enamel pins of the symbol.`,
+    },
     text: [
       `A visual identity for Sónar, the electronic music festival. The center of it is a glowing radial symbol with soft, wavy petals. It works in different colors: blue and white, purple, and gold, so it can change with the stage and the night.`,
       `The "sónar" wordmark uses sharp, custom letters. The posters come in three colorways, purple, blue and gold, with the lineup set in big bold type (Bicep (Live), Richie Hawtin, Boys Noize, Dax J, Icemorph and more) and genre tags like Electronic, Breakbeat, House and Techno.`,
@@ -144,6 +158,13 @@ const PROJECTS = [
   {
     slug: 'toyukukoku', title: 'Under the Mask', year: 2026, tags: ['EDITORIAL'], cover: 2, hero: 2, fit: 'contain', color: '#d9d8d8', ink: '#191919',
     subtitle: 'Editorial design',
+    captions: {
+      2: `The opening spread: "GO! レッツゴー" in bold italic type over the hero on his bike.`,
+      11: `The last spread, on "Shin Kamen Rider: Prologue."`,
+      6: `Pull quotes tell the story behind the scenes, beside 仮面 (mask) set vertically.`,
+      7: `The suit taken apart piece by piece, like a diagram.`,
+      9: `A spread on how the camera shaped the hero, under a jagged 仮面ライダー title.`,
+    },
     text: [
       `A magazine about the visual identity of Kamen Rider. The main idea: the hero was shaped by cinematography. Low-angle framing, practical action and simple effects made the spectacle, and the suit became not only a costume but a visual structure of silhouette, motion and camera.`,
       `The whole magazine is black and white, like old film stills. Headlines are in a bold italic techno font in all caps, and big Japanese words run vertically, like 仮面 (mask) and サイクロン号 (the Cyclone bike). Jagged starburst shapes break into the pages like explosions, and early mask sketches sit next to the text. The pull quotes tell the behind-the-scenes story: "Actors performed amid real gunpowder explosions and motorcycle stunts." "Monsters were built from buttons, powder, oil, and handmade mechanisms." It ends with "Shin Kamen Rider: Prologue" and how filming changed from celluloid to digital.`,
@@ -152,6 +173,9 @@ const PROJECTS = [
   {
     slug: 'lotus', title: 'Lotus Cigarette', year: 2026, tags: ['3D', 'MOTION'], cover: 0, start: 6.5, color: '#ca87a8', ink: '#2e4804',
     subtitle: '3D motion graphics',
+    captions: {
+      0: `The cigarette is built from tobacco, paper and a filter, then a lotus grows from it.`,
+    },
     text: [
       `My project is a creative commercial for Lotus cigarettes, a popular Chinese brand that shares its name with the lotus flower. The animation starts by showing the cigarette being built from tobacco, paper and a filter in a technological way. After it is lit, a lotus grows from the cigarette and turns the scene into a lotus pond, where the pack is finally revealed. By putting an industrial object together with a natural and meaningful symbol, I want to give the brand a more elegant and unexpected image.`,
       `My moodboard words were purity, growth, transformation, vitality, ripple and ethereal. The palette is pink, coral, two greens, soft yellow and teal. I sketched the storyboard by hand, built and lit the scenes in Cinema 4D with Redshift, made the water light in After Effects, and made the petal textures with an AI-assisted UV workflow.`,
@@ -160,6 +184,9 @@ const PROJECTS = [
   {
     slug: 'ocupus', title: 'Artificial Octopus', year: 2026, tags: ['3D', 'MOTION'], cover: 0, start: 5.6, color: '#050869', ink: '#ba7699',
     subtitle: '3D motion title sequence',
+    captions: {
+      0: `The camera slides along the tentacle's glass-like rings.`,
+    },
     text: [
       `A short 3D title sequence about an octopus that is made, not born. The tentacle is built like a machine: white mechanical segments, with clear blue-violet rings stacked along it like suckers and soft pink parts inside. The camera starts very close and slides along the rings, then pulls back so you see the whole tentacle curl into a spiral above a white mechanical base. The colors are violet, blue and pink on a dark background, and the rings look like glass with light passing through them.`,
     ],
@@ -167,6 +194,13 @@ const PROJECTS = [
   {
     slug: 'leviairab', title: 'Leviathan Absinthe', year: 2026, tags: ['PACKAGING', 'BRAND'], cover: 0, hoverVideo: 1, color: '#251b16', ink: '#d9b9a4',
     subtitle: 'Packaging, brand',
+    captions: {
+      0: `By the pool: a green bottle standing, a clear one lying down.`,
+      2: `Two versions: green absinthe and a clear bottle.`,
+      4: `The black hoodie with the octopus on the back.`,
+      1: `On the beach at dusk, like a sample washed up from a dream.`,
+      3: `The label: a gold octopus inside a sharp, star-like frame, with a shipwreck below.`,
+    },
     text: [
       `Dream Recovery Department is a fictional organization. It collects and keeps the dreams people forget after they wake up. Each bottle is a recovered dream sample: when you open it, you open a sealed memory and step for a moment into a strange world between reality and the subconscious.`,
       `The idea mixes two things. Cthulhu, from H. P. Lovecraft, is about the fear of the unknown, in a world that feels dreamlike and unstable. Absinthe, once called "The Green Fairy," was linked to artists, hallucinations and madness. So the first product is Leviathan, an absinthe supérieure with grand wormwood, green anise and fennel, 68% alc./vol., 700 ml. It is for urban creatives and dreamcore and Cthulhu fans, and my keywords were mysterious, refined, ethereal, ceremonial and surreal.`,
@@ -218,6 +252,13 @@ const PROJECTS = [
   {
     slug: 'after-dada', title: 'The Eye That Dreams', year: 2025, field: 'ART HISTORY', tags: ['ZINE DESIGN'], cover: 0, color: '#0a3648', ink: '#fbfdc7',
     subtitle: 'Art History Zine Design',
+    captions: {
+      0: `The cover: a man in a bowler hat with his face hidden, cut and collaged.`,
+      2: `An eye full of sky, beside a line about painting what cannot be photographed.`,
+      7: `Two bowler-hat figures, one cut out and filled with sky.`,
+      9: `Cut-out objects float beside the paintings, so one image leads into the next.`,
+      14: `The timeline in six big numbers, from the 1910s to today.`,
+    },
     // overview · cut-outs and the bowler hat · Breton and the painters · the ballet and the timeline
     sections: [[[1], [2], [3, 4, 5]], [[6], [7], [8, 9, 11]], [[10], [12]], [[13], [14]]],
     blocks: [
@@ -257,6 +298,13 @@ const PROJECTS = [
   {
     slug: 'game-zine', title: 'Low Battery, No Childhood', year: 2025, tags: ['EDITORIAL', 'ZINE'], cover: 0, color: '#dadad9', ink: '#ca2785',
     subtitle: 'Editorial design, zine',
+    captions: {
+      0: `The Old Snake Game spread, open in the leaves.`,
+      3: `Old Snake Game on a Nokia phone, the snake running across the spread.`,
+      1: `The cover: a kid in sunglasses sitting inside an old beige computer.`,
+      5: `"Crazy Flasher," with pink handwritten notes talking back to the page.`,
+      6: `"Crazy Arcade" and its water balloons fill a whole spread.`,
+    },
     text: [
       `A zine about the games of my childhood in the 2000s. The cover shows a kid in sunglasses sitting inside an old beige computer, with the title "Low Battery, No Childhood."`,
       `Each spread is one memory: the Old Snake Game on a Nokia phone, playing "Dad n' Me" at school, "Crazy Flasher," "Crazy Arcade" with its water balloons, and a page of flash games like Gold Miner, Forest Temple, Stick War, Happy Wheels and Plants vs. Zombies. Headlines are in a pixel font, the body text is in a monospace font like an old screen, and pink handwritten notes talk back to the page: "Nahhh these gives me so much nostalgia." "Flash games are crazy." Small pink pixel squares, Pac-Man ghosts and tiny game characters sit in the corners.`,
@@ -265,6 +313,12 @@ const PROJECTS = [
   {
     slug: 'modular-typefaces', title: 'Modular Typefaces', year: 2025, tags: ['TYPOGRAPHY', 'POSTER', 'INFORMATION'], cover: 0, fit: 'contain', color: '#575758', ink: '#f9f9f9',
     subtitle: 'Typography, poster, information design',
+    captions: {
+      0: `Grey bevels around collaged space photos.`,
+      1: `White stripes over a halftone portrait.`,
+      2: `A noisy white texture above a grid of small images.`,
+      3: `Soft 3D gradients over a wall of magazine clippings.`,
+    },
     // written from the brief given in chat (MY WORK/modular typefaces poster/discription.txt is still empty)
     text: [
       `I turned my class notes into a classification system: four posters, each carrying the basic information from the notes.`,
@@ -306,6 +360,13 @@ const PROJECTS = [
   {
     slug: 'ungreen-shop', title: 'Ungreen Shop (UGS)', year: 2024, tags: ['BRAND', 'MOTION', 'PACKAGING'], cover: 0, color: '#d11af8', ink: '#cde9d2',
     subtitle: 'Branding, motion graphics, packaging',
+    captions: {
+      0: `Bubble letters, built from the dotted circle additives show under a microscope.`,
+      4: `Logo, posters and packages: "UNGREEN SHOP" shrinks into the UGS capsule.`,
+      5: `Game-like motion pieces: a water game, a vending machine and a handheld console.`,
+      3: `The full alphabet and numbers, with each additive's amount set big.`,
+      6: `The packages on the shelf, each showing its additive and amount.`,
+    },
     text: [
       `Many people get scared when they hear the word "additives." During my research, I found that most people who oppose additives don't know much about them, and packaging is full of boring words and numbers that are hard to understand. Ungreen Shop does not pretend to be additive-free. It shows the additives on purpose, with the real amount, in a fun way. The slogan: don't promote "0," promote the moderate addition of food additives. It is for young people in their 10s to 30s.`,
       `The font is the core of the brand. Under a microscope, many additives, like phosphoric acid, potassium benzoate, citric acid, sodium bicarbonate and aspartame, show circle structures with small dots. I took the circle and built a whole bubbly alphabet and set of numbers from it. The logo went from "UNGREEN SHOP" to a short "UGS" pill.`,
@@ -315,6 +376,13 @@ const PROJECTS = [
   {
     slug: 'yiwugo', title: 'Yiwugo', year: 2024, tags: ['BRAND', 'WAYFINDING', 'WEB'], cover: 0, color: '#fbd74e', ink: '#261907',
     subtitle: 'Branding, wayfinding system, front-end design',
+    captions: {
+      0: `The bee carries boxes across the market, past little yellow buses.`,
+      5: `The bee on posters, a tote bag and shopfronts around the market.`,
+      4: `Icons for each kind of goods, the map and the "Yiwu Calendar" poster.`,
+      1: `Research: the market's history from 1980 to 2002, its map and its users.`,
+      3: `The bee in a three-view, and the app for finding shops and logistics.`,
+    },
     text: [
       `Yiwu Small Commodities Market is famous all over the world, but it is hard to find your way there. The planning is chaotic and there is no clear brand. People here also do business in groups, together. So I chose the bee as the IP character, because bees are social and hard-working.`,
       `The bee wears a yellow and black striped top, black pants and big sneakers. It carries boxes, pushes carts and runs between stalls. I drew it in a three-view and in many poses. The "YIWUGO" logo is hand-drawn in thick black letters, and the colors are yellow, lime green and pink. Little yellow buses and cars run across the pages like a delivery line.`,
@@ -324,6 +392,13 @@ const PROJECTS = [
   {
     slug: 'nuclear-tide', title: 'Nuclear Tide Evolutionaries', year: 2024, tags: ['INTERACTIVE', 'DEVICE'], cover: 0, color: '#140c07', ink: '#03fdc2',
     subtitle: 'Interactive device design',
+    captions: {
+      0: `A clear plastic creature spreads over a hospital bed, kept alive by tubes of green water.`,
+      4: `Research on sea life like the firefly squid and the horseshoe crab.`,
+      2: `Sketches and materials: resin bones, a plastic body, PVC tubes and glowing water.`,
+      3: `Plans, renders and building it by hand.`,
+      1: `Up close, the steel machine feeds the creature like a ventilator.`,
+    },
     text: [
       `The inspiration comes from Japan's release of nuclear wastewater. As of November 4, 2024, the 10th discharge from the Fukushima plant had finished, with a total of 78,300 tons. I believe life is resilient and can evolve to fit its environment, but in bad conditions it may mutate in more and more abnormal ways. I don't want this to become normal. So I imagined it now, as a warning.`,
       `The installation is a hospital bed with a creature made of clear plastic spread over it like tentacles. Next to the bed stands a steel machine with jars of glowing green water, and tubes carry the water to the creature like a ventilator. To me, forcing sea life to breathe nuclear wastewater is like being kept on a ventilator by your family when you are dying. The bones are photosensitive resin, the body is plastic, the tubes are PVC, the water is fluorochrome, the pitcher is PMMA, the filter is glass, and the bed and base are stainless steel. I started from research on marine life like the firefly squid and the horseshoe crab, then sketched, drew the plans, rendered it and built it by hand.`,
@@ -332,6 +407,13 @@ const PROJECTS = [
   {
     slug: 'old-street', title: 'Old Walls, New Life: Chayang Old Street Renewal', year: 2023, tags: ['STREETSCAPE', 'ENVIRONMENTAL'], cover: 0, big: [1], pairs: [[2, 3]], color: '#e19c4b', ink: '#381a05',
     subtitle: 'Streetscape renewal, environmental design',
+    captions: {
+      0: `A lane off the old street, with red lanterns and an arched doorway.`,
+      5: `The timber buildings get wooden shopfronts again.`,
+      2: `The street front keeps its old scale, and the cables go underground.`,
+      4: `An entrance with grass and a place to sit, which the street never had.`,
+      6: `Brick-concrete walls covered in small grey bricks.`,
+    },
     text: [
       `Chayang Old Street is in Yangtou, Fu'an, in Fujian. In the Ming and Qing dynasties, Yangtou was an important trading place on the inland rivers of eastern Fujian, and today it is a Fujian provincial historic and cultural district. The street is about 260 meters long and only about 4 meters wide. It still keeps an old dock and houses from the Ming, Qing and Republic periods, and together with six small lanes it forms a "one street, six lanes" layout.`,
       `But today the street feels tired. The facades are all different styles and don't match the old character anymore. Walls are bare and worn, roofs have illegal add-ons, and air conditioners, cables and shop signs hang everywhere. The street is narrow, people and cars share it, and there is nowhere to sit and rest. Most shops are the same kind, so the street has little life.`,
@@ -341,6 +423,13 @@ const PROJECTS = [
   {
     slug: 'restaurant', title: 'Modern Rhythm, Day and Night Change: Restaurant Design', year: 2023, tags: ['INTERIOR'], cover: 0, big: [1], pairs: [[2, 3]], color: '#161a0c', ink: '#f79725',
     subtitle: 'Interior design, team project | My role: CAD floor plans and colored floor plans',
+    captions: {
+      0: `An orange ribbon wraps around a column and becomes the bar counter.`,
+      5: `The ribbon runs through the room like the Min River.`,
+      4: `The bar, where the ribbon meets wood, cement and stainless steel.`,
+      2: `The entrance, with the "Hi~ Welcome Happy" glass wall.`,
+      3: `Outside: a stone path, grass and round seats under a big umbrella.`,
+    },
     text: [
       `A restaurant design for Wanda Jin Street in Sanming, Fujian. Our customers are people aged 20 to 40, mostly born in the 90s, who want a good place to rest and have fun after work.`,
       `The starting point is the Min River. A soft, curved path runs through the middle of the restaurant like the river. It guides people in and splits the space into two parts. The plan has an outdoor area with a stone path, grass and a round seating area under a big umbrella, an entrance with a "Hi~ Welcome Happy" glass wall, an indoor dining area, a bar and restrooms. The highlight is a long orange ribbon installation that wraps around a column and becomes the bar counter. The materials are wood, cement, marble and stainless steel.`,

@@ -718,6 +718,11 @@ body.is-over-machine { cursor: pointer; }
 .lb-back { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
 .lb-name { position: absolute; height: 34px; margin: 0; padding: 0 14px 0 36px; background: #fff; border-radius: 4px; font-family: Sticky, 'Comic Sans MS', cursive; font-size: 20px; line-height: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; clip-path: inset(0 100% 0 0); transition: clip-path .25s ease; }
 .lightbox.is-on .lb-name { clip-path: inset(0 0 0 0); transition: clip-path .5s var(--ease-out) .42s; }
+/* what the picture shows (captions, data.js), as on a work's page: 16px grey, here on a white tag under the
+   picture so it reads over the blurred sheet (2026-11-11) */
+.lb-cap { position: absolute; margin: 0; padding: 6px 12px; background: #fff; border-radius: 4px; font-size: 16px; line-height: 1.45; color: var(--muted); text-wrap: pretty; opacity: 0; transition: opacity .4s ease .3s; }
+.lb-cap[hidden] { display: none; }
+.lightbox.is-on .lb-cap { opacity: 1; }
 .is-lightbox .ball-name { opacity: 0; }
 /* the ball's own canvas, above everything but the lid */
 .ball-layer { position: fixed; inset: 0; z-index: 85; display: none; pointer-events: none; }
