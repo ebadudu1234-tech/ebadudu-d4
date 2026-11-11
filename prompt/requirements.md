@@ -1184,6 +1184,28 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 5:50 的 Q3（项目在哪里转变）还空着。
 - 其余建议见审阅文件里的 [your call]。
 
+### 3EC. 按审阅修改全站文案（第二轮）
+
+需求：「修改」（按 `MY WORK/case study review.md` 的建议改，中英文同步）。
+
+- **导语不再全是「X is a…」**
+  - 保留原样：Allodox、Switchback。
+  - 改写：5:50、Daily Sprout、Code For Fun、DADA。
+- **删掉段落和图注之间的重复句子**
+  - Switchback：第 2 段、图注 9、第 3 段开头重复的导语。
+  - Daily Sprout：第 3、4 段。
+  - Code For Fun：第 1、2、4、5 段。
+  - DADA：第 3 段只留杜尚一句。
+- **Code For Fun 去掉空话**
+  - 删掉交付物清单。
+  - 图注 0、1 不再说「wears the brand」「become space」。
+  - 第 1 段说清「既好玩又认真」：圆环像玩具，每个都代表孩子编程时大脑在做的一件事。
+- **一致性**
+  - forty → 40。
+  - Allodox 图注 16 用「the struggle to choose」。
+  - About 的弯撇号改成直撇号。
+- 需要你回答的 10 个问题，写在审阅文件末尾。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
