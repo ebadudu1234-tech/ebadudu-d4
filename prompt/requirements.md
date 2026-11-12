@@ -1395,3 +1395,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `dadd02a` | Allodox、5:50 Cafe 按 case study 反思重写（删卡带、删网站） |
 | `56043f7` | 按审阅修改全站文案：导语多样化、删重复句、删空话、统一拼写 |
 | `7fff0b1` | Play Area 每张图都有 caption（61 张，中英文） |
+| `8caad05` | 5:50 Cafe 店内图换成俯视图，caption 同步 |
