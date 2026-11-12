@@ -1223,6 +1223,14 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 1512×860 中英文：caption 都在图下、不出屏，没有报错。
 - 61 张中英文都有 caption，没有缺。
 
+### 3EE. 5:50 Cafe 店内图换成俯视图
+
+需求：（两张截图）「用图1帮我替换图2」。
+
+- 图 2 是 `assets/work/550-cafe/03.jpg`（media 序号 2，「COLLECT THE STEAMP」海报那张店内图）。
+- 换成图 1 的俯视图：1376×768，和原图同尺寸，ffmpeg -q:v 2，media.js 不用改。MY WORK/5：50 里没找到原图，用的是你贴的图。
+- 这张图的 caption 原来讲集章海报，新图里没有那张海报了，改成「From above, every stool top shows one flavor.」（中文：「从上往下看，每张凳面都是一种风味。」）。这句来自原文「每张凳子的凳面都是一种风味」。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

@@ -47,20 +47,22 @@ const PROJECTS = [
     lead: "A brown sugar café that takes a snack from my hometown to the world.",
     captions: {
       1: "The counter's half circle of flower tiles turns the room into the menu.",
-      2: 'A poster on the wall invites people to collect stamps.',
+      2: 'From above, every stool top shows one flavor.',
+      14: 'Eight flavors, eight flowers.',
       8: 'Cups and tableware carry the same flavor patterns as the room.',
-      10: 'The "Collect the Moments" gift box holds a small box for each flavor.',
+      5: '"GO NUTS! AT 5:50 CAFE" takes the tiles out to the street.',
+      10: 'The "Collect the Moments" gift box: turn the disc to the time of day to find its flavor.',
     },
-    // the room · apron, pins, bag, then the table · posters, carrier, then the gift box (the website pages
-    // were taken out on 2026-11-11, case study review: they did not help the story)
-    // minor: small things on a plain ground (the paper bag) never get a row to themselves
-    minor: [15],
-    sections: [[[1], [2]], [[6, 14, 15], [7, 8]], [[4, 5, 9], [10]]],
+    // story (case study review 2, 2026-11-11): why a café and the name · the paper-cut flowers in use,
+    // out to the street · ends on the gift box, which brings the name's idea (time) back.
+    // Left off: the menu tray, the paper bag, the second GO NUTS poster (and the website pages, earlier)
+    sections: [[[1], [2]], [[14, 6], [8], [9, 5]], [[10]]],
     // the words (case study review, 2026-11-11): why the café exists, then the one decision behind the
     // whole look; the logo and palette paragraph went (it described, it did not show a choice)
     blocks: [
-      `Brown sugar nuts are a snack from my hometown, but few people know them. I kept asking how a small local snack like this could reach the world, so I designed a café to promote brown sugar culture. Most boba is too sweet, and brown sugar is usually just an ingredient. Here it is the star: walk in, choose your brown sugar, pair it with a bite and take a seat.`,
-      `The patterns come from Chinese window paper-cuts. I wanted to use them without the look of traditional Chinese decoration, so I turned the cut-out flowers into the café's eight flavors: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. Each flavor is a small flower with its own shape and color, and the flowers repeat into tiles on the walls, the stools, the aprons, the cups and the bag.`,
+      `Brown sugar nuts are a snack from my hometown, and almost nobody outside it knows them. I kept asking how a snack this small could reach the world. My answer was a café where brown sugar is the star, not just an ingredient. The name is a time. Studies I read show that 5:50 pm is when people feel hungriest and most tired, and want a snack or a drink to get their energy back. That is the moment the café is made for.`,
+      `The patterns come from Chinese window paper-cuts, but I didn't want the look of traditional Chinese decoration. So I simplified the window patterns into geometric shapes and left out the usual red and gold; the colors come from Chinese enamel instead. Then I turned the cut-out flowers into the café's eight flavors: corn, pistachio, peanut, cashew, jasmine, osmanthus, walnut and sesame. The flowers repeat into tiles across the room, so the walls, the stools and the cups all show what you can order.`,
+      `The gift box follows the name: it is about time. From nutrition papers, I learned that different nuts carry different nutrients and give different kinds of energy and moods, so I matched each flavor to the time of day that needs it. The disc on top turns like a clock, from Focus in the morning to Wind Down at night. Turn it to the time, and it shows which brown sugar nut to open.`,
     ],
     text: [
       `Most boba and desserts are too sweet. Online, many people call traditional boba "cloyingly sweet" or even "gross." At the same time, brown sugar is usually seen as an ingredient, not a snack. I wanted to change that. 5:50 is a brown sugar cafe for students, creatives and office commuters (18 to 35) who want a calm reset in a busy day. It offers warm, balanced milk tea and small bites, not loud, over-sweet boba. The visit is simple: walk in, choose your brown sugar, pair it with a bite and take a seat.`,
@@ -223,25 +225,28 @@ const PROJECTS = [
     // 15: the AR glasses' inner view (blocks on the grid) is left off
     hide: [15],
     subtitle: "Kids' Education Branding, Exhibit Design, Website Design, App Design",
-    lead: "A coding brand for kids aged 9 and up that has to be fun for kids and real for parents.",
+    lead: "A coding brand that has to win over two people: a kid aged 9 and up, and their parent.",
     captions: {
-      0: 'A facade of pattern tiles and the smiling screen character.',
-      1: 'At the expo booth, you walk among the brain-like rings in aurora colors.',
+      0: 'A facade of pattern tiles and the smiling guide.',
+      3: 'The pop-up stacks the classes into rooms around a giant ring.',
       4: 'The front desk carries the promise: "Where Play Meets Promise."',
       10: 'Class names stay clear at any size, from bus stops to street screens.',
+      14: 'The learning overview: today\'s tasks and learning hours.',
       12: 'The website opens with "The power of joyful coding."',
+      18: 'The Circuit Spark kit: snap it together and see electricity work.',
     },
-    // the building and lobby · booth and pop-up · class posters · big type outdoors · web, app, AR · the small things
+    // story (case study review 2, 2026-11-11): the tension · brain → rings · the classes · the app, where
+    // kids and parents meet (the high point) · off the screen. Left off: the plain expo booth, the stage
+    // countdown, business cards, letterhead, tote, T-shirt, cap and badges
     // minor: the website on a laptop never gets a row to itself
     minor: [12],
-    sections: [[[0], [4], [5]], [[1], [2]], [[3, 7], [9, 8]], [[10], [11, 6]], [[12], [13, 14, 24], [16]], [[18, 20, 21], [22, 23, 19]]],
+    sections: [[[0], [4], [5]], [[3], [2]], [[7], [9, 8], [10], [11]], [[13, 14], [12, 16]], [[18]]],
     blocks: [
-      `Kids want fun, parents want real outcomes, and schools need something that can scale, but most platforms are only playful or too academic. So the brand had to be both: the rings look like toys, but each one stands for something kids' brains do when they code.`,
-      `The logo comes from the brain. I looked at what each part of the brain does when kids code: logic and problem-solving, planning, memory of syntax and rules, reading code. Then I turned it into eight soft rings that sit together like a brain. The colors come from the aurora: Aurora Green and Mint Lake, with blue and purple.`,
-      `Each class has its own name and poster. Pixel Lab is digital art and design. Maker Hub is hands-on engineering with motors, sensors and circuits. Robo Lab is robots that move, detect and respond. HTML Hero teaches kids to build real web pages from scratch. The posters run on street walls, in a subway car and at a bus stop.`,
-      `For type, I used Cy ExtraBold for the long logo, the pixel font CS League for short words, and Cascadia Code for text, so everything feels a little like code.`,
-      `The learning app keeps track of learning hours and daily tasks. The character is a small screen with a smiling face between < > brackets, and it can change color and mood. An AR glasses interface takes the same world off the screen.`,
-      `The Circuit Spark kit is a hands-on electronics set: kids snap together motors, lights, sensors and sound modules and see how electricity works, with no tools or coding knowledge. I also drew pixel-grid icons for the building, like restroom, elevator and back.`,
+      `A 9-year-old wants to play. A parent wants to see what their child actually learned. Most coding platforms are either a game or a textbook; I wanted Code For Fun to answer both.`,
+      `The logo is eight soft rings that sit together like a brain and look like toys.`,
+      `I gave each of the four classes its own name and poster: Pixel Lab for digital art; Maker Hub for motors, sensors and circuits; Robo Lab for robots; and HTML Hero for real web pages. The posters run on street walls, in the subway and at bus stops.`,
+      `I designed the app as the place where both sides meet. Kids get a guide (a small screen with a smiling face between < > brackets that changes color and mood) and a leaderboard that wakes up their wish to win. Parents get charts of each day's learning hours and finished tasks, so they can see how their child is really doing.`,
+      `Then the same world goes off the screen: AR glasses, and the Circuit Spark kit, where kids snap together motors, lights, sensors and sound modules to see how electricity works, with no tools or coding needed.`,
     ],
     text: [
       `Code For Fun is a coding education brand for kids aged 9 and up. Kids want fun, parents want real outcomes, and schools need something that can scale. Most platforms are only playful or too academic. I wanted one brand that is playful but serious.`,
@@ -328,13 +333,18 @@ const PROJECTS = [
   {
     slug: 'allodox', title: 'Allodox', year: 2024, field: 'MENTAL HEALTH', tags: ['GAME DESIGN', 'UI DESIGN', 'BOOK DESIGN', 'MERCHANDISE'], cover: 7, hero: 0, hoverVideo: 20, color: '#171928', ink: '#6698f3',
     subtitle: 'Mental Health Game Design, UI Design, Book Design, Merchandise',
-    lead: "Allodox is an interactive pixel game that lets you live as someone who struggles to choose.",
+    lead: "A pixel game where a robot crashes under choices that don't matter.",
     captions: {
-      7: 'The Begin screen sets the mood: a dark blue night city and a hero with a monitor for a head.',
-      8: 'Every choice is a dialog box, even what to wear: sportswear, a suit, bib pants or casual wear.',
-      12: 'Rooms and streets keep the player moving from one small choice to the next.',
+      7: 'The Begin screen: a dark blue night city, and a hero with a monitor for a head.',
+      11: 'Small choices stack up faster than the hero can answer them.',
+      13: '"In the face of a dazzling array of goods, I always hesitate."',
+      15: 'Gears on the floor: the robot starts to break down.',
+      8: 'Every choice is a dialog box, even what to wear: small choices get the same weight as big ones, which is exactly how it feels.',
       16: 'The research comes off the screen as a folded guide on easing the struggle to choose.',
     },
+    // story (case study review 2, 2026-11-11): the hook · person → robot · the crash and how it was
+    // briefed to the coder (the code stays: the state chart file is lost) · an ordinary day of choices ·
+    // the book. Left off: the second player photo, two Unity editor views, the "turn on the light" screen
     // 0: the game played through (its Begin screen is the poster), the first big picture; the GALLERY
     // card's picture is 7 (the Begin screen on a desk); under the mouse it plays 20 (the hero standing on the
     // Begin screen, 2.5 s, MY WORK/Allodox/主界面站立视频.mp4)
@@ -345,12 +355,13 @@ const PROJECTS = [
     // proved it was made; the card still had Illustrator handles on it)
     // order (case study review, 2026-11-11): the Begin screen and why the game exists; the code and how
     // I worked with the coder; the game and why the hero became a robot; the book
-    sections: [[[7]], [[2, 3], [4, 5, 6]], [[8], [9, 10, 11], [12], [13, 14, 15]], [[16], [18, 19]]],
+    sections: [[[7]], [[11], [13]], [[15], [2, 3], [6]], [[8], [10, 14]], [[16], [18, 19]]],
     blocks: [
-      `With so much information and so many options, choosing can feel stressful and scary. My game lets you live as someone who struggles to choose, to show that making choices is not so hard.`,
-      `The idea comes from my own life: I often get stuck on choices that don't really matter, so I turned that state into a game. Allodox is a real, playable game, and I made almost all of its art myself, without AI. A classmate wrote the code while I kept the ideas. AI could not help much back then, so I had to tell him exactly which function I needed and where. For each feature I wrote a short requirement note and drew diagrams and prototypes, so someone outside design could see what I meant. That was new for me: learning how to ask for what I need, and how to work with people from other fields.`,
-      `At first I only thought of the hero as a person. But the more I learned about people who struggle to choose, the more they seemed like a precise machine where every part works together: the more work comes in, the slower the whole system runs. So the hero became a robot, with a monitor for a head and a blue screen for a face, lost in a dark blue city where small choices keep popping up.`,
-      `Outside the game, I put the research into a book.`,
+      `I often get stuck on choices that don't really matter, so I turned that state into a game. Allodox lets you live the everyday life of someone who struggles to choose.`,
+      `At first the hero was a person. I watched myself, then interviewed classmates who struggle to choose too. We all sounded like a precise machine: every part works together, and the more work comes in, the slower the whole system runs. So the hero became a robot, with a monitor for a head and a blue screen for a face, lost in a dark blue city where small choices keep popping up.`,
+      `A machine can do what the feeling does: overload, freeze and crash. You start with a goal. Keep choosing, forget the goal, and the robot breaks down under the pile of choices and explodes. Allodox is a real, playable game. I drew almost all of its art by hand, and a classmate wrote the code. He could only build what I could explain, so every feature got a short requirement note with diagrams. For the crash, I drew a state chart of how many choices push the robot from one state to the next, until it breaks for good. It was the first time my design had to make sense to someone who isn't a designer.`,
+      `The levels are an ordinary day: what to wear, which cup to use, whether to go out. None of it matters, and that is the point.`,
+      `To me, the book is the game built in the physical world. I don't want my work to live only on screens, so the research became a folded guide and a book you can fill with stickers. It is also for the people around us: many don't understand the struggle to choose, and some mistake it for depression.`,
     ],
     text: [
       `My inspiration comes from daily life. Today we have so much information and so many options, and choosing can feel stressful and scary. But people who don't have decision-making paralysis find it hard to understand people who do. Many people even mistake it for depression and don't pay attention to it.`,
