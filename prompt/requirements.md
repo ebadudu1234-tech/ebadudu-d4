@@ -1231,6 +1231,14 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 换成图 1 的俯视图：1376×768，和原图同尺寸，ffmpeg -q:v 2，media.js 不用改。MY WORK/5：50 里没找到原图，用的是你贴的图。
 - 这张图的 caption 原来讲集章海报，新图里没有那张海报了，改成「From above, every stool top shows one flavor.」（中文：「从上往下看，每张凳面都是一种风味。」）。这句来自原文「每张凳子的凳面都是一种风味」。
 
+### 3EF. 5:50 Cafe 俯视图换成高清版
+
+需求：「用这张」（接 3EE，换成更清楚、凳面有风味图标、墙上是 GO NUTS 海报的版本）。
+
+- `assets/work/550-cafe/03.jpg` 换成新图：2000×1116，ffmpeg -q:v 2。
+- media.js 尺寸改为 1376×768 → 2000×1116。
+- caption「From above, every stool top shows one flavor.」仍然对得上，不变。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

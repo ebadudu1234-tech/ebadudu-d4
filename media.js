@@ -3,7 +3,7 @@ const MEDIA = {
   '550-cafe': [
     { src: 'assets/work/550-cafe/01.jpg', w: 2400, h: 1792 },
     { src: 'assets/work/550-cafe/02.jpg', w: 2400, h: 1340 },
-    { src: 'assets/work/550-cafe/03.jpg', w: 1376, h: 768 },
+    { src: 'assets/work/550-cafe/03.jpg', w: 2000, h: 1116 },
     { src: 'assets/work/550-cafe/04.jpg', w: 1376, h: 768 },
     { src: 'assets/work/550-cafe/05.jpg', w: 896, h: 1200 },
     { src: 'assets/work/550-cafe/06.jpg', w: 928, h: 1152 },
