@@ -1427,3 +1427,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `7fff0b1` | Play Area 每张图都有 caption（61 张，中英文） |
 | `8caad05` | 5:50 Cafe 店内图换成俯视图，caption 同步 |
 | `c9a51ff` | 5:50 Cafe 俯视图换成高清版（2000×1116） |
+| `d6d0349` | 中文版：正文字号调小、行距放松，小标签放大；Switchback、Daily Sprout、DADA、About 措辞改自然 |
