@@ -121,7 +121,7 @@ function mediaHtml(m, { hero = false, alt = '' } = {}) {
   return `<img src="${m.src}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${hero ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 }
 
-/* ---------- appear on scroll: a block starts the moment its top edge enters the screen ---------- */
+/* ---------- appear on scroll: a block starts a little before its top edge reaches the screen ---------- */
 function startReveals() {
   const targets = new Map();
   const io = new IntersectionObserver((entries) => {
@@ -131,31 +131,37 @@ function startReveals() {
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0 });
+  }, { root: document, threshold: 0, rootMargin: '0px 0px 18% 0px' });   // begins a little before the block reaches the screen, so it is arriving as you get there (root: document makes the margin count inside a frame too)
   document.querySelectorAll('.reveal, .work-in').forEach((el) => {
     const watch = el.closest('.line') || el;   // headline words start clipped by their line
     targets.set(watch, el);
     io.observe(watch);
   });
-  startParallax();
+  loadAhead();
 }
-/* Covers drift a little slower than the page; the picture is scaled 1.1 inside its frame */
-function startParallax() {
-  const items = [...document.querySelectorAll('.parallax')];
-  if (!items.length || STILL) return;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    items.forEach((box) => {
-      const r = box.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const p = (innerHeight / 2 - (r.top + r.height / 2)) / (innerHeight / 2 + r.height / 2);
-      box.style.setProperty('--py', `${(p * r.height * 0.04).toFixed(1)}px`);
-    });
+/* (smooth pass, 2026-11-14) The covers' scroll drift is gone: it measured every cover and wrote a style
+   on every scroll frame, yet its CSS never reached the cards' pictures, and on a work's cover it bared a
+   grey strip. Scrolling itself now runs none of our script (only the wheel glide below). (.parallax stays as the cards' 1.1 zoom) */
+
+/* Pictures further down are fetched and decoded while you look at the top of the page, two at a time
+   and in page order, so they are there when you scroll to them instead of popping in late. Not on a
+   data-saving connection, and not the Play Area's endless sheet */
+function loadAhead() {
+  if (navigator.connection?.saveData) return;
+  const go = () => {
+    const waiting = [...document.querySelectorAll('img[loading="lazy"]')].filter((im) => !im.closest('.sheet-item'));
+    const next = () => {
+      const im = waiting.shift();
+      if (!im) return;
+      const done = () => { (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(next); };
+      im.loading = 'eager';
+      if (im.complete) done();
+      else { im.addEventListener('load', done, { once: true }); im.addEventListener('error', next, { once: true }); }
+    };
+    next();
+    next();
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update);
-  update();
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 }
 
 /* ============ Home intro (D3): a capsule-toy machine ============
@@ -846,7 +852,7 @@ function renderProject(root) {
   const cellHtml = (c, i) => {
     const mspan = c.kind === 'text' || c.span > 1 ? 2 : 1;   // on a phone: 1 or 2 of 2 columns
     // --r: the cell's shape on a computer (a justified row may crop); --rn: the picture's own shape (phones)
-    const style = `--start:${c.start};--span:${c.span};--mspan:${mspan}${c.m ? `;--r:${c.r ? c.r.toFixed(4) : r4(c.m)};--rn:${r4(c.m)}` : ''};--d:${(i * 0.1).toFixed(1)}s`;
+    const style = `--start:${c.start};--span:${c.span};--mspan:${mspan}${c.m ? `;--r:${c.r ? c.r.toFixed(4) : r4(c.m)};--rn:${r4(c.m)}` : ''};--d:${(i * 0.08).toFixed(2)}s`;
     if (c.kind === 'text') return `<div class="p-words reveal" style="${style}">${c.words.map((t, k) => `<p class="p-text${c.first && !k ? ' first' : ''}">${esc(t)}</p>`).join('')}</div>`;
     const cls = ['cell', 'work-in', c.dom && 'dom', c.fill && 'fill', c.span === 4 && 'span4', mspan === 1 && 'm1', c.kind === 'seq' && 'seq', c.m.swap && 'swap'].filter(Boolean).join(' ');
     const frames = c.kind === 'seq' ? seq : c.m.swap;
@@ -874,17 +880,17 @@ function renderProject(root) {
         const m = ms[0] === 'seq' ? seq[0] : ms[0];
         const wide = ratio(m) >= 1.2;
         const col = wide ? '1 / -1' : '2 / span 2';
-        const cell = cellHtml({ kind: ms[0] === 'seq' ? 'seq' : 'pic', m, span: 4, dom: true }, n++);
+        const cell = cellHtml({ kind: ms[0] === 'seq' ? 'seq' : 'pic', m, span: 4, dom: true }, 0);
         return `<div class="pf-row" style="--pc:${col}">${cell}${capOf(ms, () => col)}</div>`;
       }
       const [a, b] = ms;
       const ra = ratio(a), rb = ratio(b);
       if (Math.max(ra, rb) / Math.min(ra, rb) <= 1.35) {
         const r = Math.sqrt(ra * rb);   // one height for both, between their own
-        return `<div class="pf-row pf-pair">${ms.map((m) => cellHtml({ kind: 'pic', m, span: 2, r, dom: true }, n++)).join('')}${capOf(ms, (k) => (k ? '3 / span 2' : '1 / span 2'))}</div>`;
+        return `<div class="pf-row pf-pair">${ms.map((m, k) => cellHtml({ kind: 'pic', m, span: 2, r, dom: true }, k)).join('')}${capOf(ms, (k) => (k ? '3 / span 2' : '1 / span 2'))}</div>`;
       }
       const w = (r) => `calc((100% - var(--pg)) * ${(r / (ra + rb)).toFixed(4)})`;
-      return `<div class="pf-row pf-just">${ms.map((m) => `<div class="jr-item" style="width:${w(ratio(m))}">${cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, n++)}</div>`).join('')}</div>${capOf(ms, () => '1 / -1').replace('p-cap', 'p-cap pf-cap')}`;
+      return `<div class="pf-row pf-just">${ms.map((m, k) => `<div class="jr-item" style="width:${w(ratio(m))}">${cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, k)}</div>`).join('')}</div>${capOf(ms, () => '1 / -1').replace('p-cap', 'p-cap pf-cap')}`;
     };
     // how a section's pictures fall into rows (2026-11-09): only a landscape picture may stand alone;
     // a portrait or square one always shares its row. Over each run of pictures (a 'seq' breaks it),
@@ -943,7 +949,7 @@ function renderProject(root) {
   const next = seqOf[(seqOf.indexOf(p) + 1) % seqOf.length];
   root.innerHTML = `
     ${heroInRow ? '' : `<div class="g p-hero-row">
-      <figure class="p-hero${hero?.type === 'video' ? ' vid' : p.fit === 'contain' ? ' contain' : ' parallax'}"${hero?.type === 'video' ? ` style="--har:${(hero.w / hero.h).toFixed(4)}"` : ''}><div class="wipe">${hero ? mediaHtml(hero, { hero: true, alt: p.title }) : ''}</div></figure>
+      <figure class="p-hero${hero?.type === 'video' ? ' vid' : p.fit === 'contain' ? ' contain' : ''}"${hero?.type === 'video' ? ` style="--har:${(hero.w / hero.h).toFixed(4)}"` : ''}><div class="wipe">${hero ? mediaHtml(hero, { hero: true, alt: p.title }) : ''}</div></figure>
     </div>`}
     <div class="g p-head">
       <h1 class="p-title reveal">${esc(p.title)}</h1>
@@ -1330,25 +1336,39 @@ if (eyesMark) setupEyes(eyesMark);
    so does anything that scrolls by itself under the pointer (the Play Area's sheet, a list) */
 const WHEEL = 1.6;
 (() => {
-  let target = null, raf = 0;
+  // (smooth pass, 2026-11-14) the glide is timed by the clock, not by frames: it covers the same share of
+  // the way in the same time on a 60 or a 144 Hz screen, and a late frame catches up instead of lagging.
+  // Its place is kept as a fraction (scrollY only reports whole pixels, which made the last stretch creep)
+  let target = null, pos = 0, last = 0, raf = 0;
   const stop = () => { target = null; cancelAnimationFrame(raf); raf = 0; };
-  const step = () => {
-    const d = target - scrollY;
-    if (Math.abs(d) < 1) { scrollTo({ top: target, behavior: 'instant' }); stop(); return; }
-    scrollTo({ top: scrollY + d * 0.2, behavior: 'instant' });
+  const step = (now) => {
+    const dt = Math.min(64, now - last);
+    last = now;
+    pos += (target - pos) * (1 - Math.exp(-dt / 85));
+    if (Math.abs(target - pos) < 0.5) { scrollTo({ top: target, behavior: 'instant' }); stop(); return; }
+    scrollTo({ top: pos, behavior: 'instant' });
     raf = requestAnimationFrame(step);
+  };
+  // does something under the pointer scroll by itself? asked once per element, not on every notch
+  let askedOf = null, ownScroll = false;
+  const scrollsItself = (t) => {
+    if (t === askedOf) return ownScroll;
+    askedOf = t;
+    ownScroll = false;
+    for (let el = t instanceof Element ? t : null; el && el !== document.body; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) { ownScroll = true; break; }
+    }
+    return ownScroll;
   };
   addEventListener('wheel', (e) => {
     if (e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const px = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
     if (Math.abs(px) < 40) return;   // a trackpad's small steps
-    for (let el = e.target instanceof Element ? e.target : null; el && el !== document.body; el = el.parentElement) {
-      if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return;
-    }
+    if (scrollsItself(e.target)) return;
     const max = document.documentElement.scrollHeight - innerHeight;
     if (max <= 0) return;
     e.preventDefault();
-    if (target === null) target = scrollY;
+    if (target === null) { target = pos = scrollY; last = performance.now(); }
     target = Math.max(0, Math.min(max, target + px * WHEEL));
     if (STILL) { scrollTo({ top: target, behavior: 'instant' }); stop(); return; }
     if (!raf) raf = requestAnimationFrame(step);

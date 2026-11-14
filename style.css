@@ -787,20 +787,25 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
 /* on the way to a work the lid shows the work's name: smaller, centred, wrapping onto balanced lines */
 .lid-word.is-work { max-width: 86vw; font-size: clamp(30px, 6vw, 96px); line-height: 1.1; text-align: center; text-wrap: balance; }
 
-/* ============ Appear on scroll (D1, Apple-style) ============ */
-.work-in .card-media, .work-in > .wipe { clip-path: inset(100% 0 0 0 round var(--photo-radius)); transition: clip-path 1.1s var(--ease-wipe) var(--d, 0s); }
+/* ============ Appear on scroll ============
+   (smooth pass, 2026-11-14) Everything that appears on scroll moves with opacity and transforms only,
+   which the browser animates off the main thread, so scrolling stays smooth while they play: no
+   clip-path wipe and no blur (both repaint the whole picture every frame). A block starts a little
+   before it reaches the screen (main.js startReveals) and never waits for the blocks above it: --d is
+   only the small stagger inside one row */
 .wipe { height: 100%; overflow: hidden; }
 /* 4px corners on every rectangular photo and film: the card pictures, the project cover, the gallery cells */
 .card-media, .wipe { border-radius: var(--photo-radius); }
-.work-in :is(.card-media, .wipe) > :is(img, video) { scale: calc(var(--rest, 1) * 1.18); filter: blur(6px); transition: scale 1.8s var(--ease-settle) var(--d, 0s), filter 1s ease var(--d, 0s), transform .9s var(--ease-out); }
-.parallax { --rest: 1.1; }
-.parallax :is(.card-media, .wipe) > :is(img, video) { translate: 0 var(--py, 0px); }
-.work-in.is-in .card-media, .work-in.is-in > .wipe { clip-path: inset(0 0 0 0 round var(--photo-radius)); }
-.work-in.is-in :is(.card-media, .wipe) > :is(img, video) { scale: var(--rest, 1); filter: none; }
-.card.work-in .card-title, .card.work-in .tags { opacity: 0; translate: 0 14px; transition: opacity .7s ease, translate .9s var(--ease-settle); transition-delay: calc(var(--d, 0s) + .45s); }
-.card.work-in .tags { transition-delay: calc(var(--d, 0s) + .55s); }
+/* a picture: its frame fades in and rises a little while the picture inside settles from slightly large */
+.work-in .card-media, .work-in > .wipe { opacity: 0; translate: 0 28px; transition: opacity .55s ease var(--d, 0s), translate .9s var(--ease-settle) var(--d, 0s); }
+.work-in.is-in .card-media, .work-in.is-in > .wipe { opacity: 1; translate: none; }
+.work-in :is(.card-media, .wipe) > :is(img, video) { scale: calc(var(--rest, 1) * 1.06); transition: scale 1.2s var(--ease-settle) var(--d, 0s), transform .9s var(--ease-out), filter .4s ease; }
+.work-in.is-in :is(.card-media, .wipe) > :is(img, video) { scale: var(--rest, 1); }
+.parallax { --rest: 1.1; }   /* the cards' pictures sit 1.1 large in their frames (their scroll drift is gone, main.js) */
+.card.work-in .card-title, .card.work-in .tags { opacity: 0; translate: 0 10px; transition: opacity .5s ease, translate .7s var(--ease-settle); transition-delay: calc(var(--d, 0s) + .08s); }
+.card.work-in .tags { transition-delay: calc(var(--d, 0s) + .14s); }
 .card.work-in.is-in .card-title, .card.work-in.is-in .tags { opacity: 1; translate: none; }
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0s); }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .8s var(--ease-settle); transition-delay: var(--d, 0s); }
 .reveal.is-in { opacity: 1; transform: none; }
 .headline .line > span.reveal { transform: translateY(105%); opacity: 1; }
 .headline .line > span.reveal.is-in { transform: none; }
@@ -901,9 +906,8 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .work { padding-top: calc(var(--top) + 8px); }
 }
 
-/* reduced motion: only the background drift stops (cover parallax, bobbing letters and toys);
+/* reduced motion: only the background drift stops (bobbing letters and toys);
    the intro, the falling toys and the hops still play */
 @media (prefers-reduced-motion: reduce) {
-  .parallax :is(.card-media, .wipe) > :is(img, video) { translate: none; }
   .wordmark .ch { animation: none; }
 }
