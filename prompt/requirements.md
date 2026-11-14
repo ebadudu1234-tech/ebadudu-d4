@@ -1485,3 +1485,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `d6d0349` | 中文版：正文字号调小、行距放松，小标签放大；Switchback、Daily Sprout、DADA、About 措辞改自然 |
 | `4fe19d7` | Allodox 不再提美术谁画的、代码谁写的 |
 | `1ec3ac6` | 中文标点去翻译腔：分号全去、英文式冒号改掉、引号旁不留空格 |
+| `7f5ab9b` | 全站中文重写，去掉翻译腔（20 个作品 + 界面） |
