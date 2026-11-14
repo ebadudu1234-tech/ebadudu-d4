@@ -125,6 +125,15 @@
 }
 /* Chinese reads better with more room between the lines */
 :root:lang(zh) :is(.ab-intro, .ab-small, .ab-closing, .p-text) { line-height: 1.7; }
+/* Chinese sizes (2026-11-13): Chinese letters look bigger and denser than Latin ones at the same size,
+   so the long reading text steps down a size and opens up, and the tiny labels step up a size so
+   they stay readable */
+:root:lang(zh) .pf-words .p-text { font-size: 20px; line-height: 1.8; }   /* 24px in English */
+:root:lang(zh) .p-sub { font-size: 18px; line-height: 1.6; }   /* 20px in English */
+:root:lang(zh) :is(.p-cap, .lb-cap) { font-size: 15px; line-height: 1.7; }   /* 16px in English */
+:root:lang(zh) .tags li { font-size: 13px; letter-spacing: 0; }   /* 12px in English */
+:root:lang(zh) :is(.ab-cv-head, .ab-cv-when) { font-size: 12px; letter-spacing: .02em; }   /* 11px in English */
+:root:lang(zh) .ab-cv-item { line-height: 1.6; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -860,6 +869,7 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .pf-row.pf-just .jr-item { width: 100% !important; }
   .pf-words { width: auto; }
   .pf-words .p-text { font-size: 18px; line-height: 1.45; }   /* 24px is too big on a phone */
+  :root:lang(zh) .pf-words .p-text { font-size: 17px; line-height: 1.8; }
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
   /* PLAY AREA: the sheet comes up over the lower part of the page; the ball hangs above it */
