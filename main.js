@@ -964,7 +964,7 @@ function renderProject(root) {
   root.querySelectorAll('video').forEach(playWhileVisible);
   root.querySelectorAll('.cell.seq, .cell.swap').forEach((el) => playSequence(el));
   const heroFig = root.querySelector('.p-hero');
-  if (heroFig) fitHero(heroFig);
+  if (heroFig) { fitHero(heroFig); peekBelow(root.querySelector('.p-head')); }
 }
 /* The work's cover (Figma "GRID SYSTEM", 2026-11-09): it fills the first screen edge to edge, at once,
    with no opening and no wipe; the name follows under it. A picture is cut to fill the screen
@@ -972,6 +972,36 @@ function renderProject(root) {
 function fitHero(fig) {
   const page = fig.closest('.project');
   if (page) page.style.paddingTop = '0px';   // the cover starts at the very top; the nav pills float on it
+}
+/* The peek (2026-11-16): the cover fills the first screen, so nothing says there is more below. Two
+   seconds after the page opens, if the visitor has not touched anything, the page floats up just far
+   enough to show the work's name under the cover, then rests there. One slow, soft move (1.1 s); any
+   wheel, touch, key or click before or during it cancels it for good. Not when the page opens part
+   way down (coming back to it) or in a hidden tab */
+function peekBelow(head) {
+  const name = head.querySelector('.p-title') || head;
+  const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  let timer = 0, raf = 0;
+  const stop = () => {
+    clearTimeout(timer);
+    cancelAnimationFrame(raf);
+    events.forEach((e) => removeEventListener(e, stop, true));
+  };
+  events.forEach((e) => addEventListener(e, stop, { capture: true, passive: true }));
+  timer = setTimeout(() => {
+    if (document.hidden || scrollY > 10) return stop();
+    // as far as shows the whole name with a little air under it; never more than a third of the screen
+    const by = Math.min(innerHeight * 0.33, name.getBoundingClientRect().bottom + 20 - innerHeight);
+    if (by < 24) return stop();   // the name already shows
+    const from = scrollY, t0 = performance.now(), run = 1100;
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / run);
+      const k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // slow start, slow landing
+      scrollTo({ top: from + by * k, behavior: 'instant' });
+      if (t < 1) raf = requestAnimationFrame(step); else stop();
+    };
+    raf = requestAnimationFrame(step);
+  }, 2000);
 }
 /* The sketch sequences: from the first (the sketch), each picture fades in over the last one (which
    stays underneath meanwhile), while on screen. The first one fades in on a blank cell */
