@@ -973,8 +973,8 @@ function fitHero(fig) {
   const page = fig.closest('.project');
   if (page) page.style.paddingTop = '0px';   // the cover starts at the very top; the nav pills float on it
 }
-/* The peek (2026-11-16): the cover fills the first screen, so nothing says there is more below. Two
-   seconds after the page opens, if the visitor has not touched anything, the page floats up just far
+/* The peek (2026-11-16): the cover fills the first screen, so nothing says there is more below. One
+   second after the page opens (it was two until 2026-11-16), if the visitor has not touched anything, the page floats up just far
    enough to show the work's name under the cover, then rests there. One slow, soft move (1.1 s); any
    wheel, touch, key or click before or during it cancels it for good. Not when the page opens part
    way down (coming back to it) or in a hidden tab */
@@ -1001,7 +1001,7 @@ function peekBelow(head) {
       if (t < 1) raf = requestAnimationFrame(step); else stop();
     };
     raf = requestAnimationFrame(step);
-  }, 2000);
+  }, 1000);
 }
 /* The sketch sequences: from the first (the sketch), each picture fades in over the last one (which
    stays underneath meanwhile), while on screen. The first one fades in on a blank cell */
