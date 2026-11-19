@@ -58,6 +58,18 @@
   --row: max(12px, calc(20 * var(--u)));    /* space between rows */
   --top: max(92px, calc(130 * var(--u)));   /* where the content starts */
 
+  /* the type scale (2026-11-18): one size per role, the same on every page. Each is
+     clamp(floor, its size on the 1512 design × --u, ceiling): a small screen never goes under the floor
+     (so a phone or a 1280 laptop still reads), and a big screen grows the type with the pictures and
+     margins instead of leaving 16px words beside a 2000px picture */
+  --t-body: clamp(16px, calc(17 * var(--u)), 20px);     /* reading text */
+  --t-cap: clamp(14px, calc(14.5 * var(--u)), 17px);    /* captions */
+  --t-lead: clamp(18px, calc(21 * var(--u)), 26px);     /* the line under a work's name */
+  --t-pull: clamp(20px, calc(26 * var(--u)), 34px);     /* pull quotes */
+  --t-ui: clamp(14px, calc(15 * var(--u)), 18px);       /* nav links, buttons */
+  --t-label: clamp(12px, calc(12.5 * var(--u)), 15px);  /* tags, numbers, small labels */
+  --t-micro: clamp(11px, calc(11.5 * var(--u)), 14px);  /* the smallest labels */
+
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
   --ease-wipe: cubic-bezier(.77, 0, .18, 1);
@@ -77,12 +89,12 @@
 /* Chinese sizes (2026-11-13): Chinese letters look bigger and denser than Latin ones at the same size,
    so the long reading text steps down a size and opens up, and the tiny labels step up a size so
    they stay readable */
-:root:lang(zh) .pf-words .p-text { font-size: 16px; line-height: 1.8; }   /* 16px like the English (2026-11-18), with more room between lines */
-:root:lang(zh) .pf-pull { font-size: clamp(19px, calc(22 * var(--u)), 22px); line-height: 1.5; letter-spacing: 0; }
-:root:lang(zh) .p-sub { font-size: 18px; line-height: 1.6; }   /* 20px in English */
-:root:lang(zh) :is(.p-cap, .lb-cap) { font-size: 14px; line-height: 1.7; }   /* 14px like the English */
-:root:lang(zh) .tags li { font-size: 13px; letter-spacing: 0; }   /* 12px in English */
-:root:lang(zh) :is(.ab-cv-head, .ab-cv-when) { font-size: 12px; letter-spacing: .02em; }   /* 11px in English */
+:root:lang(zh) .pf-words .p-text { line-height: 1.8; }   /* the same size as the English, with more room between lines */
+:root:lang(zh) .pf-pull { font-size: clamp(19px, calc(24 * var(--u)), 31px); line-height: 1.5; letter-spacing: 0; }
+:root:lang(zh) .p-sub { font-size: clamp(17px, calc(19 * var(--u)), 24px); line-height: 1.6; }
+:root:lang(zh) :is(.p-cap, .lb-cap) { line-height: 1.7; }
+:root:lang(zh) .tags li { font-size: clamp(13px, calc(13.5 * var(--u)), 16px); letter-spacing: 0; }
+:root:lang(zh) :is(.ab-cv-head, .ab-cv-when) { font-size: var(--t-label); letter-spacing: .02em; }
 :root:lang(zh) .ab-cv-item { line-height: 1.6; }
 
 * { box-sizing: border-box; }
@@ -98,7 +110,7 @@ body {
 a { color: inherit; text-decoration: none; }
 img, video { display: block; max-width: 100%; }
 ::selection { background: var(--accent); }
-.mono { margin: 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.mono { margin: 0; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .retro { font-family: var(--font-pixel); letter-spacing: .02em; text-transform: uppercase; }
 
 /* ---------- the grid: four columns between the margins ---------- */
@@ -165,7 +177,7 @@ body.show-grid .guides { display: grid; }
 .logo img.logo-mark { height: var(--logo-roll); }
 .logo:hover .roll > span { transform: translateY(-100%); }
 /* the title beside the name, in one row: who this is, at a glance */
-.logo-title { font-family: var(--font-ui); font-size: 15px; line-height: 1; color: var(--muted); }   /* the same face and size as the page links */
+.logo-title { font-family: var(--font-ui); font-size: var(--t-ui); line-height: 1; color: var(--muted); }   /* the same face and size as the page links */
 .logo:active { transform: scale(.95); transition-duration: .1s; }
 .nav ul { display: flex; gap: 2px; margin: 0; padding: 4px; border-radius: 999px; list-style: none; }
 .nav ul a {
@@ -175,7 +187,7 @@ body.show-grid .guides { display: grid; }
   height: 36px;
   padding: 0 16px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: var(--t-ui);
   white-space: nowrap;
   transition: background .2s, color .2s, transform .3s var(--ease-spring);
 }
@@ -183,7 +195,7 @@ body.show-grid .guides { display: grid; }
 .nav ul a:not([aria-disabled]):active { transform: scale(.95); transition-duration: .1s; }
 .nav ul a[aria-current="page"] { background: var(--ink); color: #fff; }
 .nav ul a[aria-disabled="true"] { color: var(--muted); cursor: default; }
-.nav .no { margin-right: 6px; font-family: var(--font-mono); font-size: 11px; opacity: .5; }
+.nav .no { margin-right: 6px; font-family: var(--font-mono); font-size: var(--t-micro); opacity: .5; }
 /* the word rolls over: written twice, the copy slides up on hover */
 .roll { display: inline-block; height: 1.25em; overflow: hidden; line-height: 1.25; }
 .roll > span { display: block; transition: transform .5s var(--ease-settle); }
@@ -202,7 +214,7 @@ body.show-grid .guides { display: grid; }
   height: 44px;
   padding: 0 max(16px, calc(23 * var(--u)));
   border-radius: 999px;
-  font-size: 15px;
+  font-size: var(--t-ui);
   white-space: nowrap;
   transition: transform .4s var(--ease-spring);
 }
@@ -214,15 +226,15 @@ body.show-grid .guides { display: grid; }
 .p-nav ul { min-width: 0; align-items: center; margin-left: 12px; }
 .p-nav li { flex: none; }
 .p-nav .p-nav-name { display: flex; align-items: baseline; gap: 10px; flex: 0 1 auto; min-width: 0; padding: 0 12px 0 16px; }
-.p-nav-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
-.p-nav-meta { flex: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
-.nav .lang button { height: 36px; padding: 0 14px 0 12px; border: 0; background: none; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink); cursor: pointer; }
+.p-nav-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-ui); }
+.p-nav-meta { flex: none; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.nav .lang button { height: 36px; padding: 0 14px 0 12px; border: 0; background: none; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .04em; color: var(--ink); cursor: pointer; }
 
 /* ============ Parts ============ */
 /* the disciplines (and on a WORK card the client's field first): plain grey words in a row, a dot
    between them, no pills (2026-11-09) */
 .tags { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; }
-.tags li { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: 12px; line-height: 1.5; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.tags li { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui); font-size: var(--t-label); line-height: 1.5; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
 .tags li + li::before { content: '·'; }
 .chip {
   display: inline-flex;
@@ -232,7 +244,7 @@ body.show-grid .guides { display: grid; }
   border: 1px solid var(--ink);
   border-radius: 12.5px;
   font-family: var(--font-ui);
-  font-size: 12px;
+  font-size: var(--t-label);
   line-height: 1;
   white-space: nowrap;
 }
@@ -253,7 +265,7 @@ body.show-grid .guides { display: grid; }
   background: var(--bg);
   box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 4px 14px rgba(14, 14, 14, .06);
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: var(--t-ui);
   color: var(--ink);
   white-space: nowrap;
   cursor: pointer;
@@ -266,7 +278,7 @@ body.show-grid .guides { display: grid; }
 .btn-dark::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 /* secondary buttons (GALLERY / INDEX): the word only, no pill and no motion; the chosen one is
    black, the other grey until the mouse is on it */
-.btn-secondary { padding: 8px 0; border: 0; background: none; font-family: var(--font-ui); font-size: 14px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+.btn-secondary { padding: 8px 0; border: 0; background: none; font-family: var(--font-ui); font-size: var(--t-ui); color: var(--muted); white-space: nowrap; cursor: pointer; }
 .btn-secondary:hover, .btn-secondary[aria-pressed="true"] { color: var(--ink); }
 .btn-secondary[aria-pressed="true"] { cursor: default; }
 /* a group of choices (LIST / SHELF): the pills sit together in one white capsule */
@@ -364,7 +376,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(28px, calc(40 * var(--u)), 40px);
+  font-size: clamp(28px, calc(40 * var(--u)), 56px);
   line-height: 1.2;
 }
 .headline .line { display: inline-block; vertical-align: top; overflow: hidden; }   /* the two lines run as one, and wrap on a phone */
@@ -378,7 +390,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .eyes-mark .cool-fill { fill: var(--bg); }   /* white lenses */
 .eyes-mark .cool-line { fill: none; stroke: var(--bg); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }   /* the bridge and the smile */
 /* the second line: what I am good at, under the headline */
-.headline-sub { grid-column: 1 / 4; grid-row: 2; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, calc(40 * var(--u)), 40px); line-height: 1.2; color: var(--ink); }   /* in the headline's own face and size (2026-11-09) */
+.headline-sub { grid-column: 1 / 4; grid-row: 2; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, calc(40 * var(--u)), 56px); line-height: 1.2; color: var(--ink); }   /* in the headline's own face and size (2026-11-09) */
 /* the GALLERY / INDEX switch ends on the right margin, level with the foot of the headline */
 .views[hidden] { display: none; }
 .views { grid-column: 4; grid-row: 1 / span 2; justify-self: end; display: flex; gap: 24px; margin-bottom: -8px; }   /* level with the foot of the second line (the buttons carry 8px of padding) */
@@ -393,7 +405,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .card:hover .card-media img { transform: scale(1.035); filter: brightness(.96); }
 .card:hover .card-media.whole img { transform: none; }   /* `coverWhole`: never zoomed, so the full height shows */
 .card:hover .card-media video { transform: scale(1.035); }
-.card-title { margin: 16px 0 6px; font-size: 18px; }
+.card-title { margin: 16px 0 6px; font-size: clamp(16px, calc(18 * var(--u)), 24px); }
 .hover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease, transform .9s var(--ease-out); }
 .is-playing > .hover-video { opacity: 1; }
 /* the hover icon (main.js setupTrinkets): the touched work's small object trails the mouse inside
@@ -425,15 +437,15 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .index-head { padding: 0 0 12px; border-bottom-color: var(--ink); cursor: default; }
 .index-row:not(.index-head):hover { background: #f5f5f3; }
 .index-row:not(.index-head):active { background: #ececea; }
-.i-name { grid-column: 1 / 3; display: flex; align-items: baseline; gap: 20px; font-size: clamp(17px, calc(21 * var(--u)), 21px); }
-.i-name .no { flex: none; width: 2.6em; font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.i-name { grid-column: 1 / 3; display: flex; align-items: baseline; gap: 20px; font-size: clamp(17px, calc(21 * var(--u)), 28px); }
+.i-name .no { flex: none; width: 2.6em; font-family: var(--font-mono); font-size: var(--t-label); color: var(--muted); font-variant-numeric: tabular-nums; }
 .index-row:hover .no { color: var(--ink); }
 .i-name a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .4s var(--ease-out); }
 .index-row:hover .i-name a { background-size: 100% 1px; }
 .index-head > :nth-child(1) { grid-column: 1 / 3; }
 .index-head > :nth-child(2), .i-tags { grid-column: 3; }
 .i-tags .tags { gap: 6px 8px; }
-.yr { grid-column: 4; justify-self: end; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.yr { grid-column: 4; justify-self: end; font-family: var(--font-mono); font-size: var(--t-label); font-variant-numeric: tabular-nums; }
 
 /* ============ Project (Figma "GRID SYSTEM") ============ */
 .project { padding-top: var(--top); padding-bottom: 140px; }
@@ -452,13 +464,16 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .p-hero.vid .wipe video { object-fit: contain; }
 /* a picture at the top fills the first screen (Figma "GRID SYSTEM", 2026-11-09), cut to fit; no opening */
 .p-hero:not(.vid) { aspect-ratio: auto; height: 100vh; height: 100svh; }
+/* on an upright screen (a phone, a tablet held tall) a full-screen cover would show only a sliver of a
+   landscape picture, so there it keeps a landscape shape and the name follows right under it (2026-11-18) */
+@media (orientation: portrait) { .p-hero:not(.vid) { height: auto; aspect-ratio: 4 / 3; } }
 /* the name 24pt under the cover, its line and tags under it, 26pt to the first row */
 .p-head { margin-top: max(16px, calc(24 * var(--u))); }
 .p-title {
   grid-column: 1 / 4;
   margin: 0;
   font-weight: 400;
-  font-size: clamp(40px, calc(72 * var(--u)), 72px);
+  font-size: clamp(40px, calc(72 * var(--u)), 104px);
   line-height: 1.125;
   text-transform: uppercase;
   text-wrap: balance;
@@ -466,7 +481,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .p-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: max(12px, calc(19 * var(--u))); }
 /* under the name, on a line of its own and in ink: what the work is (`lead`, data.js), or its subtitle;
    the disciplines follow under it in grey (2026-11-09) */
-.p-sub { flex-basis: 100%; margin: 0; font-size: 20px; line-height: 1.4; color: var(--ink); }
+.p-sub { flex-basis: 100%; margin: 0; font-size: var(--t-lead); line-height: 1.4; color: var(--ink); }
 .p-body { display: grid; row-gap: var(--row); margin-top: max(20px, calc(26 * var(--u))); }
 /* a row of the grid: every cell starts on a column and spans whole columns (--start, --span);
    empty columns are left as they fall. In a row of pictures, the widest one sets the height
@@ -485,7 +500,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 /* `frame`: only part of the film shows; the film is enlarged and moved so that part fills the cell */
 .cell video.framed { inset: auto; max-width: none; left: calc(-100% * var(--fx) / var(--fw)); top: calc(-100% * var(--fy) / var(--fh)); width: calc(100% / var(--fw)); height: calc(100% / var(--fh)); }
 .cell.span4 { max-height: 88vh; }
-.p-text { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.p-text { margin: 6px 0 0; font-size: var(--t-body); line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 .p-text.first { color: var(--ink); }
 /* several paragraphs beside one picture */
 .p-words .p-text + .p-text { margin-top: 1em; }
@@ -503,7 +518,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .jr-item, .jr-stack { flex: none; min-width: 0; }
 .jr-stack { display: grid; row-gap: var(--g); }
 /* a caption under a big picture (`captions`, data.js), as wide as the picture */
-.p-cap { grid-column: var(--cc, 1 / -1); margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.p-cap { grid-column: var(--cc, 1 / -1); margin: 8px 0 0; font-size: var(--t-cap); line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 /* a GALLERY work after Figma "GRID SYSTEM" (2026-11-09): rows of at most two pictures across the four
    columns, 8pt apart (across and down), and the words in a row of their own over columns 1–2: 40pt under the pictures
    above them, 96pt over the pictures below (main.js sectionsHtml) */
@@ -521,8 +536,8 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
    bigger voice (24pt, down to 20px on a small screen), the detail the reading text: 16px at every
    screen size, captions 14px (it was 24px, too big on a small screen). Lines stop at about 36em */
 .pf-words { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--pg); align-items: start; margin-top: max(28px, calc(40 * var(--u))); }
-.pf-pull { grid-column: 1 / 3; margin: 0; max-width: 24em; padding-right: calc(24 * var(--u)); font-size: clamp(20px, calc(24 * var(--u)), 24px); font-weight: 600; line-height: 1.22; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }   /* bold (Inter SemiBold), the one place the site uses weight */
-.pf-words .p-text { grid-column: 3 / -1; margin: 0; max-width: 36em; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.pf-pull { grid-column: 1 / 3; margin: 0; max-width: 24em; padding-right: calc(24 * var(--u)); font-size: var(--t-pull); font-weight: 600; line-height: 1.22; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }   /* bold (Inter SemiBold), the one place the site uses weight */
+.pf-words .p-text { grid-column: 3 / -1; margin: 0; max-width: 36em; font-size: var(--t-body); line-height: 1.45; color: var(--ink); }
 .pf-words + .pf-row { margin-top: max(56px, calc(96 * var(--u))); }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
 .cell.seq .wipe, .cell.swap .wipe { background: #fff; }
@@ -552,10 +567,10 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
      the left half shrinks instead of scrolling (everything sits on one screen, 2026-11-09) */
   --a: min(var(--u), calc(100svh / 960));
   --ab-foot: max(24px, calc(64 * var(--u)));   /* the foot line: 36pt, moved up another 36pt, then down 8pt (2026-10-19) */
-  --ab-title: clamp(32px, calc(56 * var(--a)), 56px);   /* one line: the title is about 11.4 times its size wide */
+  --ab-title: clamp(32px, calc(56 * var(--a)), 76px);   /* one line: the title is about 11.4 times its size wide */
   --ab-cap: calc(var(--ab-title) * .125);
-  --ab-body: clamp(12px, calc(16 * var(--a)), 16px);
-  --ab-cv: clamp(11.5px, calc(14 * var(--a)), 14px);
+  --ab-body: clamp(12px, calc(17 * var(--a)), 21px);   /* the site's reading size (--t-body), on this page's own unit */
+  --ab-cv: clamp(11.5px, calc(14.5 * var(--a)), 18px);
   min-height: 100vh; min-height: 100svh; align-items: stretch;   /* a very short screen grows the page rather than overlap */
 }
 /* the left half, on the grid's own columns 1 and 2, in four bands: the title, the statement, (room), the
@@ -583,10 +598,10 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .ab-cv > .ab-cv-group { grid-column: 1; padding-right: calc(24 * var(--u)); }
 .ab-cv-side { grid-column: 2; display: grid; gap: calc(22 * var(--a)); }
 .ab-cv-group { display: grid; gap: calc(12 * var(--a)); }
-.ab-cv-head { margin: 0; font-size: 11px; font-weight: 400; line-height: 1.4; letter-spacing: .06em; color: var(--ink); }
+.ab-cv-head { margin: 0; font-size: var(--t-micro); font-weight: 400; line-height: 1.4; letter-spacing: .06em; color: var(--ink); }
 .ab-cv-item { margin: 0; font-size: var(--ab-cv); line-height: 1.38; color: var(--ink); text-wrap: pretty; }
 .ab-cv-when, .ab-cv-name, .ab-cv-note { display: block; }
-.ab-cv-when { margin-bottom: 2px; font-size: 11px; line-height: 1.4; }
+.ab-cv-when { margin-bottom: 2px; font-size: var(--t-micro); line-height: 1.4; }
 .ab-cv-note { color: var(--muted); }
 .ab-contact { grid-column: 1 / -1; grid-row: 5; margin-top: calc(22 * var(--a)); color: var(--ink); }
 .ab-mail { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
@@ -684,7 +699,7 @@ body.is-over-machine { cursor: pointer; }
 .lightbox.is-on .lb-name { clip-path: inset(0 0 0 0); transition: clip-path .5s var(--ease-out) .42s; }
 /* what the picture shows (captions, data.js), as on a work's page: 16px grey, here on a white tag under the
    picture so it reads over the blurred sheet (2026-11-11) */
-.lb-cap { position: absolute; margin: 0; padding: 6px 12px; background: #fff; border-radius: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); text-wrap: pretty; opacity: 0; transition: opacity .4s ease .3s; }
+.lb-cap { position: absolute; margin: 0; padding: 6px 12px; background: #fff; border-radius: 4px; font-size: var(--t-cap); line-height: 1.4; color: var(--muted); text-wrap: pretty; opacity: 0; transition: opacity .4s ease .3s; }
 .lb-cap[hidden] { display: none; }
 .lightbox.is-on .lb-cap { opacity: 1; }
 .is-lightbox .ball-name { opacity: 0; }
@@ -830,8 +845,6 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .pf-words { display: block; }
   .pf-pull { max-width: none; padding-right: 0; margin-bottom: 12px; }
   .pf-words .p-text { max-width: none; }   /* the same 16px on a phone, across the full width */
-  .p-sub { font-size: 18px; }
-  :root:lang(zh) .p-sub { font-size: 17px; }
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
   /* PLAY AREA: the sheet comes up over the lower part of the page; the ball hangs above it */
@@ -843,7 +856,7 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .p-next a { margin-top: 10px; }
   /* ABOUT on a phone: one screen cannot hold it all, so the page scrolls again: the text in one column
      (the statement, then the CV, each group under the last), then the toys' panel at full width */
-  .ab-split { --a: 1px; --ab-title: 40px; --ab-body: 14px; --ab-cv: 14px; }
+  .ab-split { --a: 1px; --ab-title: 40px; --ab-body: 16px; --ab-cv: 14px; }
   .ab-text { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 0; padding: var(--top) 0 40px; }
   .ab-intro, .ab-more { margin-top: 20px; padding-right: 0; }
   .ab-more { margin-top: 12px; }
@@ -851,6 +864,21 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .ab-cv > .ab-cv-group, .ab-cv-side { grid-column: 1; padding-right: 0; }
   .ab-panel { grid-column: 1 / -1; position: relative; top: auto; margin: 0; height: 70svh; }
   .ab-portrait { width: min(calc((100% - var(--g)) / 2), 46svh); }
+}
+
+/* ABOUT on a tablet or a narrow window (2026-11-18): squeezed onto one screen its text fell to 12px, so
+   between a phone and about 1100px, and on any upright screen, it scrolls like the phone's: the
+   statement in one column at the reading size, the CV in two columns under it, then the toys' panel */
+@media (min-width: 721px) and (max-width: 1100px), (min-width: 721px) and (orientation: portrait) {
+  .ab-split { --a: 1px; --ab-title: 48px; --ab-body: 16px; --ab-cv: 14px; }
+  .ab-text { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 0; padding: var(--top) 0 48px; }
+  .ab-intro, .ab-more { max-width: 40em; margin-top: 20px; padding-right: 0; }
+  .ab-more { margin-top: 12px; }
+  .ab-cv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; margin-top: 40px; }
+  .ab-cv > .ab-cv-group { grid-column: 1; padding-right: 0; }
+  .ab-cv-side { grid-column: 2; }
+  .ab-panel { grid-column: 1 / -1; position: relative; top: auto; margin: 0; height: 70svh; }
+  .ab-portrait { width: min(calc((100% - var(--g)) / 3), 46svh); }
 }
 
 /* narrow phones: the logo with its title and the page links do not fit one row, so the page links
