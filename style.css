@@ -128,9 +128,10 @@
 /* Chinese sizes (2026-11-13): Chinese letters look bigger and denser than Latin ones at the same size,
    so the long reading text steps down a size and opens up, and the tiny labels step up a size so
    they stay readable */
-:root:lang(zh) .pf-words .p-text { font-size: 20px; line-height: 1.8; }   /* 24px in English */
+:root:lang(zh) .pf-words .p-text { font-size: 16px; line-height: 1.8; }   /* 16px like the English (2026-11-18), with more room between lines */
+:root:lang(zh) .pf-pull { font-size: clamp(19px, calc(22 * var(--u)), 22px); line-height: 1.5; }
 :root:lang(zh) .p-sub { font-size: 18px; line-height: 1.6; }   /* 20px in English */
-:root:lang(zh) :is(.p-cap, .lb-cap) { font-size: 15px; line-height: 1.7; }   /* 16px in English */
+:root:lang(zh) :is(.p-cap, .lb-cap) { font-size: 14px; line-height: 1.7; }   /* 14px like the English */
 :root:lang(zh) .tags li { font-size: 13px; letter-spacing: 0; }   /* 12px in English */
 :root:lang(zh) :is(.ab-cv-head, .ab-cv-when) { font-size: 12px; letter-spacing: .02em; }   /* 11px in English */
 :root:lang(zh) .ab-cv-item { line-height: 1.6; }
@@ -535,7 +536,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 /* `frame`: only part of the film shows; the film is enlarged and moved so that part fills the cell */
 .cell video.framed { inset: auto; max-width: none; left: calc(-100% * var(--fx) / var(--fw)); top: calc(-100% * var(--fy) / var(--fh)); width: calc(100% / var(--fw)); height: calc(100% / var(--fh)); }
 .cell.span4 { max-height: 88vh; }
-.p-text { margin: 6px 0 0; font-size: 18px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.p-text { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 .p-text.first { color: var(--ink); }
 /* several paragraphs beside one picture */
 .p-words .p-text + .p-text { margin-top: 1em; }
@@ -553,7 +554,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .jr-item, .jr-stack { flex: none; min-width: 0; }
 .jr-stack { display: grid; row-gap: var(--g); }
 /* a caption under a big picture (`captions`, data.js), as wide as the picture */
-.p-cap { grid-column: var(--cc, 1 / -1); margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.p-cap { grid-column: var(--cc, 1 / -1); margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 /* a GALLERY work after Figma "GRID SYSTEM" (2026-11-09): rows of at most two pictures across the four
    columns, 8pt apart (across and down), and the words in a row of their own over columns 1–2: 40pt under the pictures
    above them, 96pt over the pictures below (main.js sectionsHtml) */
@@ -566,8 +567,13 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .pf-row.pf-just { display: flex; gap: var(--pg); align-items: flex-start; }
 .pf-row + .pf-row { margin-top: var(--pg); }
 .pf-row:has(> .p-cap) + .pf-row, .pf-cap + .pf-row { margin-top: max(24px, calc(32 * var(--u))); }
-.pf-words { width: calc((100% - var(--g)) / 2); margin-top: max(28px, calc(40 * var(--u))); }
-.pf-words .p-text { margin: 0; font-size: 24px; line-height: 1.35; color: var(--ink); }   /* 24px (2026-11-09) */
+/* the words of a section (2026-11-18, after mira-ko.com's project pages): a pull quote on the left
+   (columns 1–2), the detail on the right (columns 3–4), both starting on one line. The quote is the
+   bigger voice (24pt, down to 20px on a small screen), the detail the reading text: 16px at every
+   screen size, captions 14px (it was 24px, too big on a small screen). Lines stop at about 36em */
+.pf-words { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--pg); align-items: start; margin-top: max(28px, calc(40 * var(--u))); }
+.pf-pull { grid-column: 1 / 3; margin: 0; max-width: 24em; padding-right: calc(24 * var(--u)); font-size: clamp(20px, calc(24 * var(--u)), 24px); line-height: 1.25; color: var(--ink); text-wrap: balance; }
+.pf-words .p-text { grid-column: 3 / -1; margin: 0; max-width: 36em; font-size: 16px; line-height: 1.45; color: var(--ink); }
 .pf-words + .pf-row { margin-top: max(56px, calc(96 * var(--u))); }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
 .cell.seq .wipe, .cell.swap .wipe { background: #fff; }
@@ -729,7 +735,7 @@ body.is-over-machine { cursor: pointer; }
 .lightbox.is-on .lb-name { clip-path: inset(0 0 0 0); transition: clip-path .5s var(--ease-out) .42s; }
 /* what the picture shows (captions, data.js), as on a work's page: 16px grey, here on a white tag under the
    picture so it reads over the blurred sheet (2026-11-11) */
-.lb-cap { position: absolute; margin: 0; padding: 6px 12px; background: #fff; border-radius: 4px; font-size: 16px; line-height: 1.45; color: var(--muted); text-wrap: pretty; opacity: 0; transition: opacity .4s ease .3s; }
+.lb-cap { position: absolute; margin: 0; padding: 6px 12px; background: #fff; border-radius: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); text-wrap: pretty; opacity: 0; transition: opacity .4s ease .3s; }
 .lb-cap[hidden] { display: none; }
 .lightbox.is-on .lb-cap { opacity: 1; }
 .is-lightbox .ball-name { opacity: 0; }
@@ -872,9 +878,11 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .pf-row > .p-cap { grid-row: auto; grid-column: 1; }
   .pf-row.pf-just { flex-direction: column; }
   .pf-row.pf-just .jr-item { width: 100% !important; }
-  .pf-words { width: auto; }
-  .pf-words .p-text { font-size: 18px; line-height: 1.45; }   /* 24px is too big on a phone */
-  :root:lang(zh) .pf-words .p-text { font-size: 17px; line-height: 1.8; }
+  .pf-words { display: block; }
+  .pf-pull { max-width: none; padding-right: 0; margin-bottom: 12px; }
+  .pf-words .p-text { max-width: none; }   /* the same 16px on a phone, across the full width */
+  .p-sub { font-size: 18px; }
+  :root:lang(zh) .p-sub { font-size: 17px; }
   .p-pics > .cell.m1:not(:nth-child(3)) { grid-column: span 1; aspect-ratio: var(--r); }
   .p-pics > .cell.fill { grid-column: span 2; aspect-ratio: var(--rn); }
   /* PLAY AREA: the sheet comes up over the lower part of the page; the ball hangs above it */

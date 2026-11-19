@@ -862,8 +862,8 @@ function renderProject(root) {
     return `<figure class="${cls}" style="${style}"><div class="wipe">${inner}</div></figure>`;
   };
   // `sections` (the GALLERY works), laid out after Figma "GRID SYSTEM" (2026-11-09): rows of pictures
-  // across the four columns, never more than two in a row, and the words in a row of their own over
-  // columns 1–2. Each section shows its first row of pictures, then its words, then the rest of its
+  // across the four columns, never more than two in a row, and the words in a row of their own: a pull
+  // quote over columns 1–2, the detail over columns 3–4. Each section shows its first row of pictures, then its words, then the rest of its
   // pictures, in ones and twos (rowsOf below: only a landscape picture may stand alone).
   //   alone (landscape only): all four columns, in its own shape
   //   two of a like shape: two columns each, at one height (each cut a little to it)
@@ -936,7 +936,20 @@ function renderProject(root) {
       flush();
       return out;
     };
-    const words = (s) => (p.blocks?.[s] ? `<div class="pf-words reveal"><p class="p-text">${esc(p.blocks[s])}</p></div>` : '');
+    // the words of a section (2026-11-18, after the project pages on mira-ko.com): a pull quote on the
+    // left (columns 1–2) and the detail on the right (columns 3–4). The pull quote is the paragraph's own
+    // first sentence, so nothing is written twice and nothing new is invented; `pulls` (data.js / i18n.js,
+    // by section) can name another line, and the whole paragraph then stays on the right
+    const splitFirst = (text) => {
+      const m = text.match(LANG === 'zh' ? /^.*?[。？！][”’）]?/ : /^.*?[.?!]["”’)]?(?=\s|$)/);
+      return m ? [m[0].trim(), text.slice(m[0].length).trim()] : [text, ''];
+    };
+    const words = (s) => {
+      const text = p.blocks?.[s];
+      if (!text) return '';
+      const [pull, rest] = p.pulls?.[s] ? [p.pulls[s], text] : splitFirst(text);
+      return `<div class="pf-words reveal"><p class="pf-pull">${esc(pull)}</p>${rest ? `<p class="p-text">${esc(rest)}</p>` : ''}</div>`;
+    };
     return `<div class="p-flow">${p.sections.map((sec, s) => {
       const rows = rowsOf(sec).map(rowOf);
       return rows.slice(0, 1).join('') + words(s) + rows.slice(1).join('');
