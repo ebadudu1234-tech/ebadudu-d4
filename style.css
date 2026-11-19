@@ -12,63 +12,12 @@
    ========================================================= */
 /* Sticky: the hand-drawn display face, served from the site (typefaces/sticky.ttf) */
 @font-face { font-family: 'Sticky'; src: url('assets/fonts/sticky.ttf') format('truetype'); font-display: swap; }
-/* symbols2 */
-@font-face {
-  font-family: 'Intel One Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/google/intelonemono-1.woff2) format('woff2');
-  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
-}
-@font-face {
-  font-family: 'Intel One Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/google/intelonemono-2.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: 'Intel One Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/google/intelonemono-3.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Intel One Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/google/intelonemono-4.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Metrophobic';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/google/metrophobic-5.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: 'Metrophobic';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/google/metrophobic-6.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Metrophobic';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(assets/fonts/google/metrophobic-7.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+/* the text face (2026-11-18): Inter, in place of Metrophobic and of Intel One Mono, for every word that
+   is not a headline (Sticky) or pixel type (Silkscreen): the reading text, the nav, the tags, the
+   captions, and the small labels too (the numbers in the nav, "№ 12 · 2025", the grey heads). Regular
+   everywhere; SemiBold only for the pull quote on a work's page */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/inter-regular.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('assets/fonts/inter-semibold.ttf') format('truetype'); }
 @font-face {
   font-family: 'Silkscreen';
   font-style: normal;
@@ -98,8 +47,8 @@
   --shadow: 0 2px 6px rgba(0, 0, 0, .06), 0 24px 60px rgba(0, 0, 0, .12);
 
   --font-display: 'Sticky', 'Comic Sans MS', cursive;   /* the hand-drawn display face (typefaces/sticky.ttf) */
-  --font-ui: 'Metrophobic', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'Intel One Mono', ui-monospace, Menlo, monospace;
+  --font-ui: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-ui);   /* the small labels: Inter too since 2026-11-18 (it was Intel One Mono) */
   --font-pixel: 'Silkscreen', ui-monospace, monospace;
 
   /* the grid */
@@ -118,9 +67,9 @@
 /* CH (i18n.js sets <html lang="zh-CN">): Chinese letters fall back to the system's Chinese face;
    the display and pixel faces (Sticky, Silkscreen) have none, so Fusion Pixel stands in for them */
 :root:lang(zh) {
-  --font-ui: 'Metrophobic', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-ui: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-display: 'Sticky', 'Fusion Pixel 12px Monospaced Simplified Chinese', 'PingFang SC', 'Microsoft YaHei', cursive;
-  --font-mono: 'Intel One Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-monospace, monospace;
+  --font-mono: var(--font-ui);
   --font-pixel: 'Silkscreen', 'Fusion Pixel 12px Monospaced Simplified Chinese', 'PingFang SC', monospace;
 }
 /* Chinese reads better with more room between the lines */
@@ -129,7 +78,7 @@
    so the long reading text steps down a size and opens up, and the tiny labels step up a size so
    they stay readable */
 :root:lang(zh) .pf-words .p-text { font-size: 16px; line-height: 1.8; }   /* 16px like the English (2026-11-18), with more room between lines */
-:root:lang(zh) .pf-pull { font-size: clamp(19px, calc(22 * var(--u)), 22px); line-height: 1.5; }
+:root:lang(zh) .pf-pull { font-size: clamp(19px, calc(22 * var(--u)), 22px); line-height: 1.5; letter-spacing: 0; }
 :root:lang(zh) .p-sub { font-size: 18px; line-height: 1.6; }   /* 20px in English */
 :root:lang(zh) :is(.p-cap, .lb-cap) { font-size: 14px; line-height: 1.7; }   /* 14px like the English */
 :root:lang(zh) .tags li { font-size: 13px; letter-spacing: 0; }   /* 12px in English */
@@ -572,7 +521,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
    bigger voice (24pt, down to 20px on a small screen), the detail the reading text: 16px at every
    screen size, captions 14px (it was 24px, too big on a small screen). Lines stop at about 36em */
 .pf-words { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--pg); align-items: start; margin-top: max(28px, calc(40 * var(--u))); }
-.pf-pull { grid-column: 1 / 3; margin: 0; max-width: 24em; padding-right: calc(24 * var(--u)); font-size: clamp(20px, calc(24 * var(--u)), 24px); line-height: 1.25; color: var(--ink); text-wrap: balance; }
+.pf-pull { grid-column: 1 / 3; margin: 0; max-width: 24em; padding-right: calc(24 * var(--u)); font-size: clamp(20px, calc(24 * var(--u)), 24px); font-weight: 600; line-height: 1.22; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }   /* bold (Inter SemiBold), the one place the site uses weight */
 .pf-words .p-text { grid-column: 3 / -1; margin: 0; max-width: 36em; font-size: 16px; line-height: 1.45; color: var(--ink); }
 .pf-words + .pf-row { margin-top: max(56px, calc(96 * var(--u))); }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
@@ -819,7 +768,7 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
 /* ============ Access ============ */
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .card:focus-visible { outline-offset: 8px; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.sr-only { font-weight: 400; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; left: var(--m); top: 12px; z-index: 100; padding: 8px 14px; background: var(--ink); color: var(--bg); font-size: 14px; translate: 0 -200%; transition: translate .25s var(--ease-out); }
 .skip-link:focus { translate: none; }
 

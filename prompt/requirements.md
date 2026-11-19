@@ -1397,6 +1397,30 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 六个作品中英文共 28 段都正确拆分。
 - 1512、1280、1024 宽左右并排，375 宽上下排，都不横向溢出。
 
+### 3EO. 正文字体全部换成 Inter，角标也是；pull quote 加粗
+
+需求：「正文字体全部给我换成inter」；「确保一致性，然后角标那些也是，然后左边那一行的pull quote使用加粗字体」。
+
+**字体**
+- `--font-ui`：Metrophobic → Inter。正文、导航、分类、图注、按钮、About 全部跟着换。
+- `--font-mono`：Intel One Mono → Inter。小标签（导航里的 01 / 02 / 03、「№ 12 · 2025」、语言按钮、CV 的灰色小标题和时间、列表的序号和年份）也是 Inter，仍保持小号、大写、加字距。
+- 没换的：标题用的手写体 Sticky，首页扭蛋机上的几个像素字 Silkscreen。它们是标题字体，不是正文。
+
+**字体文件**
+- 来源：这台电脑已安装的 Inter（开源 OFL 许可），没有下载。
+- `assets/fonts/inter-regular.ttf`（400，310KB）、`assets/fonts/inter-semibold.ttf`（600，316KB，只有作品页用到）。
+- Metrophobic 和 Intel One Mono 的 @font-face 已删除；它们的 woff2 文件还留在文件夹里，不再被加载。
+
+**pull quote**
+- `.pf-pull` 加粗：Inter SemiBold 600，字距 -0.01em。这是全站唯一用粗体的地方。
+- 中文用系统字体的粗体。
+- Play 页隐藏标题原来默认粗体，会白白加载粗体文件，已改成常规。
+
+**实测**
+- 6 个页面中英文：所有文字都是 Inter（标题 Sticky、首页像素字 Silkscreen 除外），没有残留旧字体。
+- About 在 1512×860 和 1280×720 下中英文仍正好一屏，邮箱行仍对齐照片底边。
+- 导航不溢出。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
