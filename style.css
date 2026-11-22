@@ -196,6 +196,26 @@ body.show-grid .guides { display: grid; }
 .nav ul a[aria-current="page"] { background: var(--ink); color: #fff; }
 .nav ul a[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .nav .no { margin-right: 6px; font-family: var(--font-mono); font-size: var(--t-micro); opacity: .5; }
+/* the contact bar (2026-11-21, main.js setupContactBar): one pill fixed at the foot of the WORK page and
+   of every work's page, centred, in the top nav's frosted style: a small grey word, the email (the
+   link), the city. It rises in once, after the page has settled */
+.foot-nav { position: fixed; inset: auto 0 max(14px, calc(24 * var(--u))) 0; z-index: 50; display: flex; justify-content: center; padding-inline: var(--m); pointer-events: none; }
+.foot-pill {
+  display: inline-flex; align-items: center; gap: 12px; height: 44px; margin: 0; padding: 0 max(16px, calc(22 * var(--u)));
+  border-radius: 999px; font-size: var(--t-ui); white-space: nowrap; pointer-events: auto;
+  background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 2px rgba(14, 14, 14, .06), 0 4px 14px rgba(14, 14, 14, .06);
+  animation: foot-in .7s var(--ease-settle) .6s both;
+}
+@keyframes foot-in { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: none; } }
+.foot-word { font-size: var(--t-micro); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.foot-mail { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
+.foot-mail:hover { background-size: 100% 1px; }
+.foot-mail:active { opacity: .6; }
+.foot-place { color: var(--muted); }
+.foot-place::before { content: '·'; margin-right: 12px; }
+/* over a work's cover it takes the lighter frost of that page's top pills */
+body[data-page="project"] .foot-pill { background: rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
 /* the word rolls over: written twice, the copy slides up on hover */
 .roll { display: inline-block; height: 1.25em; overflow: hidden; line-height: 1.25; }
 .roll > span { display: block; transition: transform .5s var(--ease-settle); }
@@ -804,6 +824,9 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .p-nav ul { margin-left: 8px; }
   .p-nav .p-nav-name { gap: 8px; padding: 0 8px 0 10px; }
   .p-nav-meta { font-size: 11px; }
+  /* the contact bar on a phone: smaller, and only the word and the email (the city would not fit) */
+  .foot-pill { height: 38px; gap: 10px; padding: 0 14px; font-size: 12px; }
+  .foot-place { display: none; }
   /* HOME: the hint makes room; SHAKE sits bottom right */
   .wordmark { padding-top: 26vh; }
   .box-hint { display: none; }

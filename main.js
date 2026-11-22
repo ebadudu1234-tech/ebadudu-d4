@@ -1004,7 +1004,10 @@ function peekBelow(head) {
   timer = setTimeout(() => {
     if (document.hidden || scrollY > 10) return stop();
     // as far as shows the whole name with a little air under it; never more than a third of the screen
-    const by = Math.min(innerHeight * 0.33, name.getBoundingClientRect().bottom + 20 - innerHeight);
+    // (the contact bar sits fixed at the foot, so the name has to clear it, not just the screen's edge)
+    const bar = document.querySelector('.foot-nav');   // the bar's own box, not the pill, which may still be rising in
+    const floor = bar ? bar.getBoundingClientRect().top : innerHeight;
+    const by = Math.min(innerHeight * 0.33, name.getBoundingClientRect().bottom + 20 - floor);
     if (by < 24) return stop();   // the name already shows
     const from = scrollY, t0 = performance.now(), run = 1100;
     const step = (now) => {
@@ -1372,6 +1375,20 @@ const project = document.getElementById('project');
 if (project) renderProject(project);
 const about = document.getElementById('about');
 if (about) setupAbout(about);
+/* The contact bar (2026-11-21, after review): a pill fixed at the foot of the WORK page and of every
+   work's page, in the top nav's frosted style, so the way to reach me is always one click away:
+   the email (a mailto link) and the city. Not on About (its last line is the same contact), nor on the
+   home page and the Play Area (one-screen scenes that fill the window) */
+function setupContactBar() {
+  if (!['work', 'project'].includes(document.body.dataset.page)) return;
+  const mail = 'ebadudu1234@gmail.com';
+  const bar = document.createElement('nav');
+  bar.className = 'foot-nav';
+  bar.setAttribute('aria-label', t('foot.label', 'Contact'));
+  bar.innerHTML = `<p class="foot-pill"><span class="foot-word">${t('foot.contact', 'Contact')}</span><a class="foot-mail" href="mailto:${mail}">${mail}</a><span class="foot-place">${t('about.place', 'Pasadena, CA')}</span></p>`;
+  document.body.append(bar);
+}
+setupContactBar();
 const eyesMark = document.getElementById('eyes-mark');
 if (eyesMark) setupEyes(eyesMark);
 /* A mouse wheel goes further on every page (2026-11-09): each notch scrolls WHEEL times as far,
