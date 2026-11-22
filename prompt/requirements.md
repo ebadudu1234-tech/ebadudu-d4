@@ -1662,3 +1662,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `842fd90` | 正文 16px、图注 14px；文字行改成左 pull quote、右详细描述 |
 | `d5af82b` | 正文和角标全部换成 Inter；pull quote 加粗 |
 | `dc9db61` | 全站统一字号阶梯：小屏有下限、大屏跟版面放大；竖屏封面 4:3；平板 About 可滚动 |
+| `ff05a30` | 「I excel at」；WORK 页和作品页底部固定的联系方式栏 |
