@@ -171,7 +171,7 @@ const MEDIA = {
     { src: 'assets/work/code-for-fun/16.png', w: 515, h: 341 },
     { src: 'assets/work/code-for-fun/17.png', w: 950, h: 570 },
     { type: 'video', src: 'assets/work/code-for-fun/18.mp4', poster: 'assets/work/code-for-fun/18-poster.jpg', w: 1920, h: 1080 },
-    { src: 'assets/work/code-for-fun/19.jpg', w: 1248, h: 832 },
+    { src: 'assets/work/code-for-fun/19.jpg', w: 2000, h: 1500 },
     { src: 'assets/work/code-for-fun/20.jpg', w: 1867, h: 2400 },
     { src: 'assets/work/code-for-fun/21.jpg', w: 2400, h: 1371 },
     { src: 'assets/work/code-for-fun/22.jpg', w: 2400, h: 1800 },

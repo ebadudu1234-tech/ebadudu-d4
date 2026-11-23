@@ -1568,6 +1568,15 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 同文件夹的 `POP UP_1.png` 是另一张图（展会展位），没有用。
 - 放大对比：招牌上的字和小角色的边缘明显更清楚。
 
+### 3EV. Code For Fun 套件盒子换图
+
+需求：「box 替换」。
+
+- `assets/work/code-for-fun/19.jpg`（Circuit Spark 套件盒，原来 1248×832）换成 `MY WORK/Code for fun/box.png`（4000×3000），缩到 2000×1500，ffmpeg -q:v 2，约 360KB。media.js 尺寸同步。
+- 新图前面多了一块蓝色洞洞板，并且盒盖上的字是对的：旧图写的是「Where Paly Meets Promise」，新图是「Play」。
+- 比例从 3:2 变成 4:3，仍是整宽大图（1512 宽时 1401×1051）。图注不变。
+- 页面检查：加载的是新图，无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
