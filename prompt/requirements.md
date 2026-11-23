@@ -1585,6 +1585,14 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 文件夹里同时有 `Image 7.png` 和 `Image 8.png` 两个版本。和你贴的图逐像素比对后，Image 8 完全一致（墙上是真正的像素 logo）；Image 7 是早一版，logo 是普通字体，没有用。
 - 比例几乎没变，仍是整宽大图（1512 宽时 1401×594）。图注「The front desk carries the promise…」仍然对得上（前台上就写着这句），不改。
 
+### 3EX. Code For Fun 公交站换图
+
+需求：（公交站 MAKER HUB 海报图）「帮我替换」。
+
+- `assets/work/code-for-fun/10.jpg`（公交站，原来只有 690×660）换成 `MY WORK/Code for fun/Image Filename.png`（1380×1320，和你贴的图逐像素一致），ffmpeg -q:v 2，约 760KB。media.js 尺寸同步。
+- 比例不变，仍和地铁车厢那张并排（1512 宽时各 697×611）。
+- 同时出现在文件夹里的 `Digital Poster (1).png`（3202×1100，街头屏幕那张的新版）没有动：你只贴了公交站这一张。要一起换的话说一声。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
