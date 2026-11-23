@@ -1559,6 +1559,15 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 街头海报 `06.jpg` 换成 `MY WORK/5：50/Poster Placement.png`：2496×1664 缩到 2000×1334，从竖图变横图。
 - 现在它和 `10.jpg` 同一行、按各自比例并排（海报 962×642）。
 
+### 3EU. Code For Fun 快闪店那张换成清晰图
+
+需求：（快闪店夜景图）「给我清晰图」。
+
+- 网站上的 `assets/work/code-for-fun/04.jpg` 只有 1264×848，放到整宽会发糊。
+- 换成你今天存的 `MY WORK/Code for fun/exhibition 1.png`（2528×1696），缩到 2000×1342，ffmpeg -q:v 2，约 780KB。media.js 尺寸同步。
+- 同文件夹的 `POP UP_1.png` 是另一张图（展会展位），没有用。
+- 放大对比：招牌上的字和小角色的边缘明显更清楚。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
