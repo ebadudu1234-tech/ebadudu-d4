@@ -1375,18 +1375,35 @@ const project = document.getElementById('project');
 if (project) renderProject(project);
 const about = document.getElementById('about');
 if (about) setupAbout(about);
-/* The contact bar (2026-11-21, after review): a pill fixed at the foot of the WORK page and of every
-   work's page, in the top nav's frosted style, so the way to reach me is always one click away:
-   the email (a mailto link) and the city. Not on About (its last line is the same contact), nor on the
-   home page and the Play Area (one-screen scenes that fill the window) */
+/* The contact line (2026-11-21, after review; restyled 2026-11-22): fixed at the foot of the WORK page
+   and of every work's page, so the way to reach me is always one click away. No pill and no ground:
+   plain 12pt words on the page's margins, my name and the email (a mailto link) on the left, the city
+   on the right. Not on About (its last line is the same contact), nor on the home page and the Play
+   Area (one-screen scenes that fill the window) */
 function setupContactBar() {
   if (!['work', 'project'].includes(document.body.dataset.page)) return;
   const mail = 'ebadudu1234@gmail.com';
   const bar = document.createElement('nav');
   bar.className = 'foot-nav';
   bar.setAttribute('aria-label', t('foot.label', 'Contact'));
-  bar.innerHTML = `<p class="foot-pill"><span class="foot-word">${t('foot.contact', 'Contact')}</span><a class="foot-mail" href="mailto:${mail}">${mail}</a><span class="foot-place">${t('about.place', 'Pasadena, CA')}</span></p>`;
+  bar.innerHTML = `<p class="foot-left"><span class="foot-name">Zihe Wang</span><a class="foot-mail" href="mailto:${mail}">${mail}</a></p><p class="foot-place">${t('about.place', 'Pasadena, CA')}</p>`;
   document.body.append(bar);
+  // over a work's cover the words turn white. The cover's foot is measured once (and on resize); while
+  // scrolling it is only compared with the scroll position, so nothing is measured per frame
+  const cover = document.querySelector('.p-hero');
+  if (!cover) return;
+  let coverFoot = 0, lineAt = 0;
+  const measure = () => {
+    coverFoot = cover.getBoundingClientRect().bottom + scrollY;
+    const r = bar.getBoundingClientRect();
+    lineAt = (r.top + r.bottom) / 2;   // the middle of the words, from the window's top
+    check();
+  };
+  const check = () => bar.classList.toggle('on-cover', scrollY + lineAt < coverFoot);
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  measure();
 }
 setupContactBar();
 const eyesMark = document.getElementById('eyes-mark');
