@@ -1808,3 +1808,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `03fe317` | Code For Fun 公交站换成高清版（1380×1320） |
 | `912a8ee` | Code For Fun 街头屏幕换成新版（2000×688） |
 | `7ce9a31` | Code For Fun 街头屏幕改用新存的 Digital Poster (1)（四张海报，logo 正确） |
+| `271edd9` | About Me 的 CV 区块改成「下载完整简历」链接（Figma CV 导出的 PDF） |
