@@ -6,7 +6,7 @@ const MEDIA = {
     { src: 'assets/work/550-cafe/03.jpg', w: 2000, h: 1116 },
     { src: 'assets/work/550-cafe/04.jpg', w: 1376, h: 768 },
     { src: 'assets/work/550-cafe/05.jpg', w: 896, h: 1200 },
-    { src: 'assets/work/550-cafe/06.jpg', w: 928, h: 1152 },
+    { src: 'assets/work/550-cafe/06.jpg', w: 2000, h: 1334 },
     { src: 'assets/work/550-cafe/07.jpg', w: 1024, h: 1024 },
     { src: 'assets/work/550-cafe/08.jpg', w: 1152, h: 928 },
     { src: 'assets/work/550-cafe/09.jpg', w: 1264, h: 848 },
@@ -180,6 +180,11 @@ const MEDIA = {
     { src: 'assets/work/code-for-fun/25.jpg', w: 1602, h: 2400 },
     { src: 'assets/work/code-for-fun/26.jpg', w: 2000, h: 825 },
     { type: 'video', src: 'assets/work/code-for-fun/18-hover.mp4', poster: 'assets/work/code-for-fun/18-hover-poster.jpg', w: 1920, h: 1080 },
+    // 27: the FLORA canvas, a screen recording with the browser's bars cut off (MY WORK/Code for fun/FLORA - code
+    // for fun … 23-43-41.mp4, 18.7 s, no sound); 28: the final wall and table; 29: the wall of logo sketches
+    { type: 'video', src: 'assets/work/code-for-fun/27.mp4', poster: 'assets/work/code-for-fun/27-poster.jpg', w: 1920, h: 962 },
+    { src: 'assets/work/code-for-fun/28.jpg', w: 1080, h: 1440 },
+    { src: 'assets/work/code-for-fun/29.jpg', w: 1080, h: 1440 },
   ],
   'modular-typefaces': [
     { src: 'assets/work/modular-typefaces/01.jpg', w: 1600, h: 2400 },

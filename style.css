@@ -552,6 +552,10 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .pf-pull { grid-column: 1 / 3; margin: 0; max-width: 24em; padding-right: calc(24 * var(--u)); font-size: var(--t-pull); font-weight: 600; line-height: 1.22; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }   /* bold (Inter SemiBold), the one place the site uses weight */
 .pf-words .p-text { grid-column: 3 / -1; margin: 0; max-width: 36em; font-size: var(--t-body); line-height: 1.45; color: var(--ink); }
 .pf-words + .pf-row { margin-top: max(56px, calc(96 * var(--u))); }
+/* a section that opens with its words (`wordsFirst`, e.g. Process): the wide gap comes before the words,
+   the short one after, so the title belongs to the pictures under it */
+.pf-words.is-open { margin-top: max(56px, calc(96 * var(--u))); }
+.pf-words.is-open + .pf-row { margin-top: max(28px, calc(40 * var(--u))); }
 /* one big frame where pictures take turns (sketch → line → render), and swaps inside a cell */
 .cell.seq .wipe, .cell.swap .wipe { background: #fff; }
 /* the sketch sequences (seq, swap): each picture fades in as a whole over the one before, which stays

@@ -240,13 +240,21 @@ const PROJECTS = [
     // countdown, business cards, letterhead, tote, T-shirt, cap and badges
     // minor: the website on a laptop never gets a row to itself
     minor: [12],
-    sections: [[[0], [4], [5]], [[3], [2]], [[7], [9, 8], [10], [11]], [[13, 14], [12, 16]], [[18]]],
+    // (2026-11-22) the app: the two phones and the laptop in one row ({ row }), each in its own shape ·
+    // off the screen: the kit, then the letterhead set big (21), then the AR glasses and the T-shirt (23)
+    // small, side by side (the letterhead and T-shirt are back in the story at the user's word) ·
+    // the last section is the process: its words come first, titled "Process" (`pulls`), then the FLORA
+    // canvas film as the big picture, then the final wall and the wall of logo sketches side by side
+    sections: [[[0], [4], [5]], [[3], [2]], [[7], [9, 8], [10], [11]], [{ row: [13, 14, 12] }], [[18], [21], [16, 23]], [[27], [28, 29]]],
+    wordsFirst: [5],
+    pulls: { 5: 'Process' },
     blocks: [
       `A 9-year-old wants to play. A parent wants to see what their child actually learned. Most coding platforms are either a game or a textbook; I wanted Code For Fun to answer both.`,
       `The logo is eight soft rings that sit together like a brain and look like toys.`,
       `I gave each of the four classes its own name and poster: Pixel Lab for digital art; Maker Hub for motors, sensors and circuits; Robo Lab for robots; and HTML Hero for real web pages. The posters run on street walls, in the subway and at bus stops.`,
       `I designed the app as the place where both sides meet. Kids get a guide (a small screen with a smiling face between < > brackets that changes color and mood) and a leaderboard that wakes up their wish to win. Parents get charts of each day's learning hours and finished tasks, so they can see how their child is really doing.`,
       `Then the same world goes off the screen: AR glasses, and the Circuit Spark kit, where kids snap together motors, lights, sensors and sound modules to see how electricity works, with no tools or coding needed.`,
+      `I built the image world on an AI canvas in FLORA, and filled a wall with logo sketches, type tests and image styles before I chose the final system.`,
     ],
     text: [
       `Code For Fun is a coding education brand for kids aged 9 and up. Kids want fun, parents want real outcomes, and schools need something that can scale. Most platforms are only playful or too academic. I wanted one brand that is playful but serious.`,

@@ -883,13 +883,15 @@ function renderProject(root) {
         const cell = cellHtml({ kind: ms[0] === 'seq' ? 'seq' : 'pic', m, span: 4, dom: true }, 0);
         return `<div class="pf-row" style="--pc:${col}">${cell}${capOf(ms, () => col)}</div>`;
       }
-      const [a, b] = ms;
-      const ra = ratio(a), rb = ratio(b);
-      if (Math.max(ra, rb) / Math.min(ra, rb) <= 1.35) {
-        const r = Math.sqrt(ra * rb);   // one height for both, between their own
+      const rs = ms.map(ratio);
+      if (ms.length === 2 && Math.max(...rs) / Math.min(...rs) <= 1.35) {
+        const r = Math.sqrt(rs[0] * rs[1]);   // one height for both, between their own
         return `<div class="pf-row pf-pair">${ms.map((m, k) => cellHtml({ kind: 'pic', m, span: 2, r, dom: true }, k)).join('')}${capOf(ms, (k) => (k ? '3 / span 2' : '1 / span 2'))}</div>`;
       }
-      const w = (r) => `calc((100% - var(--pg)) * ${(r / (ra + rb)).toFixed(4)})`;
+      // two of very different shapes, or a row of three written out in data.js ({ row: [a, b, c] }): side by
+      // side at one height, each in its own shape, nothing cut; the widths share the row by shape
+      const sum = rs.reduce((t, r) => t + r, 0);
+      const w = (r) => `calc((100% - ${ms.length - 1} * var(--pg)) * ${(r / sum).toFixed(4)})`;
       return `<div class="pf-row pf-just">${ms.map((m, k) => `<div class="jr-item" style="width:${w(ratio(m))}">${cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, k)}</div>`).join('')}</div>${capOf(ms, () => '1 / -1').replace('p-cap', 'p-cap pf-cap')}`;
     };
     // how a section's pictures fall into rows (2026-11-09): only a landscape picture may stand alone;
@@ -930,6 +932,8 @@ function renderProject(root) {
       const flush = () => { if (run.length) out.push(...(arrange(run) || [])); run = []; };
       sec.forEach((row, r) => {
         if (row === 'seq') { flush(); out.push(['seq']); return; }
+        // { row: [a, b, c] }: a row written out by hand, kept exactly as it is (may hold three)
+        if (row && !Array.isArray(row) && row.row) { flush(); out.push(row.row.map((i) => pool.get(i)).filter(Boolean)); return; }
         const ms = row.flat().map((i) => pool.get(i)).filter(Boolean);
         ms.forEach((m) => run.push({ m, row: r, alone: ms.length === 1 }));
       });
@@ -944,14 +948,17 @@ function renderProject(root) {
       const m = text.match(LANG === 'zh' ? /^.*?[。？！][”’）]?/ : /^.*?[.?!]["”’)]?(?=\s|$)/);
       return m ? [m[0].trim(), text.slice(m[0].length).trim()] : [text, ''];
     };
-    const words = (s) => {
+    const words = (s, open) => {
       const text = p.blocks?.[s];
       if (!text) return '';
       const [pull, rest] = p.pulls?.[s] ? [p.pulls[s], text] : splitFirst(text);
-      return `<div class="pf-words reveal"><p class="pf-pull">${esc(pull)}</p>${rest ? `<p class="p-text">${esc(rest)}</p>` : ''}</div>`;
+      return `<div class="pf-words reveal${open ? ' is-open' : ''}"><p class="pf-pull">${esc(pull)}</p>${rest ? `<p class="p-text">${esc(rest)}</p>` : ''}</div>`;
     };
     return `<div class="p-flow">${p.sections.map((sec, s) => {
       const rows = rowsOf(sec).map(rowOf);
+      // `wordsFirst` (data.js, by section): a section that opens with its words, like a titled chapter
+      // (Code For Fun's Process); every other section shows its first row of pictures before its words
+      if (p.wordsFirst?.includes(s)) return words(s, true) + rows.join('');
       return rows.slice(0, 1).join('') + words(s) + rows.slice(1).join('');
     }).join('')}</div>`;
   };

@@ -1530,6 +1530,35 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 
 - 作品页图注和 Play Area 大图下的图注用同一个变量，一起变。中文同样。
 
+### 3ET. Code For Fun：Process 段、三张一行、信纸大图；5:50 海报换图
+
+需求：
+- （参考图：左「Process」右说明，下面是图）「最后一段帮我放process，视频是大图」，附 FLORA 录屏和两张照片。
+- 「俩手机和一个电脑为一行，然后这张1为大图，这张2为小图」（图 1 信纸名片信封，图 2 T 恤）。
+- 「5；50poster 用这张」（墙面海报）。
+
+**Code For Fun 最后一段 Process**
+- 结构照参考站：先文字行（左边粗体「Process」，右边一句说明），再图。
+  - data.js 新增 `wordsFirst: [5]`（这一段文字在前）和 `pulls: { 5: 'Process' }`；中文「过程」。
+  - 文字在前的段落，大间距放在文字上方（样式 `.pf-words.is-open`）。
+- 视频做大图（整宽）：`27.mp4`，来自 `MY WORK/Code for fun/FLORA - code for fun … 23-43-41.mp4`。
+  - 18.7 秒，无声；1920×962，约 6.7MB。
+  - 录屏顶部 122px 是浏览器的标签栏、地址栏和书签栏，已裁掉，只留 FLORA 画布。
+- 两张照片并排：`28.jpg`（最终展示墙和桌面）、`29.jpg`（logo 草图墙），都是 1080×1440。
+- 说明文字是我按画面写的，可替换：「I built the image world on an AI canvas in FLORA, and filled a wall with logo sketches, type tests and image styles before I chose the final system.」
+
+**Code For Fun 其他调整**
+- 两台手机和笔记本放在同一行：
+  - data.js 新写法 `{ row: [13, 14, 12] }`，这一行按写的原样排，可以放三张；
+  - 各按自身比例、同一高度（1512 宽时手机 265×481，笔记本 856×481）。
+- 信纸那张（21）做整宽大图。
+- T 恤（23）做小图，和 AR 眼镜（16）并排。
+- 这两张之前被另一个对话从叙事里拿掉过，按你的要求放回。
+
+**5:50 Cafe**
+- 街头海报 `06.jpg` 换成 `MY WORK/5：50/Poster Placement.png`：2496×1664 缩到 2000×1334，从竖图变横图。
+- 现在它和 `10.jpg` 同一行、按各自比例并排（海报 962×642）。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
