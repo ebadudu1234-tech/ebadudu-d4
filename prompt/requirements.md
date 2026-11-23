@@ -1593,6 +1593,14 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 比例不变，仍和地铁车厢那张并排（1512 宽时各 697×611）。
 - 同时出现在文件夹里的 `Digital Poster (1).png`（3202×1100，街头屏幕那张的新版）没有动：你只贴了公交站这一张。要一起换的话说一声。
 
+### 3EY. Code For Fun 街头屏幕（digital poster）换图
+
+需求：「digital poster 帮我换了」。
+
+- `assets/work/code-for-fun/11.jpg`（街头电子屏，原来 1601×550）换成 `MY WORK/Code for fun/Digital Poster (1).png`（3202×1100），缩到 2000×688，ffmpeg -q:v 2，约 690KB。media.js 尺寸同步。
+- 比例不变，仍是整宽大图（1512 宽时 1401×482），图注不变。
+- 注意：新图整体更清楚，但放大看，第二块屏幕（HTML HERO）底部的小 logo 文字变成了「CadePerFun」之类的乱码（旧图是正确的「Code For Fun」），路边卡车上的小字也是乱的。正常大小下不明显。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
