@@ -1601,6 +1601,15 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 比例不变，仍是整宽大图（1512 宽时 1401×482），图注不变。
 - 注意：新图整体更清楚，但放大看，第二块屏幕（HTML HERO）底部的小 logo 文字变成了「CadePerFun」之类的乱码（旧图是正确的「Code For Fun」），路边卡车上的小字也是乱的。正常大小下不明显。
 
+### 3EZ. Code For Fun 街头屏幕改用新存的 Digital Poster (1)
+
+需求：「Digital Poster (1)用这张」。
+
+- 你重新存了一个 `MY WORK/Code for fun/Digital Poster (1).png`（8398×2886，36MB，和 `digital poster.png` 是同一个文件）；3EY 用的那版已被改名为 `Digital Poster (2).png`。
+- `assets/work/code-for-fun/11.jpg` 改用这个新文件：缩到 2000×688，ffmpeg -q:v 2，约 660KB。尺寸和比例不变，media.js 不用改。
+- 新版四块屏幕分别是 Code For Fun（拿小车的男孩）、Maker Hub、HTML Hero、Robo Lab 四张海报。屏幕下方的小 logo「Code For Fun」拼写正确、清楚，3EY 里说的乱码问题没有了。
+- 页面检查：加载的是新文件，整宽 1401×482，无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
