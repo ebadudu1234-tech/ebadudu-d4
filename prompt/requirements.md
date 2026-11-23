@@ -1636,6 +1636,21 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 没动的：Lotus 结尾还有不到半秒的黑场（只要求去掉开头）。Play Area 其他带视频的作品（Sonar、Leviairab）开头都直接是画面，不用剪。
 - 验证：两个文件第一帧都是正片画面；Lotus、Octopus 作品页封面影片时长 68.97 / 11.75 秒，从 0 开始，循环，无报错。
 
+### 3FC. 打包时给样式、脚本、图片加版本标记（上传后不再看到旧排版）
+
+需求：上传后打开 `zihewang.site/project.html?p=allodox&from=gallery`，「啥情况，我明明已经打包了」「不对啊」「我的新排版已经不是这样的了」（截图是旧排版：正文一整行、旧字体、没有底部联系行）。另：「帮我打一个新包deployv5」。
+
+- 原因：服务器上的文件是新的（把线上的 style.css、main.js、data.js、i18n.js、media.js、play.js 和五个页面下载下来，和包逐个比对，一致；页面只多了 Netlify 自己改写的链接和徽标脚本）。但 `_headers` 让浏览器把样式和脚本缓存 1 小时、图片视频缓存 1 天，所以刚上传完，之前看过网站的浏览器会拿到新页面 + 旧样式旧脚本。
+- 修法（`tools/make-deploy.ps1`，只改包，不改源文件）：
+  - 包里的五个页面引用 `style.css`、`main.js`、`play.js`、`data.js`、`i18n.js`、`media.js` 时都带上 `?v=<文件哈希前 8 位>`。文件一变，地址就变，浏览器立刻取新的；没变的继续用缓存。页面本身 Netlify 每次都会向服务器确认（max-age=0）。
+  - 包里的 `media.js` 里 238 个作品图片 / 视频地址同样带上 `?v=<哈希>`，同名替换的图和重剪的片子上传后也立刻生效。
+  - 没加标记的：封面缩略图（`assets/thumbs`）、Play Area 的小图（`assets/sheet`）、字体、模型、logo，这些很少换，仍按 1 天缓存。
+- 新包：`E:\Homework\NB web\deployv5`（474 个文件，182.8 MB）。`deploy-D4` 是加标记之前打的，不要再传那个。
+- 验证：
+  - 包和源文件逐个比对：去掉标记后 474 个文件全部一致，引用的文件没有缺失。
+  - 用临时本地服务器直接打开包（1512×900）：Allodox 页是新排版（左边加粗引言、右边正文、Inter、底部联系行），Work、About、首页、Lotus、5:50 Cafe、Code For Fun、Play Area 图片视频都能加载，无报错。
+- 另外发现：线上页面右下角有「Powered by Netlify」徽标，盖住联系行右边的城市。这是 Netlify 给免费方案公开站点加的，不在包里；要去掉需在 Netlify 的 Project configuration 里关闭「Powered by Netlify badge」。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
