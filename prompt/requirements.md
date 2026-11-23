@@ -1622,6 +1622,20 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 注意：这份 PDF 上有手机号（之前 3DB 特意没把电话放到公开网页上），头衔写的是「UI DESIGNER」，网站现在是「Graphic Designer」；教育一栏没有 GPA。要改的话在 Figma 里改完重新导出，覆盖同名文件即可。
 - 验证：中英文、1512×900 / 834×1112 / 390×844 三种宽度，无横向溢出；PDF 请求 200。
 
+### 3FB. Lotus、Artificial Octopus 两段片子去掉片头的白屏和黑屏
+
+需求：「play area的两段视频把白色和前面黑色的几秒钟删了，直接开始正片」。
+
+- Play Area 里是整段影片的只有这两件：`assets/work/lotus/01.mp4` 和 `assets/work/ocupus/01.mp4`。两段开头都是约 4 秒白屏加 1–2 秒黑屏：Lotus 正片从第 184 帧（6.14 秒）开始，Octopus 从第 177 帧（5.91 秒）开始。
+- 从原片重新剪（`MY WORK/lotus/zihe_3dmotion_final.mp4`、`MY WORK/ocupus motion/ocupus_title2.mp4`），第一帧就是正片：
+  - Lotus：75.1 秒 → 68.97 秒，1920×1080，29.97fps，H.264（nvenc cq 28），无声，23.2MB（原来 23.3MB）。
+  - Octopus：17.65 秒 → 11.75 秒，同规格（cq 31，最高 4 Mbps），5.3MB（原来 4.6MB）。
+  - 和原片比的 SSIM：Lotus 0.992（旧版 0.975），Octopus 0.970（旧版 0.929），都比之前清楚。
+- `data.js`：这两件作品原来靠 `start: 6.5` / `start: 5.6` 在作品页跳过片头，现在片子本身没有片头了，这两个值删掉（否则会把正片跳掉 6 秒）。作品页封面影片从 0 秒开始循环。
+- 封面图（`01-poster.jpg`）本来就是正片画面，不用换。
+- 没动的：Lotus 结尾还有不到半秒的黑场（只要求去掉开头）。Play Area 其他带视频的作品（Sonar、Leviairab）开头都直接是画面，不用剪。
+- 验证：两个文件第一帧都是正片画面；Lotus、Octopus 作品页封面影片时长 68.97 / 11.75 秒，从 0 开始，循环，无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

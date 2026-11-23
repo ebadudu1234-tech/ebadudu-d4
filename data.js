@@ -173,7 +173,7 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'lotus', title: 'Lotus Cigarette', year: 2026, tags: ['3D', 'MOTION'], cover: 0, start: 6.5, color: '#ca87a8', ink: '#2e4804',
+    slug: 'lotus', title: 'Lotus Cigarette', year: 2026, tags: ['3D', 'MOTION'], cover: 0, color: '#ca87a8', ink: '#2e4804',
     subtitle: '3D motion graphics',
     captions: {
       0: `The cigarette is built from tobacco, paper and a filter, then a lotus grows from it.`,
@@ -184,7 +184,7 @@ const PROJECTS = [
     ],
   },
   {
-    slug: 'ocupus', title: 'Artificial Octopus', year: 2026, tags: ['3D', 'MOTION'], cover: 0, start: 5.6, color: '#050869', ink: '#ba7699',
+    slug: 'ocupus', title: 'Artificial Octopus', year: 2026, tags: ['3D', 'MOTION'], cover: 0, color: '#050869', ink: '#ba7699',
     subtitle: '3D motion title sequence',
     captions: {
       0: `The camera slides along the tentacle's glass-like rings.`,
