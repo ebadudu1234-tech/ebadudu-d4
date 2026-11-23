@@ -1785,3 +1785,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `164bc1d` | Code For Fun 套件盒子换成新渲染图（修正 Paly → Play） |
 | `ba5ec8e` | Code For Fun 前台换成蓝色大堂新图 |
 | `03fe317` | Code For Fun 公交站换成高清版（1380×1320） |
+| `912a8ee` | Code For Fun 街头屏幕换成新版（2000×688） |
