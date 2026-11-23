@@ -1577,6 +1577,14 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 比例从 3:2 变成 4:3，仍是整宽大图（1512 宽时 1401×1051）。图注不变。
 - 页面检查：加载的是新图，无报错。
 
+### 3EW. Code For Fun 前台换图
+
+需求：（蓝色大堂前台图）「替换前台」。
+
+- `assets/work/code-for-fun/05.jpg`（前台，原来是暖色木地板版本，1584×672）换成 `MY WORK/Code for fun/Image 8.png`（4546×1928），缩到 2000×848，ffmpeg -q:v 2，约 510KB。media.js 尺寸同步。
+- 文件夹里同时有 `Image 7.png` 和 `Image 8.png` 两个版本。和你贴的图逐像素比对后，Image 8 完全一致（墙上是真正的像素 logo）；Image 7 是早一版，logo 是普通字体，没有用。
+- 比例几乎没变，仍是整宽大图（1512 宽时 1401×594）。图注「The front desk carries the promise…」仍然对得上（前台上就写着这句），不改。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
