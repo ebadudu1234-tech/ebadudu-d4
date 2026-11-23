@@ -1839,3 +1839,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `7ce9a31` | Code For Fun 街头屏幕改用新存的 Digital Poster (1)（四张海报，logo 正确） |
 | `271edd9` | About Me 的 CV 区块改成「下载完整简历」链接（Figma CV 导出的 PDF） |
 | `cb0313d` | Lotus、Artificial Octopus 两段片子去掉片头白屏和黑屏，从正片开始 |
+| `08a311f` | 打包脚本给样式、脚本、图片地址加版本标记，上传后不再看到缓存的旧排版 |
