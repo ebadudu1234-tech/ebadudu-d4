@@ -26,11 +26,11 @@
 
 <!-- About Me, after the split page on alexandregellard.studio: everything on the left (columns 1–2), on one
      screen with no scrolling (2026-11-09); the toys on the right (from column 3 to the edge of the screen),
-     floating and dodging the mouse, as before. The left half has four bands on the grid's own two columns:
-     the title; the statement (the first paragraph in column 1, the other two in column 2); at the foot,
-     under a hairline, the CV (experience in column 1, education and software in column 2); and the place
-     and email on the foot line. Every sentence of the statement is its own, word for word (rewritten
-     2026-10-19, edited 2026-11-02 as marked on the printed page). The email is the only link. -->
+     floating and dodging the mouse, as before. The left half has three bands on the grid's own two columns:
+     the title; the statement (the first paragraph in column 1, the other two in column 2); and the foot
+     line: the place and email in column 1, the link that downloads the full CV in column 2 (2026-11-23:
+     the CV used to be printed here, now it is the PDF). Every sentence of the statement is its own, word
+     for word (rewritten 2026-10-19, edited 2026-11-02 as marked on the printed page). -->
 <main class="g about ab-split" id="about">
   <div class="ab-text">
     <h1 class="ab-title reveal" data-i18n="about.title">I Run on Toy Energy</h1>
@@ -39,26 +39,8 @@
       <p class="ab-small" data-i18n="about.small">I used to think graphic design was mostly about making things look better, about effects, and how to make an image look cooler. Now I care more about what happens before the image is made: how to frame it and add emotion to it.</p>
       <p class="ab-closing" data-i18n="about.closing">A good toy does not need a manual to make someone smile. You just feel it. That is what I want people to experience from my design work, and maybe it will even earn a place on someone's shelf.</p>
     </div>
-    <!-- the CV (Figma "CV — Zihe Wang"): experience, education, software; no phone number -->
-    <div class="ab-cv" role="group" aria-label="CV" data-i18n-label="about.cv">
-      <section class="ab-cv-group">
-        <h2 class="mono ab-cv-head" data-i18n="about.cv.exp">Experience</h2>
-        <p class="ab-cv-item"><span class="mono ab-cv-when" data-i18n="about.cv.exp1.when">Jul – Oct 2023</span><span class="ab-cv-name" data-i18n="about.cv.exp1.role">Game UI Designer, iDreamSky</span><span class="ab-cv-note" data-i18n="about.cv.exp1.note">Event pages, the character selection screen and the Detective Conan crossover for the China edition of Subway Surfers.</span></p>
-        <p class="ab-cv-item"><span class="mono ab-cv-when" data-i18n="about.cv.exp2.when">Dec 2022 – Jun 2023</span><span class="ab-cv-name" data-i18n="about.cv.exp2.role">UI Design Intern, Shanghai Yitan Network Technology</span><span class="ab-cv-note" data-i18n="about.cv.exp2.note">Core screens, user flows and components for an early-stage team's MVP mobile app, and event graphics for the voice-based social app Yu'er.</span></p>
-      </section>
-      <div class="ab-cv-side">
-        <section class="ab-cv-group">
-          <h2 class="mono ab-cv-head" data-i18n="about.cv.edu">Education</h2>
-          <p class="ab-cv-item"><span class="mono ab-cv-when" data-i18n="about.cv.edu1.when">2025 – 2027 (expected)</span><span class="ab-cv-name" data-i18n="about.cv.edu1.role">MFA in Graphic Design, ArtCenter College of Design</span><span class="ab-cv-note" data-i18n="about.cv.edu1.note">Pasadena, CA · GPA 3.84</span></p>
-          <p class="ab-cv-item"><span class="mono ab-cv-when" data-i18n="about.cv.edu2.when">2021 – 2025</span><span class="ab-cv-name" data-i18n="about.cv.edu2.role">B.A. in Environmental Design, Jimei University</span><span class="ab-cv-note" data-i18n="about.cv.edu2.note">Xiamen, China</span></p>
-        </section>
-        <section class="ab-cv-group">
-          <h2 class="mono ab-cv-head" data-i18n="about.cv.soft">Software</h2>
-          <p class="ab-cv-item ab-cv-tools" data-i18n="about.cv.tools">Figma, Sketch, Photoshop, Illustrator, After Effects, Cinema 4D, Blender, SketchUp, AutoCAD, Unity, p5.js, Claude Code, Codex, FLORA AI, Basecamp, Feishu (Lark)</p>
-        </section>
-      </div>
-    </div>
-    <p class="mono ab-contact reveal" style="--d:.28s"><span data-i18n="about.place">Pasadena, CA</span> · <a class="ab-mail" href="mailto:ebadudu1234@gmail.com">ebadudu1234@gmail.com</a></p>
+    <!-- the foot line. The full CV is the PDF exported from Figma "CV — Zihe Wang" (assets/Zihe-Wang-CV.pdf) -->
+    <p class="mono ab-contact reveal" style="--d:.2s"><span class="ab-where"><span data-i18n="about.place">Pasadena, CA</span> · <a class="ab-mail" href="mailto:ebadudu1234@gmail.com">ebadudu1234@gmail.com</a></span><a class="ab-cv-link" href="assets/Zihe-Wang-CV.pdf" download="Zihe-Wang-CV.pdf" type="application/pdf" data-i18n="about.cv.link">Download full CV</a></p>
   </div>
   <!-- my photo in the middle of the panel; the toys float around it on their own beat, slip away from
        the mouse (or a finger) and drift home -->

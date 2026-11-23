@@ -1610,6 +1610,18 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 新版四块屏幕分别是 Code For Fun（拿小车的男孩）、Maker Hub、HTML Hero、Robo Lab 四张海报。屏幕下方的小 logo「Code For Fun」拼写正确、清楚，3EY 里说的乱码问题没有了。
 - 页面检查：加载的是新文件，整宽 1401×482，无报错。
 
+### 3FA. About Me 的 CV 区块改成「下载完整简历」链接
+
+需求：（截图：About 页底部的 Experience / Education / Software 三组）「移除这一部分，变成下载full cv的连接」，随后发来 Figma 的 CV 截图。
+
+- 删掉 `about.html` 里整个 `.ab-cv` 区块（工作经历、教育、软件）和上面的细线。
+- 完整简历文件：Figma「CV — Zihe Wang」（rG3bmi4VQSxntJH0FiPCVm，Letter 画板 26:4）直接导出的 PDF，放在 `assets/Zihe-Wang-CV.pdf`（约 990KB，文字可选可搜）。内容没有改动。
+- 链接放在底部那一行：第 1 列仍是「Pasadena, CA · 邮箱」，第 2 列（和右边两段自我介绍左对齐）是「Download full CV ↓」，中文「下载完整简历 ↓」。字号、字体和联系行一致，墨色，常驻下划线（这一页唯一的操作），悬停时箭头下沉 3px。`download` 属性，点了直接存成 `Zihe-Wang-CV.pdf`。
+- 页面仍是一屏不滚动（1512×900 时页面高度 900）。平板 / 竖屏：联系行和链接同一行排开；手机：链接在联系行下面。
+- 清理：`style.css` 的 `.ab-cv*` 规则、`--ab-cv` 变量、中文覆盖；`i18n.js` 的 `about.cv.*` 全部删掉，只留 `about.place` 和新增的 `about.cv.link`。
+- 注意：这份 PDF 上有手机号（之前 3DB 特意没把电话放到公开网页上），头衔写的是「UI DESIGNER」，网站现在是「Graphic Designer」；教育一栏没有 GPA。要改的话在 Figma 里改完重新导出，覆盖同名文件即可。
+- 验证：中英文、1512×900 / 834×1112 / 390×844 三种宽度，无横向溢出；PDF 请求 200。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

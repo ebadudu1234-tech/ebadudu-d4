@@ -64,21 +64,8 @@ const ZH = {
     'about.small': '以前我觉得，平面设计主要就是让东西更好看：加效果，让一张图更酷。现在我更在意图像出现之前的事：怎么搭好它的框架，怎么把情感放进去。',
     'about.closing': '好玩具不需要说明书，就能让人笑出来，那种感觉不用解释。我希望我的设计也能给人这种感觉，说不定，还能在谁的架子上占一个位置。',
     'about.portrait': 'Zihe Wang 戴着墨镜，坐在海边的悬崖上',
-    // the CV on the About page
-    'about.cv': '履历', 'about.place': '加州帕萨迪纳',
-    'about.cv.exp': '工作经历', 'about.cv.edu': '教育', 'about.cv.exh': '展览', 'about.cv.soft': '软件', 'about.cv.lang': '语言',
-    'about.cv.exp1.when': '2023 年 7 月 – 10 月', 'about.cv.exp1.role': '游戏 UI 设计师，创梦天地',
-    'about.cv.exp1.note': '为《地铁跑酷》中国版设计活动页面、角色选择界面，以及与《名侦探柯南》联动的界面。',
-    'about.cv.exp2.when': '2022 年 12 月 – 2023 年 6 月', 'about.cv.exp2.role': 'UI 设计实习生，Shanghai Yitan Network Technology',
-    'about.cv.exp2.note': '给一个初创团队的 MVP 手机应用做核心页面、用户流程和组件，也给语音社交应用 Yu\'er 做活动图。',
-    'about.cv.edu1.when': '2025 – 2027（预计）', 'about.cv.edu1.role': '平面设计 MFA，ArtCenter 设计学院', 'about.cv.edu1.note': '加州帕萨迪纳 · GPA 3.84',
-    'about.cv.edu2.when': '2021 – 2025', 'about.cv.edu2.role': '环境设计学士，集美大学', 'about.cv.edu2.note': '中国厦门',
-    'about.cv.exh1.when': '2026 年 6 月 – 12 月', 'about.cv.exh1.role': 'ArtCenter 学生画廊', 'about.cv.exh1.note': 'Under the Cyber Skin（书和海报）、5:50 Cafe（海报）',
-    'about.cv.exh2.when': '2026 年 1 月 – 6 月', 'about.cv.exh2.role': 'ArtCenter 学生画廊', 'about.cv.exh2.note': 'Code For Fun（海报）',
-    'about.cv.soft1': 'UI 与原型', 'about.cv.soft2': '平面设计', 'about.cv.soft3': '动态与三维', 'about.cv.soft4': '空间与 CAD',
-    'about.cv.soft5': '创意编程与 AI', 'about.cv.soft6': '协作工具', 'about.cv.soft6.tools': 'Basecamp、飞书（Lark）',
-    'about.cv.tools': 'Figma、Sketch、Photoshop、Illustrator、After Effects、Cinema 4D、Blender、SketchUp、AutoCAD、Unity、p5.js、Claude Code、Codex、FLORA AI、Basecamp、飞书（Lark）',
-    'about.cv.lang1': '中文普通话（母语）、英语（流利）',
+    // the About page's foot line: the place, and the link that downloads the full CV (a PDF, in English)
+    'about.place': '加州帕萨迪纳', 'about.cv.link': '下载完整简历',
   },
 
   pages: {

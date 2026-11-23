@@ -94,8 +94,7 @@
 :root:lang(zh) .p-sub { font-size: clamp(17px, calc(19 * var(--u)), 24px); line-height: 1.6; }
 :root:lang(zh) :is(.p-cap, .lb-cap) { line-height: 1.7; }
 :root:lang(zh) .tags li { font-size: clamp(13px, calc(13.5 * var(--u)), 16px); letter-spacing: 0; }
-:root:lang(zh) :is(.ab-cv-head, .ab-cv-when) { font-size: var(--t-label); letter-spacing: .02em; }
-:root:lang(zh) .ab-cv-item { line-height: 1.6; }
+:root:lang(zh) .ab-cv-link { letter-spacing: .02em; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -587,16 +586,16 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
   --ab-title: clamp(32px, calc(56 * var(--a)), 76px);   /* one line: the title is about 11.4 times its size wide */
   --ab-cap: calc(var(--ab-title) * .125);
   --ab-body: clamp(12px, calc(17 * var(--a)), 21px);   /* the site's reading size (--t-body), on this page's own unit */
-  --ab-cv: clamp(11.5px, calc(14.5 * var(--a)), 18px);
   min-height: 100vh; min-height: 100svh; align-items: stretch;   /* a very short screen grows the page rather than overlap */
 }
-/* the left half, on the grid's own columns 1 and 2, in four bands: the title, the statement, (room), the
-   CV at the foot, the place and email on the foot line. The text keeps 36pt clear of the toys' panel */
+/* the left half, on the grid's own columns 1 and 2, in three bands: the title, the statement, (room),
+   and the foot line: the place and email in column 1, the full CV's download link in column 2. The text
+   keeps 36pt clear of the toys' panel */
 .ab-text {
   grid-column: 1 / 3;
   display: grid;
   grid-template-columns: subgrid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   min-height: 100vh; min-height: 100svh;
   padding: calc(var(--top) - 28 * var(--u)) calc(36 * var(--u)) var(--ab-foot) 0;
 }
@@ -608,19 +607,15 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .ab-more { grid-column: 2; display: grid; align-content: start; gap: calc(12 * var(--a)); }
 .ab-intro, .ab-small, .ab-closing { margin-bottom: 0; font-size: var(--ab-body); line-height: 1.4; color: var(--ink); text-wrap: pretty; }
 .ab-small, .ab-closing { margin-top: 0; }
-/* the CV at the foot, read like a spec sheet under one hairline: experience in column 1, education and
-   software in column 2. Three levels only, by colour and face, never weight: grey monospace labels, the
-   name in ink, the note in grey */
-.ab-cv { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: subgrid; align-items: start; padding-top: calc(16 * var(--a)); border-top: 1px solid var(--line); }
-.ab-cv > .ab-cv-group { grid-column: 1; padding-right: calc(24 * var(--u)); }
-.ab-cv-side { grid-column: 2; display: grid; gap: calc(22 * var(--a)); }
-.ab-cv-group { display: grid; gap: calc(12 * var(--a)); }
-.ab-cv-head { margin: 0; font-size: var(--t-micro); font-weight: 400; line-height: 1.4; letter-spacing: .06em; color: var(--ink); }
-.ab-cv-item { margin: 0; font-size: var(--ab-cv); line-height: 1.38; color: var(--ink); text-wrap: pretty; }
-.ab-cv-when, .ab-cv-name, .ab-cv-note { display: block; }
-.ab-cv-when { margin-bottom: 2px; font-size: var(--t-micro); line-height: 1.4; }
-.ab-cv-note { color: var(--muted); }
-.ab-contact { grid-column: 1 / -1; grid-row: 5; margin-top: calc(22 * var(--a)); color: var(--ink); }
+/* the foot line, on the statement's two columns: where I am and my email under the first, the link that
+   downloads the full CV (a PDF) under the second. The CV link is the one thing to do here, so it alone
+   wears its underline all the time, and its arrow dips when pointed at */
+.ab-contact { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: subgrid; align-items: baseline; margin-top: calc(22 * var(--a)); color: var(--ink); }
+.ab-where { grid-column: 1; padding-right: calc(24 * var(--u)); }
+.ab-cv-link { grid-column: 2; justify-self: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; transition: opacity .2s; }
+.ab-cv-link::after { content: '\2193'; text-decoration: none; display: inline-block; margin-left: .5em; transition: transform .3s var(--ease-out); }
+.ab-cv-link:hover::after { transform: translateY(3px); }
+.ab-cv-link:active { opacity: .6; }
 .ab-mail { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
 .ab-mail:hover { background-size: 100% 1px; }
 .ab-mail:active { opacity: .6; }
@@ -875,28 +870,28 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .p-next .mono, .p-next a { grid-column: 1 / -1; }
   .p-next a { margin-top: 10px; }
   /* ABOUT on a phone: one screen cannot hold it all, so the page scrolls again: the text in one column
-     (the statement, then the CV, each group under the last), then the toys' panel at full width */
-  .ab-split { --a: 1px; --ab-title: 40px; --ab-body: 16px; --ab-cv: 14px; }
+     (the statement, then the place and email, then the CV link), then the toys' panel at full width */
+  .ab-split { --a: 1px; --ab-title: 40px; --ab-body: 16px; }
   .ab-text { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 0; padding: var(--top) 0 40px; }
   .ab-intro, .ab-more { margin-top: 20px; padding-right: 0; }
   .ab-more { margin-top: 12px; }
-  .ab-cv { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
-  .ab-cv > .ab-cv-group, .ab-cv-side { grid-column: 1; padding-right: 0; }
+  .ab-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 36px; }
+  .ab-where { padding-right: 0; }
   .ab-panel { grid-column: 1 / -1; position: relative; top: auto; margin: 0; height: 70svh; }
   .ab-portrait { width: min(calc((100% - var(--g)) / 2), 46svh); }
 }
 
 /* ABOUT on a tablet or a narrow window (2026-11-18): squeezed onto one screen its text fell to 12px, so
    between a phone and about 1100px, and on any upright screen, it scrolls like the phone's: the
-   statement in one column at the reading size, the CV in two columns under it, then the toys' panel */
+   statement in one column at the reading size, the foot line (place, email, CV link) under it, then the
+   toys' panel */
 @media (min-width: 721px) and (max-width: 1100px), (min-width: 721px) and (orientation: portrait) {
-  .ab-split { --a: 1px; --ab-title: 48px; --ab-body: 16px; --ab-cv: 14px; }
+  .ab-split { --a: 1px; --ab-title: 48px; --ab-body: 16px; }
   .ab-text { grid-column: 1 / -1; display: flex; flex-direction: column; min-height: 0; padding: var(--top) 0 48px; }
   .ab-intro, .ab-more { max-width: 40em; margin-top: 20px; padding-right: 0; }
   .ab-more { margin-top: 12px; }
-  .ab-cv { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; margin-top: 40px; }
-  .ab-cv > .ab-cv-group { grid-column: 1; padding-right: 0; }
-  .ab-cv-side { grid-column: 2; }
+  .ab-contact { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 40px; }
+  .ab-where { padding-right: 0; }
   .ab-panel { grid-column: 1 / -1; position: relative; top: auto; margin: 0; height: 70svh; }
   .ab-portrait { width: min(calc((100% - var(--g)) / 3), 46svh); }
 }
