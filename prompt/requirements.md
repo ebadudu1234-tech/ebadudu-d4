@@ -1758,3 +1758,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `e3a126c` | 图注字号跟着屏幕连续变化（12–18px） |
 | `613fda5` | Code For Fun：Process 段（视频大图）、手机和电脑三张一行、信纸大图 T 恤小图；5:50 街头海报换图 |
 | `3dff292` | Code For Fun 快闪店图换成清晰版（2000×1342） |
+| `164bc1d` | Code For Fun 套件盒子换成新渲染图（修正 Paly → Play） |
