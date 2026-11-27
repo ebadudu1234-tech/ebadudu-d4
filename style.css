@@ -401,6 +401,13 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .eyes-mark circle { fill: var(--ink); }   /* black and white (2026-11-09): a black ball */
 .eyes-mark .cool-fill { fill: var(--bg); }   /* white lenses */
 .eyes-mark .cool-line { fill: none; stroke: var(--bg); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }   /* the bridge and the smile */
+/* its small acts (2026-11-27, main.js setupEyes): under the glasses, two white eyes and the arch one of
+   them closes into when it winks; and a tilt of the head. The ball is round, so turning it never leaves
+   the headline's line (which clips) */
+.eyes-mark .cool-eyes { fill: var(--bg); }
+.eyes-mark .cool-wink { fill: none; stroke: var(--bg); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.eyes-mark.is-tilt svg { animation: eyes-tilt .7s var(--ease-out); }
+@keyframes eyes-tilt { 0%, 100% { transform: rotate(0); } 22% { transform: rotate(-18deg); } 52% { transform: rotate(14deg); } 78% { transform: rotate(-6deg); } }
 /* the second line: what I am good at, under the headline */
 .headline-sub { grid-column: 1 / 4; grid-row: 2; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, calc(40 * var(--u)), 56px); line-height: 1.2; color: var(--ink); }   /* in the headline's own face and size (2026-11-09) */
 /* the GALLERY / INDEX switch ends on the right margin, level with the foot of the headline */
