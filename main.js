@@ -1437,9 +1437,9 @@ if (project) renderProject(project);
 const about = document.getElementById('about');
 if (about) setupAbout(about);
 /* The contact line (2026-11-21, after review; restyled 2026-11-22): fixed at the foot of the WORK page
-   and of every work's page, so the way to reach me is always one click away. No pill and no ground:
-   plain 12pt words on the page's margins, my name and the email (a mailto link) on the left, the city
-   on the right. Not on About (its last line is the same contact), nor on the home page and the Play
+   and of every work's page, so the way to reach me is always one click away. No pill: a slim white bar
+   with a hairline on top (2026-11-27, style.css .foot-nav), my name and the email (a mailto link) on the
+   left, the city on the right, in small capital labels. Not on About (its last line is the same contact), nor on the home page and the Play
    Area (one-screen scenes that fill the window) */
 function setupContactBar() {
   if (!['work', 'project'].includes(document.body.dataset.page)) return;

@@ -195,19 +195,16 @@ body.show-grid .guides { display: grid; }
 .nav ul a[aria-current="page"] { background: var(--ink); color: #fff; }
 .nav ul a[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .nav .no { margin-right: 6px; font-family: var(--font-mono); font-size: var(--t-micro); opacity: .5; }
-/* the contact line (2026-11-21; restyled 2026-11-22, main.js setupContactBar): fixed at the foot of the
-   WORK page and of every work's page, on the page's own margins: my name and the email on the left,
-   the city on the right. No pill: 12pt words in ink.
-   (2026-11-27) The words used to float on whatever scrolled under them, and landed on the works' names
-   and tags. Now the line sits lower, close to the window's foot, and the page fades to white behind it
-   (.foot-nav::before): what scrolls under the words is already white there, so nothing is ever read
-   through them. No box and no edge, only the page thinning out at its foot. Over a work's cover the
-   fade is off and the words are white, as before */
-.foot-nav { --foot: max(10px, calc(12 * var(--u))); position: fixed; inset: auto 0 var(--foot) 0; z-index: 50; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-inline: var(--m); font-size: clamp(12px, calc(12 * var(--u)), 15px); line-height: 1.4; color: var(--ink); text-shadow: 0 0 1px #fff, 0 0 6px rgba(255, 255, 255, .95), 0 0 14px rgba(255, 255, 255, .8); pointer-events: none; transition: color .3s ease, text-shadow .3s ease; animation: foot-in .7s var(--ease-settle) .6s both; }
-.foot-nav::before { content: ''; position: absolute; z-index: -1; inset: -32px 0 calc(-1 * var(--foot)) 0; background: linear-gradient(to top, var(--bg) calc(var(--foot) + 1.4em + 6px), rgba(255, 255, 255, 0)); transition: opacity .3s ease; }
-.foot-nav.on-cover::before { opacity: 0; }
-/* while a work's cover is under it (main.js): white words with a soft dark glow */
-.foot-nav.on-cover { color: #fff; text-shadow: 0 0 1px rgba(0, 0, 0, .5), 0 0 8px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .35); }
+/* the contact bar (2026-11-21, main.js setupContactBar; this form 2026-11-27): fixed at the foot of the
+   WORK page and of every work's page, so the way to reach me is always one click away. A slim white
+   bar across the window with one hairline on top, like the foot of a printed page: my name and the
+   email on the left, the city on the right, in the site's small capital labels (the same as the foot
+   line of About). The page scrolls under it and is cut clean at the hairline, so nothing is ever read
+   through the words. (Before: plain words floating on the page, which landed on the works' names and
+   tags; then a fade to white behind them, which looked like fog.) No pill */
+.foot-nav { position: fixed; inset: auto 0 0 0; z-index: 50; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: max(9px, calc(11 * var(--u))) var(--m); border-top: 1px solid var(--line); background: var(--bg); font-family: var(--font-mono); font-size: var(--t-label); line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); pointer-events: none; transition: color .3s ease, background-color .3s ease, border-color .3s ease, text-shadow .3s ease; animation: foot-in .7s var(--ease-settle) .6s both; }
+/* while a work's cover is under it (main.js): no bar, white words with a soft dark glow on the picture */
+.foot-nav.on-cover { border-color: transparent; background-color: transparent; color: #fff; text-shadow: 0 0 1px rgba(0, 0, 0, .5), 0 0 8px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .35); }
 @keyframes foot-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: none; } }
 .foot-nav p { margin: 0; white-space: nowrap; }
 .foot-left { display: flex; gap: 1.2em; }
