@@ -1067,7 +1067,7 @@ function peekBelow(head) {
     // as far as shows the whole name with a little air under it; never more than a third of the screen
     // (the contact bar sits fixed at the foot, so the name has to clear it, not just the screen's edge)
     const bar = document.querySelector('.foot-nav');   // the bar's own box, not the pill, which may still be rising in
-    const floor = bar ? bar.getBoundingClientRect().top : innerHeight;
+    const floor = bar ? bar.offsetTop : innerHeight;   // where the line rests (it is not showing yet)
     const by = Math.min(innerHeight * 0.33, name.getBoundingClientRect().bottom + 20 - floor);
     if (by < 24) return stop();   // the name already shows
     const from = scrollY, t0 = performance.now(), run = 1100;
@@ -1437,10 +1437,14 @@ if (project) renderProject(project);
 const about = document.getElementById('about');
 if (about) setupAbout(about);
 /* The contact line (2026-11-21, after review; restyled 2026-11-22): fixed at the foot of the WORK page
-   and of every work's page, so the way to reach me is always one click away. No pill: a slim white bar
-   with a hairline on top (2026-11-27, style.css .foot-nav), my name and the email (a mailto link) on the
-   left, the city on the right, in small capital labels. Not on About (its last line is the same contact), nor on the home page and the Play
-   Area (one-screen scenes that fill the window) */
+   and of every work's page, so the way to reach me is always one click away. No pill and no ground:
+   plain 12pt words on the page's margins, my name and the email (a mailto link) on the left, the city
+   on the right. Not on About (its last line is the same contact), nor on the home page and the Play
+   Area (one-screen scenes that fill the window).
+   When it shows (2026-11-29): not when the page opens, where on WORK it sat on the first works' names.
+   It comes in once the visitor has scrolled down 40% of a screen, and leaves again near the top. That
+   is further than a work page's own peek (peekBelow, a third of a screen at most), so the peek alone
+   does not bring it in */
 function setupContactBar() {
   if (!['work', 'project'].includes(document.body.dataset.page)) return;
   const mail = 'ebadudu1234@gmail.com';
@@ -1449,6 +1453,10 @@ function setupContactBar() {
   bar.setAttribute('aria-label', t('foot.label', 'Contact'));
   bar.innerHTML = `<p class="foot-left"><span class="foot-name">Zihe Wang</span><a class="foot-mail" href="mailto:${mail}">${mail}</a></p><p class="foot-place">${t('about.place', 'Pasadena, CA')}</p>`;
   document.body.append(bar);
+  const show = () => bar.classList.toggle('is-shown', scrollY > innerHeight * 0.4);
+  addEventListener('scroll', show, { passive: true });
+  addEventListener('resize', show);
+  show();
   // over a work's cover the words turn white. The cover's foot is measured once (and on resize); while
   // scrolling it is only compared with the scroll position, so nothing is measured per frame
   const cover = document.querySelector('.p-hero');
@@ -1456,8 +1464,7 @@ function setupContactBar() {
   let coverFoot = 0, lineAt = 0;
   const measure = () => {
     coverFoot = cover.getBoundingClientRect().bottom + scrollY;
-    const r = bar.getBoundingClientRect();
-    lineAt = (r.top + r.bottom) / 2;   // the middle of the words, from the window's top
+    lineAt = bar.offsetTop + bar.offsetHeight / 2;   // the middle of the words, from the window's top (where the line rests, whether or not it is showing)
     check();
   };
   const check = () => bar.classList.toggle('on-cover', scrollY + lineAt < coverFoot);
