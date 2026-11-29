@@ -42,6 +42,53 @@
    ========================================================= */
 const PROJECTS = [
   {
+    // Mercer Labs (2026-11-29): a rebrand proposal, with the tools written for it. The words are the
+    // user's own (their answers, their Figma pages and the tools' README files), one paragraph per
+    // section; the first sentence of each is its pull quote (main.js splitFirst), so there are no `pulls`.
+    // Pictures: assets/work/mercer-labs, from E:\Homework\TYPE5 (_portfolio_assets, mockup). MIRO3 and the
+    // transition editor are the screenshots in _portfolio_assets (the ones on the Figma portfolio's slides);
+    // Grid Type Lab is a real screenshot of the tool running (headless Edge, 1600x1000 at 2x). The website
+    // and the phones are the mockups from the Figma portfolio "Zihe Wang — Portfolio v1" (slides 10 and 11,
+    // exported one by one and set on the deck's dark ground), at the user's word.
+    // 0 facade (the cover and the hero) · 1-4 MIRO3 exports · 5 MIRO3 · 6 transition editor · 7 its MIRO
+    // transition · 8 Grid Type Lab with the logo's words · 9 its whole glyph set · 10-13 SCENIUS posters ·
+    // 14 side wall · 15 subway · 16 4D SOUND door · 17 corridor · 18 the home page on a laptop · 19 six
+    // more pages on laptops · 20 six pages on phones · 21 the SCENIUS microsite, four screens on laptops
+    slug: 'mercer-labs', title: 'Mercer Labs', year: 2026, field: 'MUSEUM', tags: ['BRANDING', 'TOOL DESIGN', 'AIGC', 'WEB DESIGN'], cover: 0, color: '#101010', ink: '#f4f4f4',
+    subtitle: 'Museum Rebrand Proposal, Tool Design, AIGC, Web Design',
+    lead: "A rebrand proposal for Mercer Labs in New York, made with graphic tools I wrote with AI.",
+    captions: {
+      0: "The SCENIUS posters in the facade's four screens, under the new logo.",
+      1: 'Taglines and a room name, all exported from MIRO3.',
+      5: 'The 2:3 board on the left is exactly what it exports.',
+      6: 'My browser editor, with two brand transitions: MIRO and Stroke Stretch.',
+      9: 'A–Z, 0–9 and 15 symbols, 51 glyphs in all.',
+      10: 'Four posters on one mirror axis.',
+      14: 'A 2:3 poster on a six-storey wall, to see if it reads from far away.',
+      15: 'A blank grey lightbox first, then the poster pasted in.',
+      16: 'The white lens becomes a real door; the black mirror floor completes it.',
+      17: "LED bars rise with the sound and spell the next room's name when it goes quiet.",
+      18: 'The pattern grows line by line, then ONE DOOR / FIFTEEN WORLDS rises out of the rings.',
+      21: 'Each room has its own colour and word; the bars grow with sound made live in the page.',
+    },
+    // sections: background (no picture of its own: the facade is the hero) · the mirror system (the four
+    // exports in one row) · the tools (MIRO3 big, then the editor and its transition) · the logo and type
+    // (the tool with the logo's words, and the glyph set) · SCENIUS (the four posters in one row) · the AI
+    // scenes (street: wall and subway side by side, each with its caption; then the door and the corridor) ·
+    // the website (four dark panels, one under the other: the home page, six more pages, six phones, the
+    // SCENIUS microsite)
+    sections: [[], [{ row: [1, 2, 3, 4] }], [[5], [6, 7]], [[8, 9]], [{ row: [10, 11, 12, 13] }], [[14, 15], [16], [17]], [[18], [19], [20], [21]]],
+    blocks: [
+      `Mercer Labs is a museum in New York with beautiful rooms. They are full of things to look at: falling petals, endless mirrored landscapes, spaces that respond to you. Its website and posters show none of this. So this is my proposal for a new identity that carries the rooms out to every touchpoint: the posters, the street, the rooms and the website.`,
+      `The mirror comes from the rooms themselves. Some are endless mirrored landscapes, and the museum's vision is "Art without boundaries": no guide, no script, every room a world of its own. So the core graphic is a mirror: one shape repeats in rings, mirrors four ways and runs through itself, with a wave on top. The rings fill the whole page, with no edge.`,
+      `With AI, I can build my own Photoshop and Illustrator. To me AI is a creative tool: the ideas still come from people, and AI helps me make them real. Image models are random, and I wanted control and the freedom to edit. So instead of only generating pictures, I used AI to build my own tools. Good tools come from iteration. In my first mirror tool, the letters just swapped black and white with the pattern, and the rings cut them into pieces you couldn't read. In MIRO3 the letter takes no colour. It becomes a raised surface that bends the rings, so every line on the page is still the pattern.`,
+      `The logo is my own, drawn from a room of pipes inside the museum. Then I measured its grid, where the stroke is the module and five strokes make the height of a letter, and built my type system around it. Grid Type Lab turns a grid into a whole alphabet, with twelve grids to choose from, and exports a font I can install and type with.`,
+      `The identity has two looks. The black-and-white mirror is for the museum itself. The colour is for SCENIUS, a one-night event I proposed around Brian Eno. He is a musician and a generative artist, which fits what Mercer Labs is about, and I took the colours from his works. The four posters share one mirror axis: between rows of tiny SCENIUS type run pink-to-teal bars of different lengths, like an equalizer turned on its side.`,
+      `I want the whole visit to feel immersive. So I told AI what I needed and what I was aiming for; it gave me first ideas and sketches, and I refined and changed them from there. Then I put the designs into New York and into the rooms with Nano Banana Pro in FLORA, to check the scale and whether they read from far away. Image models like to redraw letters, so every prompt says copy exactly. Where they still changed them, I had the model make a blank lightbox or a clean glass wall first, and pasted the design in.`,
+      `On the website, scrolling means walking into the pattern. I designed it with Claude: I wrote the brief myself, had AI improve the requirement document, then built it in Claude Code. To me no AI tool is good or bad; if it helps me make what I want, it works. The page is a mirror like the pattern: the centre of the home page stays empty, with ONE DOOR above it and FIFTEEN WORLDS below, all in black and white. The only colour is the box that leads to SCENIUS and its own small site.`,
+    ],
+  },
+  {
     slug: '550-cafe', title: '5:50 Cafe', year: 2026, field: 'CAFÉ', tags: ['BRANDING', 'RETAIL DESIGN', 'PACKAGE DESIGN'], cover: 0, color: '#573718', ink: '#f3cb16',
     subtitle: 'Café Branding, Retail Design, Package Design',
     lead: "A brown sugar café that takes a snack from my hometown to the world.",
@@ -472,10 +519,12 @@ const PROJECTS = [
 // `field` + `tags` on these six (the WORK page): the client's field, then what was designed, named for what it is
 // (Package Design, Exhibit Design...), never the broad words (Editorial, Spatial, Print, Merch, Collateral)
 const GALLERY = [
-  'allodox', '550-cafe',
+  'allodox', 'mercer-labs',
   'code-for-fun', 'dada-newspaper',
-  'planting-pen', 'switchback',
+  '550-cafe', 'switchback',
 ];
+// (2026-11-29) Mercer Labs took Daily Sprout's place among the six, then changed places with 5:50 Cafe:
+// it sits beside Allodox, and 5:50 Cafe beside DADA! DADA!. Daily Sprout keeps its page
 
 /* PLAY AREA, the sheet after a round: the other works, the five best media items of each (fewer only
    where a work has fewer: Modular Typefaces has four, Lotus and Artificial Octopus are one film each).

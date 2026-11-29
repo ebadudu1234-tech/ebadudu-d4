@@ -1741,6 +1741,26 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - `style.css` `.foot-nav`：离窗口底边从 24 改成 16（1512 宽时 24px → 16px；小屏的下限从 14px 改成 8px）。联系信息、Back to top、城市在同一行里，一起下移。
 - 验证（1512×900）：三段文字底边离窗口底都是 16px（原来 24px）；无报错。
 
+### 3FK. WORK 里加入 Mercer Labs（替换 Daily Sprout 的位置，并与 5:50 Cafe 对调）
+
+需求：（贴来 Mercer Labs 的中英文全文：基本信息、七段正文、图注表）「帮我再wrok里面放入mercer labs，替换planting pen, 然后位置与5；50交换，文件位置再E:\Homework\TYPE5 网站截图请使用真实截图」；随后「（Figma 链接）用这个的电脑截图」「我说的是web和mobile体验用figma里面的样机」。
+
+- **WORK 页顺序**（`data.js` `GALLERY`）：Allodox、**Mercer Labs**、Code For Fun、DADA! DADA!、**5:50 Cafe**、Switchback。Mercer Labs 先接替 Daily Sprout 的位置，再和 5:50 Cafe 对调，所以它在 Allodox 旁边，5:50 Cafe 到了 DADA! DADA! 旁边。Daily Sprout 不再在六个里，它的作品页还在（首页的小玩具能点进去）。
+- **新作品**（`data.js` 第一条，slug `mercer-labs`）：标题 Mercer Labs，field MUSEUM，标签 BRANDING / TOOL DESIGN / AIGC / WEB DESIGN，2026。副标题、lead、七段正文、12 条图注都按你贴的原文，中英文各一份（`i18n.js`）。每段第一句自动成为左边的引言，没有另写 `pulls`。中文里「愿景是 “Art without boundaries”」引号前的空格按全站写法去掉了，其余一字未改。标签的中文：美术馆 / 品牌设计 / 工具设计 / AIGC / 网站设计。
+- **图片**（`assets/work/mercer-labs/`，22 张，14MB，来源 `E:\Homework\TYPE5`）：
+  - 01 立面（封面和页面首图）← `mockup/Sign Swap.png`
+  - 02–05 四张 MIRO3 导出 ← `_portfolio_assets/o1–o4`
+  - 06 MIRO3 界面、07 转场剪辑器、08 MIRO 转场 ← `_portfolio_assets` 里的截图（就是 Figma 作品集里用的那几张）
+  - 09、10 Grid Type Lab ← 工具实际运行时的真实截图（八角网格，打出 MERCER LABS，以及 51 个字形的整套字符）
+  - 11–14 四张 SCENIUS 海报 ← `_portfolio_assets/p1–p4`
+  - 15 侧墙 ← `mockup/Urban Wallscape.png`；16 地铁 ← `mockup` 压缩包里的 slide-02（裁掉两侧黑边）；17 4D SOUND 的门 ← `mockup/Mirror door…png`；18 走廊 ← `mockup/Equalizer Corridor.png`
+  - 19–22 网站和手机样机 ← Figma「Zihe Wang — Portfolio v1」第 10、11 页：11 台笔记本、6 台手机逐个导出，按那两页的排法拼成四块深色底面板（主页 / 六个页面 / 六台手机 / SCENIUS 微站四屏）。
+- **排法**（`sections`）：背景（文字，首图是立面）→ 四张导出一行 → MIRO3 大图、剪辑器和转场并排 → Grid Type Lab 两张并排 → 四张 SCENIUS 海报一行 → 侧墙和地铁并排、门、走廊 → 网站四块面板依次排下。
+- **图注**：一行两张形状相近的图，现在每张都可以各带一条图注、各在自己那张图下面（`main.js` `capOf`）。为的是侧墙和地铁各有说明；检查过其他作品，没有别的行受影响。立面那条图注（第 0 张）因为是首图，这个版式里不显示。
+- **配套**：WORK 卡片缩略图 `assets/thumbs/mercer-labs.jpg`；小玩具 `assets/trinkets/mercer-labs.webp`（白色透镜那张 MIRO3 导出，WORK 卡片悬停、下一个作品、首页玩具箱都用它）；翻页遮罩色黑底白字。
+- 中途做过又换掉的：我先用无界面浏览器给网站、微站、手机版拍了真实截图放进去；按你后来的话，网站和手机部分改用 Figma 里的样机，MIRO3 界面也换成 Figma 用的那张。Grid Type Lab 两张仍是我拍的真实截图。
+- 验证（1512×900）：WORK 页六张卡片顺序正确，Mercer Labs 卡片的图、名字、标签正常；作品页 12 行图片全部加载，引言、正文、图注中英文都对；DADA! DADA! 的「下一个作品」是 5:50 Cafe；首页玩具箱 21 个；Daily Sprout 页面仍能打开；无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

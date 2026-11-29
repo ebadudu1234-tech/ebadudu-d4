@@ -925,9 +925,12 @@ function renderProject(root) {
   // `captions` (data.js, by picture): a line under its row, under the picture it belongs to
   const sectionsHtml = () => {
     let n = 0;
-    const capOf = (ms, at) => {
-      const k = ms.findIndex((m) => m !== 'seq' && p.captions?.[m.idx] !== undefined);
-      return k < 0 ? '' : `<p class="p-cap reveal" style="--cc:${at(k)}">${esc(p.captions[ms[k].idx])}</p>`;
+    // the caption of a row: its first captioned picture's, under that picture. `each` (a pair of two like
+    // shapes): every captioned picture gets its own, under itself, side by side (2026-11-29, Mercer Labs:
+    // the side wall and the subway each say how they were made)
+    const capOf = (ms, at, each) => {
+      const ks = ms.map((m, k) => (m !== 'seq' && p.captions?.[m.idx] !== undefined ? k : -1)).filter((k) => k >= 0);
+      return (each ? ks : ks.slice(0, 1)).map((k) => `<p class="p-cap reveal" style="--cc:${at(k)}">${esc(p.captions[ms[k].idx])}</p>`).join('');
     };
     const rowOf = (ms) => {
       if (ms.length === 1) {
@@ -940,7 +943,7 @@ function renderProject(root) {
       const rs = ms.map(ratio);
       if (ms.length === 2 && Math.max(...rs) / Math.min(...rs) <= 1.35) {
         const r = Math.sqrt(rs[0] * rs[1]);   // one height for both, between their own
-        return `<div class="pf-row pf-pair">${ms.map((m, k) => cellHtml({ kind: 'pic', m, span: 2, r, dom: true }, k)).join('')}${capOf(ms, (k) => (k ? '3 / span 2' : '1 / span 2'))}</div>`;
+        return `<div class="pf-row pf-pair">${ms.map((m, k) => cellHtml({ kind: 'pic', m, span: 2, r, dom: true }, k)).join('')}${capOf(ms, (k) => (k ? '3 / span 2' : '1 / span 2'), true)}</div>`;
       }
       // two of very different shapes, or a row of three written out in data.js ({ row: [a, b, c] }): side by
       // side at one height, each in its own shape, nothing cut; the widths share the row by shape
