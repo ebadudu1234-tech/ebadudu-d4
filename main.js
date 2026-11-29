@@ -1453,6 +1453,33 @@ function setupContactBar() {
   bar.setAttribute('aria-label', t('foot.label', 'Contact'));
   bar.innerHTML = `<p class="foot-left"><span class="foot-name">Zihe Wang</span><a class="foot-mail" href="mailto:${mail}">${mail}</a></p><p class="foot-place">${t('about.place', 'Pasadena, CA')}</p>`;
   document.body.append(bar);
+  // Back to top (2026-11-29): one more plain word in the same line, in its middle; it comes and goes
+  // with the line, so it is only there once there is a way back up. A click rides the page up in one
+  // soft move, longer for a longer way (0.45 to 1.1 s); any wheel, touch, key or click takes over at
+  // once. With reduced motion the page is at the top at once
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'foot-top';
+  up.textContent = t('foot.top', 'Back to top');
+  bar.firstElementChild.after(up);
+  up.addEventListener('click', () => {
+    up.blur();
+    const from = scrollY;
+    if (from < 1) return;
+    if (STILL) { scrollTo({ top: 0, behavior: 'instant' }); return; }
+    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    const run = Math.min(1100, 450 + from * 0.12), t0 = performance.now();
+    let raf = 0;
+    const stop = () => { cancelAnimationFrame(raf); events.forEach((e) => removeEventListener(e, stop, true)); };
+    events.forEach((e) => addEventListener(e, stop, { capture: true, passive: true }));
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / run);
+      const k = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // slow start, slow landing
+      scrollTo({ top: from * (1 - k), behavior: 'instant' });
+      if (p < 1) raf = requestAnimationFrame(step); else stop();
+    };
+    raf = requestAnimationFrame(step);
+  });
   const show = () => bar.classList.toggle('is-shown', scrollY > innerHeight * 0.4);
   addEventListener('scroll', show, { passive: true });
   addEventListener('resize', show);

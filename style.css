@@ -212,6 +212,13 @@ body.show-grid .guides { display: grid; }
 .foot-mail { pointer-events: auto; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease-out); }
 .foot-mail:hover { background-size: 100% 1px; }
 .foot-mail:active { opacity: .6; }
+/* Back to top (2026-11-29, main.js): the same plain words, in the middle of the line, with an arrow
+   that lifts when pointed at. On a phone there is no room for three, so it takes the city's place */
+.foot-top { position: absolute; left: 50%; bottom: 0; translate: -50% 0; margin: 0; padding: 0; border: 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; font: inherit; color: inherit; text-shadow: inherit; white-space: nowrap; cursor: pointer; pointer-events: auto; transition: background-size .5s var(--ease-out); }
+.foot-top::after { content: '\2191'; display: inline-block; margin-left: .45em; transition: translate .3s var(--ease-out); }
+.foot-top:hover { background-size: 100% 1px; }
+.foot-top:hover::after { translate: 0 -3px; }
+.foot-top:active { opacity: .6; }
 /* the word rolls over: written twice, the copy slides up on hover */
 .roll { display: inline-block; height: 1.25em; overflow: hidden; line-height: 1.25; }
 .roll > span { display: block; transition: transform .5s var(--ease-settle); }
@@ -829,6 +836,8 @@ html.lid-on::after { content: ''; position: fixed; inset: 0; z-index: 71; backgr
   .p-nav-meta { font-size: 11px; }
   /* the contact line on a phone: the two sides a little closer, so name, email and city fit one line */
   .foot-nav { gap: 8px; }
+  .foot-place { display: none; }
+  .foot-top { position: static; translate: none; }
   .foot-left { gap: .7em; }
   /* HOME: the hint makes room; SHAKE sits bottom right */
   .wordmark { padding-top: 26vh; }
