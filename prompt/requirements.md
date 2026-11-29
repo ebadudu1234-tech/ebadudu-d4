@@ -1705,6 +1705,19 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 说明：出现之后，滚动中途有文字经过它下面时仍会短暂叠在一起，这是最初样式本来就有的情况。
 - 验证（1512×900）：WORK 页顶部、滚到 200、359 时不显示，361 起显示，滚回 100 又隐藏；显示时是 12px、无背景、无边线、距底 24px；Allodox 页自动上浮到 108 时仍不显示，滚到 400 后显示；无报错。
 
+### 3FH. Code For Fun 的文案换成 Drive 上那一版
+
+需求：「file:///G:/My%20Drive/profile%20web/deployv5/work.html 然后复制这个网站的code for fun的文案到我的web d4 2的code for fun里头」。
+
+- 来源：`G:\My Drive\profile web\deployv5` 里的 `data.js`（英文）和 `i18n.js`（中文），两个文件都是 2026-11-23 11:00 存的。把其中 `code-for-fun` 整条原样复制到 D4 2 的 `data.js`、`i18n.js`，一字未改。
+- 和 D4 2 原来的区别：
+  - 六段文字每段都有了左边的引言（`pulls`）：「Neither a game nor a textbook.」「The logo starts from the brain.」「Each of the four classes got its own name and poster.」「The app is where they meet.」「Off the screen, it still works like a toy.」「Process」；中文对应「既不是游戏，也不是课本。」「logo 从大脑出发。」等。
+  - 六段正文是那一版的写法：第一段提到研究了 Code Ninjas 和 Code.org；第二段写孩子写代码时大脑在做什么；第五段加了套件扣在一起能看到电在工作；最后一段加了海报 2026 年 1 月至 6 月在 ArtCenter 学生画廊展出。
+  - 多了一条图注：FLORA 画布那段影片（第 27 项）。
+  - 其余（标题、标签、图片分段和排法）两边本来就一样。
+- 注意：这一条在 D4 2 里原本有另一个对话没提交的改写（比如「I asked myself what coding needs most」那一版），现在被 Drive 这一版替换掉了。
+- 验证：Code For Fun 页中英文各看了一遍，六段的引言、正文和 7 条图注都是 Drive 那一版，无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

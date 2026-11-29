@@ -234,6 +234,7 @@ const PROJECTS = [
       14: 'The learning overview: today\'s tasks and learning hours.',
       12: 'The website opens with "The power of joyful coding."',
       18: 'The Circuit Spark kit: snap it together and see electricity work.',
+      27: 'The FLORA canvas: every scene grew in versions, linked step by step, before I chose one.',
     },
     // story (case study review 2, 2026-11-11): the tension · brain → rings · the classes · the app, where
     // kids and parents meet (the high point) · off the screen. Left off: the plain expo booth, the stage
@@ -247,14 +248,22 @@ const PROJECTS = [
     // canvas film as the big picture, then the final wall and the wall of logo sketches side by side
     sections: [[[0], [4], [5]], [[3], [2]], [[7], [9, 8], [10], [11]], [{ row: [13, 14, 12] }], [[18], [21], [16, 23]], [[27], [28, 29]]],
     wordsFirst: [5],
-    pulls: { 5: 'Process' },
+    // (2026-11-23) every section's key point sits on the left (`pulls`), the short explanation on the right
+    pulls: {
+      0: 'Neither a game nor a textbook.',
+      1: 'The logo starts from the brain.',
+      2: 'Each of the four classes got its own name and poster.',
+      3: 'The app is where they meet.',
+      4: 'Off the screen, it still works like a toy.',
+      5: 'Process',
+    },
     blocks: [
-      `A 9-year-old wants to play. A parent wants to see what their child actually learned. Most coding platforms are either a game or a textbook; I wanted Code For Fun to answer both.`,
-      `The logo is eight soft rings that sit together like a brain and look like toys.`,
-      `I gave each of the four classes its own name and poster: Pixel Lab for digital art; Maker Hub for motors, sensors and circuits; Robo Lab for robots; and HTML Hero for real web pages. The posters run on street walls, in the subway and at bus stops.`,
-      `I designed the app as the place where both sides meet. Kids get a guide (a small screen with a smiling face between < > brackets that changes color and mood) and a leaderboard that wakes up their wish to win. Parents get charts of each day's learning hours and finished tasks, so they can see how their child is really doing.`,
-      `Then the same world goes off the screen: AR glasses, and the Circuit Spark kit, where kids snap together motors, lights, sensors and sound modules to see how electricity works, with no tools or coding needed.`,
-      `I built the image world on an AI canvas in FLORA, and filled a wall with logo sketches, type tests and image styles before I chose the final system.`,
+      `A 9-year-old wants to play. A parent wants to see what their child actually learned. I looked at competitors like Code Ninjas and Code.org: most coding platforms are either a game or a textbook. I wanted Code For Fun to answer both.`,
+      `First I looked at what the brain does when a kid codes: solving logic problems, planning, remembering the rules of syntax, and reading code. Then I turned it into the logo: eight soft rings that sit together like a brain and look like toys.`,
+      `The name is for the kid, and the line under it is for the parent. Pixel Lab is digital art; Maker Hub, motors, sensors and circuits; Robo Lab, robots; and HTML Hero, real web pages. The posters run on street walls, in the subway and at bus stops.`,
+      `Kids get a guide, a small screen with a smiling face between < > brackets that changes color and mood, and a leaderboard that makes them want to win. Parents get charts of each day's learning hours and finished tasks, so they can see how their child is really doing.`,
+      `The same world carries on in AR glasses and the Circuit Spark kit. The kit snaps together, so kids can see electricity work.`,
+      `I built the image world on an AI canvas in FLORA, and filled a wall with logo sketches, type tests and image styles before I chose the final system. The posters were shown at the ArtCenter Student Gallery from January to June 2026.`,
     ],
     text: [
       `Code For Fun is a coding education brand for kids aged 9 and up. Kids want fun, parents want real outcomes, and schools need something that can scale. Most platforms are only playful or too academic. I wanted one brand that is playful but serious.`,
