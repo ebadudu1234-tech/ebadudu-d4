@@ -202,8 +202,9 @@ body.show-grid .guides { display: grid; }
    (2026-11-29) Back to this first look, after a fade to white and then a white bar behind the words
    were both tried and dropped. What changed instead is when it shows: not when the page opens (on WORK
    it sat on the first works' names and tags), only once the visitor has scrolled down (.is-shown, set
-   in main.js), and it leaves again at the top of the page */
-.foot-nav { position: fixed; inset: auto 0 max(14px, calc(24 * var(--u))) 0; z-index: 50; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-inline: var(--m); font-size: clamp(12px, calc(12 * var(--u)), 15px); line-height: 1.4; color: var(--ink); text-shadow: 0 0 1px #fff, 0 0 6px rgba(255, 255, 255, .95), 0 0 14px rgba(255, 255, 255, .8); pointer-events: none; opacity: 0; visibility: hidden; translate: 0 12px; transition: color .3s ease, text-shadow .3s ease, opacity .35s ease, translate .5s var(--ease-settle), visibility 0s .35s; }
+   in main.js), and it leaves again at the top of the page. 8pt lower (2026-11-29): 16 units above the
+   window's foot, it was 24 */
+.foot-nav { position: fixed; inset: auto 0 max(8px, calc(16 * var(--u))) 0; z-index: 50; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-inline: var(--m); font-size: clamp(12px, calc(12 * var(--u)), 15px); line-height: 1.4; color: var(--ink); text-shadow: 0 0 1px #fff, 0 0 6px rgba(255, 255, 255, .95), 0 0 14px rgba(255, 255, 255, .8); pointer-events: none; opacity: 0; visibility: hidden; translate: 0 12px; transition: color .3s ease, text-shadow .3s ease, opacity .35s ease, translate .5s var(--ease-settle), visibility 0s .35s; }
 .foot-nav.is-shown { opacity: 1; visibility: visible; translate: none; transition-delay: 0s; }
 /* while a work's cover is under it (main.js): white words with a soft dark glow */
 .foot-nav.on-cover { color: #fff; text-shadow: 0 0 1px rgba(0, 0, 0, .5), 0 0 8px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .35); }
