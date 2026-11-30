@@ -2040,3 +2040,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `27bcfee` | Mercer Labs 第 4 段删掉讲颜色的几句；六张海报一行挪到街头那段之前，图注改写 |
 | `ffcddb5` | Mercer Labs：海报三张一行（黑白一行、彩色一行）；街头那句去掉「我用 AI」 |
 | `b2e29f8` | Mercer Labs 按审阅重排文案：字体在先、去掉 AIGC 标签和贴样机的内容，第 6 段改讲对 AI 的想法 |
+| `835aeb0` | Mercer Labs 加入玻璃隔断上的导视样机，走廊之后单独一行大图 |
