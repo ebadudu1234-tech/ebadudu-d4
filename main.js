@@ -227,17 +227,21 @@ function fitWordmark(mark) {
    the "cool" face), flat in 2D, and like the eye on x.ai/bot its face turns toward the mouse. The lenses,
    the bridge and the smile are points on the ball's surface; the ball turns (up to about 34° each way)
    and each point is drawn where it then shows, so the face slides toward the mouse and narrows near
-   the rim. The turn eases in; with no mouse (a phone), or the mouse still for a while, it glances
-   around now and then. Reduced motion: it still looks at the mouse (it is the mouse that moves it), but
-   at once and without glancing around.
-   Small acts (2026-11-27), so it does more than follow: it pushes its sunglasses up and winks one of the
-   eyes under them, tilts its head, or nods. One act every several seconds while the ball is on screen,
-   and the wink whenever the mouse comes onto the ball (a click or tap: a nod). They play with reduced
-   motion too (short, small, in place), as the hops do elsewhere on the site */
+   the rim.
+   Motion (2026-11-30, smoother): every moving thing is a spring run by the clock, not by frames, so it
+   glides the same on a 60 or a 144 Hz screen and one motion can pass into the next without a jump:
+   where it looks (yaw, pitch), the glasses pushed up or slid down the nose (lift), each eye closing
+   (winkL, winkR), the tilt of the head (roll), a squash and stretch, and how wide it smiles (grin).
+   Small acts, one at a time: it pushes its sunglasses up and winks; lets them slide down and looks over
+   them; blinks both eyes; spins once around; nods; tilts its head; giggles; looks left and right. One
+   act every few seconds while the ball is on screen, a wink whenever the mouse comes onto the ball, a
+   spin on a click or tap. All of it also plays with reduced motion (short, small, in place, like the
+   hops elsewhere on the site), and so does the easing toward the mouse; only glancing around on its own
+   stays off there */
 function setupEyes(mark) {
   const svg = mark.querySelector('svg'), fill = mark.querySelector('.cool-fill'), line = mark.querySelector('.cool-line');
-  // under the glasses: two eyes, and the arc the right one closes into. Drawn before the lenses, so
-  // the lenses cover them until the glasses go up
+  // under the glasses: two eyes, and the arch each closes into. Drawn before the lenses, so the
+  // lenses cover them until the glasses move
   const under = (cls) => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('class', cls); fill.before(p); return p; };
   const eyes = under('cool-eyes'), shut = under('cool-wink');
   const R = 47, MAX = 0.6, LIFT = 0.36;
@@ -253,18 +257,21 @@ function setupEyes(mark) {
     const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
     return [cu + r * Math.cos(a), cv + r * Math.sin(a)];
   });
-  const shapes = [lens(-0.3, 0.2), lens(0.3, 0.2)];
-  const lines = [[[-0.12, 0.27], [0.12, 0.27]], arc(0, 0.04, 0.4, 202, 338)];
+  const LENS = [lens(-0.3, 0.2), lens(0.3, 0.2)], BRIDGE = [[-0.12, 0.27], [0.12, 0.27]];
   // the eyes sit where the lenses are; `closed` (0 to 1) flattens one toward a line
-  const eye = (cu, cv, closed = 0) => Array.from({ length: 16 }, (_, i) => {
+  const eye = (cu, closed) => Array.from({ length: 16 }, (_, i) => {
     const a = (i / 16) * 2 * Math.PI;
-    return [cu + 0.125 * Math.cos(a), cv + 0.125 * (1 - closed) * Math.sin(a)];
+    return [cu + 0.125 * Math.cos(a), 0.2 + 0.125 * (1 - closed) * Math.sin(a)];
   });
-  const shutEye = arc(0.3, 0.12, 0.15, 30, 150, 8);   // the right eye closed: a little arch
-  let yaw = 0, pitch = 0, toYaw = 0, toPitch = 0, raf = 0, lastMove = 0;
-  let lift = 0, wink = 0, toLift = 0, toWink = 0;   // the glasses pushed up (0 to 1), the right eye closing (0 to 1)
-  let busy = false;   // a small act is playing
+  const shutEye = (cu) => arc(cu, 0.12, 0.15, 30, 150, 8);   // an eye closed: a little arch
+  // the springs: [stiffness, damping ratio]. Below 1 a spring runs a little past its goal and settles
+  const S = {};
+  const springs = { yaw: [110, 1], pitch: [110, 1], lift: [170, 0.6], winkL: [520, 1], winkR: [520, 1], roll: [150, 0.42], squash: [300, 0.34], grin: [150, 0.75] };
+  for (const k in springs) S[k] = { x: 0, v: 0, to: 0, k: springs[k][0], c: 2 * springs[k][1] * Math.sqrt(springs[k][0]) };
+  let spin = 0;   // a whole turn added to yaw while it spins (a timed move, not a spring)
+  let raf = 0, last = 0, lastMove = 0, busy = false;
   const draw = () => {
+    const yaw = S.yaw.x + spin, pitch = S.pitch.x;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     // a point of the face (u across, v up, in radii), `up` higher on the ball, where it shows now
     const at = (up) => ([u, v0]) => {
@@ -272,82 +279,150 @@ function setupEyes(mark) {
       const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;   // turn left / right
       return `${x1.toFixed(2)} ${(y * cp + z1 * sp).toFixed(2)}`;   // turn up / down
     };
-    const path = (pts, up, close) => `M${pts.map(at(up)).join('L')}${close ? 'Z' : ''}`;
-    const up = LIFT * lift;
-    fill.setAttribute('d', shapes.map((pts) => path(pts, up, true)).join(''));
-    line.setAttribute('d', path(lines[0], up) + path(lines[1], 0));   // the bridge goes up with the lenses, the smile stays
-    const closing = wink > 0.6;
-    eyes.setAttribute('d', path(eye(-0.3, 0.2), 0, true) + (closing ? '' : path(eye(0.3, 0.2, wink / 0.6 * 0.8), 0, true)));
-    shut.setAttribute('d', closing ? path(shutEye, 0) : '');
+    // is this part of the face on the near side of the ball? (while it spins the face goes round the back)
+    const near = (u, v) => -u * sy + Math.sqrt(Math.max(0, 1 - u * u - v * v)) * cy > 0.04;
+    const path = (pts, up, close, u, v) => (near(u, v + up) ? `M${pts.map(at(up)).join('L')}${close ? 'Z' : ''}` : '');
+    const up = LIFT * S.lift.x, g = Math.max(-0.3, Math.min(1.4, S.grin.x));
+    fill.setAttribute('d', path(LENS[0], up, true, -0.3, 0.2) + path(LENS[1], up, true, 0.3, 0.2));
+    // the bridge moves with the lenses; the smile stays, and opens wider with `grin`
+    line.setAttribute('d', path(BRIDGE, up, false, 0, 0.27) + path(arc(0, 0.04 + 0.02 * g, 0.4 + 0.03 * g, 202 - 12 * g, 338 + 12 * g), 0, false, 0, -0.34));
+    const one = (cu, w) => (w > 0.6 ? ['', path(shutEye(cu), 0, false, cu, 0.2)] : [path(eye(cu, Math.max(0, w) / 0.6 * 0.8), 0, true, cu, 0.2), '']);
+    const [openL, shutL] = one(-0.3, S.winkL.x), [openR, shutR] = one(0.3, S.winkR.x);
+    eyes.setAttribute('d', openL + openR);
+    shut.setAttribute('d', shutL + shutR);
+    // the whole ball: a tilt of the head, and a squash that keeps its foot where it is
+    const q = S.squash.x;
+    svg.style.transform = Math.abs(S.roll.x) > 0.02 || Math.abs(q) > 0.002 ? `translateY(${(q * 5).toFixed(2)}%) rotate(${S.roll.x.toFixed(2)}deg) scale(${(1 + q * 0.06).toFixed(4)}, ${(1 - q * 0.1).toFixed(4)})` : '';
   };
-  const frame = () => {
+  let tweens = [];   // timed moves running now: { t0, ms, fn(progress 0..1), done }
+  const frame = (now) => {
     raf = 0;
-    const k = STILL && !busy ? 1 : 0.14;   // reduced motion: the mouse turns it at once, an act still eases
-    yaw += (toYaw - yaw) * k;
-    pitch += (toPitch - pitch) * k;
-    lift += (toLift - lift) * 0.2;
-    wink += (toWink - wink) * 0.4;
+    const dt = Math.min(0.034, (now - (last || now)) / 1000 || 0.016);
+    last = now;
+    let moving = false;
+    for (const k in S) {
+      const s = S[k];
+      // two half steps keep the stiff springs steady when a frame comes late
+      for (let i = 0; i < 2; i++) { s.v += (s.k * (s.to - s.x) - s.c * s.v) * (dt / 2); s.x += s.v * (dt / 2); }
+      if (Math.abs(s.to - s.x) > 0.0015 || Math.abs(s.v) > 0.004) moving = true; else { s.x = s.to; s.v = 0; }
+    }
+    tweens = tweens.filter((tw) => {
+      const p = Math.min(1, (now - tw.t0) / tw.ms);
+      tw.fn(p);
+      if (p >= 1) { tw.done(); return false; }
+      return true;
+    });
     draw();
-    if ([toYaw - yaw, toPitch - pitch, toLift - lift, toWink - wink].some((d) => Math.abs(d) > 0.002)) raf = requestAnimationFrame(frame);
+    if (moving || tweens.length) raf = requestAnimationFrame(frame); else last = 0;
   };
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const set = (to) => { for (const k in to) S[k].to = to[k]; wake(); };
+  const tween = (ms, fn) => new Promise((done) => { tweens.push({ t0: performance.now(), ms, fn, done }); wake(); });
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
   const lookAt = (px, py) => {
     const r = svg.getBoundingClientRect();
     const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
-    toYaw = MAX * Math.tanh(dx / 320);
-    toPitch = MAX * Math.tanh(dy / 260);
-    wake();
+    set({ yaw: MAX * Math.tanh(dx / 320), pitch: MAX * Math.tanh(dy / 260) });
   };
   draw();
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     lastMove = performance.now();
-    lookAt(e.clientX, e.clientY);
+    if (!busy || !busy.look) lookAt(e.clientX, e.clientY);   // an act that turns the head keeps it for its moment
   }, { passive: true });
   // the mouse leaves the window: look ahead again
-  document.addEventListener('mouseleave', () => { toYaw = 0; toPitch = 0; wake(); });
+  document.addEventListener('mouseleave', () => set({ yaw: 0, pitch: 0 }));
   // no mouse for a while (or none at all): glance somewhere, then back (not with reduced motion)
   const glance = () => setTimeout(() => {
     if (!busy && performance.now() - lastMove > 4000 && !document.hidden) {
-      [toYaw, toPitch] = Math.random() < 0.35 ? [0, 0] : [(Math.random() * 2 - 1) * MAX * 0.8, (Math.random() * 2 - 1) * MAX * 0.5];
-      wake();
+      const [y, p] = Math.random() < 0.35 ? [0, 0] : [(Math.random() * 2 - 1) * MAX * 0.8, (Math.random() * 2 - 1) * MAX * 0.5];
+      set({ yaw: y, pitch: p });
     }
     glance();
   }, 1800 + Math.random() * 2600);
   if (!STILL) glance();
-  // the small acts, one at a time. They play with reduced motion too, like the hops elsewhere on the
-  // site: each is short, small and stays in place
-  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const act = (play) => async () => {
+  // the small acts, one at a time. `look`: the act turns the head itself, so the mouse waits
+  const act = (play, look = false) => async () => {
     if (busy) return;
-    busy = true;
+    busy = { look };
+    const back = { yaw: S.yaw.to, pitch: S.pitch.to };
     await play();
+    if (look) set(back);
     busy = false;
   };
-  const set = ({ lift: l = toLift, wink: w = toWink, yaw: y = toYaw, pitch: p = toPitch }) => { toLift = l; toWink = w; toYaw = y; toPitch = p; wake(); };
-  // glasses up, a wink, glasses down
-  const peek = act(async () => {
-    set({ lift: 1 }); await wait(420);
-    set({ wink: 1 }); await wait(460);
-    set({ wink: 0 }); await wait(300);
-    set({ lift: 0 }); await wait(380);
-  });
-  // two nods, then back to where it was looking
-  const nod = act(async () => {
-    const [y0, p0] = [toYaw, toPitch];
-    for (let i = 0; i < 2; i++) { set({ pitch: MAX * 0.75 }); await wait(190); set({ pitch: -MAX * 0.25 }); await wait(190); }
-    set({ yaw: y0, pitch: p0 }); await wait(250);
-  });
-  // a tilt of the head, left and right (style.css, eyes-tilt)
-  const tilt = act(async () => { mark.classList.add('is-tilt'); await wait(700); mark.classList.remove('is-tilt'); });
-  mark.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') peek(); });
-  mark.addEventListener('click', nod);
+  const acts = {
+    // glasses up, a wink and a grin, glasses down
+    peek: act(async () => {
+      set({ lift: 1 }); await wait(430);
+      set({ winkR: 1, grin: 1 }); await wait(480);
+      set({ winkR: 0 }); await wait(280);
+      set({ lift: 0, grin: 0 }); await wait(420);
+    }),
+    // the glasses slide down the nose and it looks over them, left then right
+    over: act(async () => {
+      set({ lift: -0.55, pitch: 0.16, yaw: 0 }); await wait(520);
+      set({ yaw: -0.3 }); await wait(420);
+      set({ yaw: 0.3 }); await wait(480);
+      set({ yaw: 0 }); await wait(260);
+      set({ lift: 0, pitch: 0 }); await wait(420);
+    }, true),
+    // glasses up, two blinks, glasses down
+    blink: act(async () => {
+      set({ lift: 1 }); await wait(420);
+      for (let i = 0; i < 2; i++) { set({ winkL: 1, winkR: 1 }); await wait(150); set({ winkL: 0, winkR: 0 }); await wait(230); }
+      set({ lift: 0 }); await wait(400);
+    }),
+    // once around: the face slides off one side and comes back from the other
+    spin: act(async () => {
+      set({ squash: 0.5 }); await wait(140);
+      set({ squash: -0.3 });
+      await tween(880, (p) => { spin = 2 * Math.PI * (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2); });
+      spin = 0;
+      set({ squash: 0, grin: 1 }); await wait(520);
+      set({ grin: 0 }); await wait(260);
+    }),
+    // two nods
+    nod: act(async () => {
+      for (let i = 0; i < 2; i++) { set({ pitch: MAX * 0.7 }); await wait(210); set({ pitch: -MAX * 0.2 }); await wait(210); }
+      await wait(120);
+    }, true),
+    // a tilt of the head, one way and the other
+    tilt: act(async () => {
+      set({ roll: -17 }); await wait(360);
+      set({ roll: 13 }); await wait(380);
+      set({ roll: 0 }); await wait(420);
+    }),
+    // a giggle: three little squashes and a wide smile
+    giggle: act(async () => {
+      set({ grin: 1.2 });
+      for (let i = 0; i < 3; i++) { set({ squash: 0.75 }); await wait(120); set({ squash: 0 }); await wait(150); }
+      await wait(260);
+      set({ grin: 0 }); await wait(300);
+    }),
+    // a look to one side, then the other
+    look: act(async () => {
+      set({ yaw: -MAX * 0.85, pitch: 0 }); await wait(520);
+      set({ yaw: MAX * 0.85 }); await wait(620);
+      await wait(120);
+    }, true),
+  };
+  mark.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') acts.peek(); });
+  mark.addEventListener('click', () => acts.spin());
   const onScreen = () => { const r = svg.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  // one act now and then, never the same twice in a row; the first is the wink
+  const names = Object.keys(acts);
+  let lastAct = '';
   const sometimes = (first) => setTimeout(() => {
-    if (!document.hidden && onScreen()) (first ? peek : [peek, peek, tilt, nod][Math.floor(Math.random() * 4)])();
+    if (!document.hidden && onScreen() && !busy) {
+      let name = 'peek';
+      if (!first) do { name = names[Math.floor(Math.random() * names.length)]; } while (name === lastAct);
+      lastAct = name;
+      acts[name]();
+    }
     sometimes(false);
-  }, first ? 2600 : 5500 + Math.random() * 4500);
+  }, first ? 2400 : 4200 + Math.random() * 3600);
   sometimes(true);
+  mark.__acts = acts;   // for checking by hand: document.getElementById('eyes-mark').__acts.spin()
 }
 /* ============ Work: GALLERY (D1 big pictures, six works) and INDEX (a table of every work) ============ */
 function setupWork() {
