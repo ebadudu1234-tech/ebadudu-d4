@@ -2000,3 +2000,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `837c35b` | WORK 加入 Mercer Labs（接替 Daily Sprout，再与 5:50 Cafe 对调）；网站和手机用 Figma 样机 |
 | `77513a1` | Mercer Labs：第三版文案、MIRO3 / Grid Type Lab / 剪辑器三段录屏、六张海报一行、图文重新对应 |
 | `3efd4fe` | Mercer Labs 第 3 段删掉「缩到 300 像素宽」那一句（中英文） |
+| `27bcfee` | Mercer Labs 第 4 段删掉讲颜色的几句；六张海报一行挪到街头那段之前，图注改写 |
