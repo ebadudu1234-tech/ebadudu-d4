@@ -1981,3 +1981,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `db147ae` | Back to top：放在底部联系行正中，随联系行出现，点击缓缓滑回顶部 |
 | `ec468f9` | 底部那一行（联系信息、Back to top、城市）整体下移 8pt |
 | `837c35b` | WORK 加入 Mercer Labs（接替 Daily Sprout，再与 5:50 Cafe 对调）；网站和手机用 Figma 样机 |
+| `77513a1` | Mercer Labs：第三版文案、MIRO3 / Grid Type Lab / 剪辑器三段录屏、六张海报一行、图文重新对应 |
