@@ -1811,6 +1811,23 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 没动的：第 2 段「所以我用 AI 做了自己的工具」和第 6 段整段（讲 AI 做了什么、我做了什么）仍然提到 AI；图注里「先生成空白的灰色灯箱，再把海报原样贴进去」也还在。要一起改请告诉我。
 - 验证：英文页顺序为 两段录屏 → 文字 → 黑白三张 → 彩色三张 → 街头三张 → 文字；中文数据里这一句已无「我用 AI」；无报错。
 
+### 3FP. Mercer Labs 按审阅重排文案；AI 只留想法和引擎的用法，不提贴样机
+
+需求：两段审阅提示词（针对 Mercer Labs；以及全站文案一致性），审的是网站上的文案；审阅全文在 `MY WORK/case study review.md` 第三轮。随后你的回答：「字体优先」「（从远处看）删掉吧」「（AIGC 标签）删了」「我不要放这个我用ai吧啥啥啥放到了哪……用ai贴个样机这种东西我觉得并没有什么好提及的」「我需要放的ai的内容是独特的我的思考和前沿的一些运用方式」。
+
+- **标签**：去掉 AIGC，剩 BRANDING / TOOL DESIGN / WEB DESIGN；副标题同步（中英文）。
+- **正文**（`data.js` / `i18n.js`，七段，句子都来自你前三版，只是挪动或放回）：
+  - 第 2 段：补回「一个形状一圈圈复制、四向镜像」，用你第一版的原话「Image models are random, and I wanted control and the freedom to edit」接到「所以我用 AI 做了自己的工具」，再接「Good tools come from iteration」和三种试法。
+  - 第 3 段：「my first mirror tool」改成「an earlier one」，补回「字和图案只是黑白互换」。
+  - 第 4 段：字体在先。补回 Grid Type Lab 做什么（12 种网格、导出可安装的字体），然后才是 logo。
+  - 第 5 段：删掉「and looked at them from far away / 从远处看」。
+  - 第 6 段：原来是「AI 写了代码、画了草图、贴了海报，其余是我的」，整段换掉。现在是：「有了 AI，我可以做出自己的 PS」→「AI 是创意工具，想法还是来自人」→ MIRO3 的引擎不只在 MIRO3 里：同一段代码画海报、画网站的底图、画剪辑器里的 MIRO 转场 →「所以这面镜子不是我画完就结束的一张图，而是一条一直在出图的规则」。
+  - 第 7 段：删掉「The website is real, and it works」和结尾那句清点；「that screen's one mirror」改成「the one mirror on that screen」；用你图注里的话介绍 SCENIUS 微站。
+- **图注**：侧墙那条（「看远处能不能读」）和地铁那条（「先生成空白灯箱，再把海报贴进去」）删掉，街头三张那一行不再有图注；`capEach` 用不到了，一并去掉。
+- **有两句是我写的**，依据是工具的 README（网站底图和剪辑器的 MIRO 转场用的都是 MIRO3 的引擎），请确认：第 6 段的「MIRO3's engine does not stay inside MIRO3… / MIRO3 的引擎不只待在 MIRO3 里…」和「It is a rule that keeps drawing. / 而是一条一直在出图的规则。」
+- 没动的：审阅 B 部分（全站拼写、逗号、标签两套写法等）还没有改，等你说要改哪些。这一页图注里的 colour、LED bars 也还在。
+- 验证：英文页七段引言和正文与上面一致，标签为三项，图注 10 条；中文数据同步；WORK 卡片标签为 MUSEUM · BRANDING · TOOL DESIGN · WEB DESIGN；无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
