@@ -1784,6 +1784,14 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 素材文件夹现在是 26 个文件、32MB（其中三段视频 16.6MB）。
 - 验证（1512×900）：作品页 16 行全部加载，三段视频可播放（时长 21.9 / 20.1 / 18.7 秒，循环、静音）；引言、正文、图注和新文案一致；无报错。
 
+### 3FM. Mercer Labs 第 3 段删掉「缩到 300 像素」那一句
+
+需求：「我把画面缩到 300 像素宽，ONE、DOOR 和 WORLDS 还读得出来，但 FIFTEEN 里的 TE 在中间丢了 我不需要这些」。
+
+- `i18n.js`：第 3 段（最后留下的工具是 MIRO3…）删掉这一句，段落到「每一条线也还是镜子的一部分。」结束。
+- `data.js`：英文同一段删掉对应的那句「When I shrank it to 300 pixels wide, ONE, DOOR and WORLDS still read, but the TE in FIFTEEN got lost in the middle.」，到「…every line is still part of the mirror.」结束。
+- 其他段落、图片、图注都没动。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
