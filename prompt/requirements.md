@@ -1828,6 +1828,16 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 没动的：审阅 B 部分（全站拼写、逗号、标签两套写法等）还没有改，等你说要改哪些。这一页图注里的 colour、LED bars 也还在。
 - 验证：英文页七段引言和正文与上面一致，标签为三项，图注 10 条；中文数据同步；WORK 卡片标签为 MUSEUM · BRANDING · TOOL DESIGN · WEB DESIGN；无报错。
 
+### 3FQ. Mercer Labs 加入导视样机（玻璃那一张，大图）
+
+需求：「帮我加入导视系统的样机」「玻璃那一张」「大图」。
+
+- 图片：`TYPE5/mockup/17_glass_pane_two_people_full.png`（玻璃隔断，上面是 INFO → / LIFT ↑ / TOILET ↑ / ← ONE DOOR 的导视）→ `assets/work/mercer-labs/24.jpg`，1600×1986。
+- 位置：第 5 段（街头和馆内）最后，走廊那张之后，单独占一行。它是竖图，按这一页的版式，单独一行的竖图放在中间两栏（1512 宽时 738×916），这是竖图在这里能放的最大尺寸；横贯全宽的话会有 1840 高。
+- 图注（我照图上的字写的）：「Wayfinding on glass: INFO, LIFT, TOILET, and the way back to ONE DOOR.」/「玻璃上的导视：INFO、LIFT、TOILET，以及回到 ONE DOOR 的方向。」
+- 正文没有改。大厅的 THE ROOMS 墙面导视那张（`Museum Lobby Design.png`）你没有要，没有放。
+- 验证（1512×900）：图片加载（1600 宽），居中两栏 738×916，排在走廊之后、「With AI…」那段文字之前，图注显示；无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

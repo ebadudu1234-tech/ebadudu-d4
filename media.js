@@ -3,7 +3,8 @@ const MEDIA = {
   // Mercer Labs: 01 facade · 02 the mirror graphic · 03-05 three earlier tools (MIRO Type, MIRO2, MIRO Type 2) ·
   // 06 MIRO3, 07 Grid Type Lab, 08 the transition editor: screen recordings of the tools running ·
   // 09-11 three museum posters · 12-14 three SCENIUS posters · 15 side wall · 16 subway · 17 bus ·
-  // 18 4D SOUND door · 19 corridor · 20-23 the website and phone mockups from the Figma portfolio
+  // 18 4D SOUND door · 19 corridor · 20-23 the website and phone mockups from the Figma portfolio ·
+  // 24 wayfinding on a glass partition
   'mercer-labs': [
     { src: 'assets/work/mercer-labs/01.jpg', w: 2400, h: 1340 },
     { src: 'assets/work/mercer-labs/02.jpg', w: 2400, h: 1500 },
@@ -28,6 +29,7 @@ const MEDIA = {
     { src: 'assets/work/mercer-labs/21.jpg', w: 2400, h: 1060 },
     { src: 'assets/work/mercer-labs/22.jpg', w: 2400, h: 890 },
     { src: 'assets/work/mercer-labs/23.jpg', w: 2400, h: 1542 },
+    { src: 'assets/work/mercer-labs/24.jpg', w: 1600, h: 1986 },
   ],
   '550-cafe': [
     { src: 'assets/work/550-cafe/01.jpg', w: 2400, h: 1792 },

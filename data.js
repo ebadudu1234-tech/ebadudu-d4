@@ -55,7 +55,8 @@ const PROJECTS = [
     // into tunnels, text along the rings, dots rising with depth) · 5 MIRO3 · 6 Grid Type Lab · 7 the
     // transition editor (5-7 are films) · 8-10 three museum posters · 11-13 three SCENIUS posters ·
     // 14 side wall · 15 subway · 16 bus · 17 4D SOUND door · 18 corridor · 19 the home page on a laptop ·
-    // 20 six more pages · 21 six pages on phones · 22 the SCENIUS microsite
+    // 20 six more pages · 21 six pages on phones · 22 the SCENIUS microsite · 23 the wayfinding on a glass
+    // partition (added 2026-11-29, shown big on a row of its own after the corridor)
     slug: 'mercer-labs', title: 'Mercer Labs', year: 2026, field: 'MUSEUM', tags: ['BRANDING', 'TOOL DESIGN', 'WEB DESIGN'], cover: 0, color: '#101010', ink: '#f4f4f4',
     // the WORK card plays no film on hover (the films are tool recordings, not a film of the work)
     hoverVideo: -1,
@@ -71,6 +72,7 @@ const PROJECTS = [
       11: 'Three posters for SCENIUS, a one-night event I proposed around Brian Eno.',
       17: 'The white lens becomes a real door; the black mirror floor completes it.',
       18: "LED bars rise with the sound and spell the next room's name when it goes quiet.",
+      23: 'Wayfinding on glass: INFO, LIFT, TOILET, and the way back to ONE DOOR.',
       19: 'The pattern grows line by line, then ONE DOOR / FIFTEEN WORLDS rises out of the rings.',
       22: 'Each room has its own colour and word; the bars grow with sound made live in the page.',
     },
@@ -80,7 +82,7 @@ const PROJECTS = [
     // then the colour ones for SCENIUS, the two rows together right above the street section) · decision 3
     // (wall, bus and subway in one row, as the sentence lists them, then the door and the corridor) ·
     // contribution (words only) · result (the website in four dark panels)
-    sections: [[], [[1], { row: [2, 3, 4] }], [[5]], [[6, 7], { row: [8, 9, 10] }, { row: [11, 12, 13] }], [{ row: [14, 16, 15] }, [17], [18]], [], [[19], [20], [21], [22]]],
+    sections: [[], [[1], { row: [2, 3, 4] }], [[5]], [[6, 7], { row: [8, 9, 10] }, { row: [11, 12, 13] }], [{ row: [14, 16, 15] }, [17], [18], { row: [23] }], [], [[19], [20], [21], [22]]],
     blocks: [
       `Mercer Labs has beautiful rooms, but its posters and website show none of them. Inside, petals fall, mirrored landscapes never end and spaces respond to you. Outside, you would never know.`,
       `I started with one rule: no edge. The museum's vision is "Art without boundaries," and its mirror rooms never show where they end. So the main graphic is a mirror: one shape repeats in rings and mirrors four ways, and the rings always run off the page. Image models are random, and I wanted control and the freedom to edit, so I built my own tools with AI. Good tools come from iteration: I tried letters cut into tunnels, text running along the rings and dots rising with depth.`,
