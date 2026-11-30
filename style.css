@@ -561,7 +561,7 @@ body.is-home { height: 100vh; height: 100svh; overflow: hidden; }
 .pf-row > .p-cap { grid-row: 2; }
 .pf-row.pf-just { display: flex; gap: var(--pg); align-items: flex-start; }
 .pf-row + .pf-row { margin-top: var(--pg); }
-.pf-row:has(> .p-cap) + .pf-row, .pf-cap + .pf-row { margin-top: max(24px, calc(32 * var(--u))); }
+.pf-row:has(> .p-cap) + .pf-row, .pf-cap + .pf-row, .pf-row.has-caps + .pf-row { margin-top: max(24px, calc(32 * var(--u))); }   /* has-caps: a row whose pictures each carry their own caption (main.js, capEach) */
 /* the words of a section (2026-11-18, after mira-ko.com's project pages): a pull quote on the left
    (columns 1–2), the detail on the right (columns 3–4), both starting on one line. The quote is the
    bigger voice (24pt, down to 20px on a small screen), the detail the reading text: 16px at every

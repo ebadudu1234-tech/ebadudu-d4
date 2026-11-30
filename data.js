@@ -43,49 +43,54 @@
 const PROJECTS = [
   {
     // Mercer Labs (2026-11-29): a rebrand proposal, with the tools written for it. The words are the
-    // user's own (their answers, their Figma pages and the tools' README files), one paragraph per
-    // section; the first sentence of each is its pull quote (main.js splitFirst), so there are no `pulls`.
-    // Pictures: assets/work/mercer-labs, from E:\Homework\TYPE5 (_portfolio_assets, mockup). MIRO3 and the
-    // transition editor are the screenshots in _portfolio_assets (the ones on the Figma portfolio's slides);
-    // Grid Type Lab is a real screenshot of the tool running (headless Edge, 1600x1000 at 2x). The website
-    // and the phones are the mockups from the Figma portfolio "Zihe Wang — Portfolio v1" (slides 10 and 11,
-    // exported one by one and set on the deck's dark ground), at the user's word.
-    // 0 facade (the cover and the hero) · 1-4 MIRO3 exports · 5 MIRO3 · 6 transition editor · 7 its MIRO
-    // transition · 8 Grid Type Lab with the logo's words · 9 its whole glyph set · 10-13 SCENIUS posters ·
-    // 14 side wall · 15 subway · 16 4D SOUND door · 17 corridor · 18 the home page on a laptop · 19 six
-    // more pages on laptops · 20 six pages on phones · 21 the SCENIUS microsite, four screens on laptops
+    // user's own, third version (background · process · three decisions · contribution · result), one
+    // paragraph per section; the first sentence of each is its pull quote (main.js splitFirst), so there
+    // are no `pulls`.
+    // Pictures: assets/work/mercer-labs, from E:\Homework\TYPE5. The three tools are screen recordings of
+    // the tools themselves running (a scripted run in headless Edge, one screenshot per step: MIRO3, Grid
+    // Type Lab, the transition editor); the three earlier tools are real screenshots; the website and the
+    // phones are the mockups from the Figma portfolio "Zihe Wang — Portfolio v1" (slides 10 and 11), at the
+    // user's word; the street and room scenes are the AI mockups in TYPE5/mockup.
+    // 0 facade (the cover and the hero) · 1 the mirror graphic · 2-4 the three earlier tries (letters cut
+    // into tunnels, text along the rings, dots rising with depth) · 5 MIRO3 · 6 Grid Type Lab · 7 the
+    // transition editor (5-7 are films) · 8-10 three museum posters · 11-13 three SCENIUS posters ·
+    // 14 side wall · 15 subway · 16 bus · 17 4D SOUND door · 18 corridor · 19 the home page on a laptop ·
+    // 20 six more pages · 21 six pages on phones · 22 the SCENIUS microsite
     slug: 'mercer-labs', title: 'Mercer Labs', year: 2026, field: 'MUSEUM', tags: ['BRANDING', 'TOOL DESIGN', 'AIGC', 'WEB DESIGN'], cover: 0, color: '#101010', ink: '#f4f4f4',
+    // the WORK card plays no film on hover (the films are tool recordings, not a film of the work)
+    hoverVideo: -1,
     subtitle: 'Museum Rebrand Proposal, Tool Design, AIGC, Web Design',
-    lead: "A rebrand proposal for Mercer Labs in New York, made with graphic tools I wrote with AI.",
+    lead: "A rebrand proposal for Mercer Labs in New York that brings its rooms out to the street and the screen.",
     captions: {
       0: "The SCENIUS posters in the facade's four screens, under the new logo.",
-      1: 'Taglines and a room name, all exported from MIRO3.',
-      5: 'The 2:3 board on the left is exactly what it exports.',
-      6: 'My browser editor, with two brand transitions: MIRO and Stroke Stretch.',
-      9: 'A–Z, 0–9 and 15 symbols, 51 glyphs in all.',
-      10: 'Four posters on one mirror axis.',
+      2: 'Three earlier tries: letters cut into tunnels, text along the rings, dots rising with depth.',
+      5: 'The 2:3 board is exactly what it exports.',
+      6: 'A–Z, 0–9 and 15 symbols, 51 glyphs in all.',
+      7: 'My browser editor, with two brand transitions: MIRO and Stroke Stretch.',
+      8: 'Black and white for the museum, exported from MIRO3; color for SCENIUS, on one mirror axis.',
       14: 'A 2:3 poster on a six-storey wall, to see if it reads from far away.',
       15: 'A blank grey lightbox first, then the poster pasted in.',
-      16: 'The white lens becomes a real door; the black mirror floor completes it.',
-      17: "LED bars rise with the sound and spell the next room's name when it goes quiet.",
-      18: 'The pattern grows line by line, then ONE DOOR / FIFTEEN WORLDS rises out of the rings.',
-      21: 'Each room has its own colour and word; the bars grow with sound made live in the page.',
+      17: 'The white lens becomes a real door; the black mirror floor completes it.',
+      18: "LED bars rise with the sound and spell the next room's name when it goes quiet.",
+      19: 'The pattern grows line by line, then ONE DOOR / FIFTEEN WORLDS rises out of the rings.',
+      22: 'Each room has its own colour and word; the bars grow with sound made live in the page.',
     },
-    // sections: background (no picture of its own: the facade is the hero) · the mirror system (the four
-    // exports in one row) · the tools (MIRO3 big, then the editor and its transition) · the logo and type
-    // (the tool with the logo's words, and the glyph set) · SCENIUS (the four posters in one row) · the AI
-    // scenes (street: wall and subway side by side, each with its caption; then the door and the corridor) ·
-    // the website (four dark panels, one under the other: the home page, six more pages, six phones, the
-    // SCENIUS microsite)
-    sections: [[], [{ row: [1, 2, 3, 4] }], [[5], [6, 7]], [[8, 9]], [{ row: [10, 11, 12, 13] }], [[14, 15], [16], [17]], [[18], [19], [20], [21]]],
+    // every captioned picture of a row gets its own caption under itself (the wall and the subway)
+    capEach: true,
+    // sections: background (words only: the facade is the hero) · process (the mirror graphic, then the
+    // three earlier tries in one row) · decision 1 (MIRO3, a row to itself) · decision 2 (Grid Type Lab and
+    // the editor side by side, then the six posters together in one row: three for the museum, three for
+    // SCENIUS) · decision 3 (wall, bus and subway in one row, as the sentence lists them, then the door and
+    // the corridor) · contribution (words only) · result (the website in four dark panels)
+    sections: [[], [[1], { row: [2, 3, 4] }], [[5]], [[6, 7], { row: [8, 9, 10, 11, 12, 13] }], [{ row: [14, 16, 15] }, [17], [18]], [], [[19], [20], [21], [22]]],
     blocks: [
-      `Mercer Labs is a museum in New York with beautiful rooms. They are full of things to look at: falling petals, endless mirrored landscapes, spaces that respond to you. Its website and posters show none of this. So this is my proposal for a new identity that carries the rooms out to every touchpoint: the posters, the street, the rooms and the website.`,
-      `The mirror comes from the rooms themselves. Some are endless mirrored landscapes, and the museum's vision is "Art without boundaries": no guide, no script, every room a world of its own. So the core graphic is a mirror: one shape repeats in rings, mirrors four ways and runs through itself, with a wave on top. The rings fill the whole page, with no edge.`,
-      `With AI, I can build my own Photoshop and Illustrator. To me AI is a creative tool: the ideas still come from people, and AI helps me make them real. Image models are random, and I wanted control and the freedom to edit. So instead of only generating pictures, I used AI to build my own tools. Good tools come from iteration. In my first mirror tool, the letters just swapped black and white with the pattern, and the rings cut them into pieces you couldn't read. In MIRO3 the letter takes no colour. It becomes a raised surface that bends the rings, so every line on the page is still the pattern.`,
-      `The logo is my own, drawn from a room of pipes inside the museum. Then I measured its grid, where the stroke is the module and five strokes make the height of a letter, and built my type system around it. Grid Type Lab turns a grid into a whole alphabet, with twelve grids to choose from, and exports a font I can install and type with.`,
-      `The identity has two looks. The black-and-white mirror is for the museum itself. The colour is for SCENIUS, a one-night event I proposed around Brian Eno. He is a musician and a generative artist, which fits what Mercer Labs is about, and I took the colours from his works. The four posters share one mirror axis: between rows of tiny SCENIUS type run pink-to-teal bars of different lengths, like an equalizer turned on its side.`,
-      `I want the whole visit to feel immersive. So I told AI what I needed and what I was aiming for; it gave me first ideas and sketches, and I refined and changed them from there. Then I put the designs into New York and into the rooms with Nano Banana Pro in FLORA, to check the scale and whether they read from far away. Image models like to redraw letters, so every prompt says copy exactly. Where they still changed them, I had the model make a blank lightbox or a clean glass wall first, and pasted the design in.`,
-      `On the website, scrolling means walking into the pattern. I designed it with Claude: I wrote the brief myself, had AI improve the requirement document, then built it in Claude Code. To me no AI tool is good or bad; if it helps me make what I want, it works. The page is a mirror like the pattern: the centre of the home page stays empty, with ONE DOOR above it and FIFTEEN WORLDS below, all in black and white. The only colour is the box that leads to SCENIUS and its own small site.`,
+      `Mercer Labs has beautiful rooms, but its posters and website show none of them. Inside, petals fall, mirrored landscapes never end and spaces respond to you. Outside, you would never know.`,
+      `I started with one rule: no edge. The museum's vision is "Art without boundaries," and its mirror rooms never show where they end. The main graphic is a mirror whose rings always run off the page. An image model draws a different mirror every time, and I needed one I could edit, so I built my own tools with AI. I tried several ways to put words inside the mirror: letters cut into tunnels, text running along the rings and dots rising with depth.`,
+      `MIRO3 is the tool I kept. In my first mirror tool, the rings cut the words into pieces you couldn't read. So in MIRO3 the words take no color: a word pushes the rings out of shape, as if it were pressing up from under the pattern, and every line is still part of the mirror. When I shrank it to 300 pixels wide, ONE, DOOR and WORLDS still read, but the TE in FIFTEEN got lost in the middle.`,
+      `The letters came first. I built my own type system, Grid Type Lab, and drew the logo from it. The logo comes from a room of pipes in the museum, and I stretched the A because a stretched A looks like the Mercer Labs building. Color has one job. Black and white is for the museum, and color is only for SCENIUS, a one-night event I proposed around Brian Eno. He is a musician and a generative artist, and the colors come from his work.`,
+      `Then I took the posters out to the street. With AI, I put them over the museum's entrance, on a six-story wall, on a bus and in a subway lightbox, and looked at them from far away. Inside, the pattern leaves the wall. In the 4D SOUND room, the white lens in the graphic becomes a real door, and in the corridor, light bars spell the next room's name when the sound goes quiet.`,
+      `With AI, I can build my own Photoshop. AI wrote the code for my tools and the website, drew the first sketches of the spaces and placed my posters into photos. The rest was mine: the rule, the briefs, the letters, the logo and every change I made to its ideas.`,
+      `On the website, scrolling means walking into the pattern. Nothing is there just to look nice: everything on screen either tells you something or is that screen's one mirror. The website is real, and it works, with a SCENIUS microsite. Around it are three tools, a poster series and AI mockups of the street and the rooms.`,
     ],
   },
   {

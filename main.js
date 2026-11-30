@@ -949,7 +949,11 @@ function renderProject(root) {
       // side at one height, each in its own shape, nothing cut; the widths share the row by shape
       const sum = rs.reduce((t, r) => t + r, 0);
       const w = (r) => `calc((100% - ${ms.length - 1} * var(--pg)) * ${(r / sum).toFixed(4)})`;
-      return `<div class="pf-row pf-just">${ms.map((m, k) => `<div class="jr-item" style="width:${w(ratio(m))}">${cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, k)}</div>`).join('')}</div>${capOf(ms, () => '1 / -1').replace('p-cap', 'p-cap pf-cap')}`;
+      // `capEach` (data.js, by work): when more than one picture of the row has a caption, each caption
+      // sits under its own picture, inside its share of the row (2026-11-29, Mercer Labs: wall, bus, subway)
+      const caps = ms.map((m) => p.captions?.[m.idx]);
+      const own = !!p.capEach && caps.filter((c) => c !== undefined).length > 1;
+      return `<div class="pf-row pf-just${own ? ' has-caps' : ''}">${ms.map((m, k) => `<div class="jr-item" style="width:${w(ratio(m))}">${cellHtml({ kind: 'pic', m, span: 1, r: ratio(m), dom: true }, k)}${own && caps[k] !== undefined ? `<p class="p-cap reveal">${esc(caps[k])}</p>` : ''}</div>`).join('')}</div>${own ? '' : capOf(ms, () => '1 / -1').replace('p-cap', 'p-cap pf-cap')}`;
     };
     // how a section's pictures fall into rows (2026-11-09): only a landscape picture may stand alone;
     // a portrait or square one always shares its row. Over each run of pictures (a 'seq' breaks it),
