@@ -1838,6 +1838,16 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 正文没有改。大厅的 THE ROOMS 墙面导视那张（`Museum Lobby Design.png`）你没有要，没有放。
 - 验证（1512×900）：图片加载（1600 宽），居中两栏 738×916，排在走廊之后、「With AI…」那段文字之前，图注显示；无报错。
 
+### 3FR. 浏览器标签页图标换成墨镜小球
+
+需求：（墨镜小球的截图 + 浏览器标签页截图）「帮我把这个当作上面这个小icon」；「然后再帮我打包」。
+
+- 图标：WORK 标题后面那个黑色墨镜小球，按 `setupEyes` 同一套几何画成一张静态图，脸朝右上方一点（和你截图里的朝向一致）。黑球、白墨镜、白色微笑；线条比页面上的粗一些（6），缩到 16px 还看得出墨镜。
+- 文件：`assets/favicon.svg`（1.4KB，标签页主要用它；深色标签栏下会多一圈细白边，免得黑球看不见）、`assets/favicon-32.png`（不认 SVG 的浏览器用）、`assets/apple-touch-icon.png`（180×180，白底，手机添加到主屏幕用）。
+- 五个页面（index / work / project / about / play）的 `<head>` 各加三行 `<link>`。之前网站没有设图标，标签页上显示的是浏览器默认的地球。
+- 验证：五个页面都带图标链接；三个文件请求 200，类型正确（image/svg+xml、image/png）；SVG 能正常渲染；无报错。
+- 打包：`E:\Homework\NB web\deployv6`（见下）。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
