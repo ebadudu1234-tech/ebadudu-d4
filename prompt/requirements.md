@@ -1792,6 +1792,15 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - `data.js`：英文同一段删掉对应的那句「When I shrank it to 300 pixels wide, ONE, DOOR and WORLDS still read, but the TE in FIFTEEN got lost in the middle.」，到「…every line is still part of the mirror.」结束。
 - 其他段落、图片、图注都没动。
 
+### 3FN. Mercer Labs 第 4 段删掉讲颜色的那几句，海报一行挪到「把海报带到街上」之前
+
+需求：「颜色只做一件事。黑白属于美术馆，颜色只属于 SCENIUS，一个我为 Brian Eno 提出的一夜活动。他是音乐家，也是生成艺术家，颜色取自他的作品。 不需要这种，这种化没有任何逻辑」。
+
+- 第 4 段（先有字体，才有 logo…）删掉这四句，中文到「…很像 Mercer Labs 的建筑外形。」结束；英文同一段删掉对应的「Color has one job. … the colors come from his work.」，到「…looks like the Mercer Labs building.」结束。
+- 六张海报那一行原来排在第 4 段文字后面，靠的就是这几句；删掉后它和上面的字体、logo 没有关系了，所以挪到第 5 段最前面：六张海报 →「接着，我把海报带到了街上。」→ 街头三张 → 门 → 走廊。
+- 海报那行的图注原来也在讲「黑白属于美术馆、彩色属于 SCENIUS」，一并改掉，只交代是什么：「Three posters for the museum and three for SCENIUS, a one-night event I proposed around Brian Eno.」/「三张是美术馆的海报，三张是 SCENIUS 的海报。SCENIUS 是我为 Brian Eno 提出的一夜活动。」（这句是我写的，后半句用的是你原文里的说法；正文删掉后，全文只剩这里和第 7 段提到 SCENIUS。）
+- 验证：英文页第 4 段到 building 结束，顺序是 两段录屏 → 文字 → 六张海报 → 文字 → 街头；无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
