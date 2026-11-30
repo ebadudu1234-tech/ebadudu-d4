@@ -67,7 +67,8 @@ const PROJECTS = [
       5: 'The 2:3 board is exactly what it exports.',
       6: 'A–Z, 0–9 and 15 symbols, 51 glyphs in all.',
       7: 'My browser editor, with two brand transitions: MIRO and Stroke Stretch.',
-      8: 'Three posters for the museum and three for SCENIUS, a one-night event I proposed around Brian Eno.',
+      8: 'Three posters for the museum, exported from MIRO3.',
+      11: 'Three posters for SCENIUS, a one-night event I proposed around Brian Eno.',
       14: 'A 2:3 poster on a six-storey wall, to see if it reads from far away.',
       15: 'A blank grey lightbox first, then the poster pasted in.',
       17: 'The white lens becomes a real door; the black mirror floor completes it.',
@@ -79,17 +80,17 @@ const PROJECTS = [
     capEach: true,
     // sections: background (words only: the facade is the hero) · process (the mirror graphic, then the
     // three earlier tries in one row) · decision 1 (MIRO3, a row to itself) · decision 2 (Grid Type Lab and
-    // the editor side by side) · decision 3 (the six posters together in one row, three for the museum and
-    // three for SCENIUS, right before "Then I took the posters out to the street"; then wall, bus and subway
-    // in one row, as the sentence lists them, the door and the corridor) · contribution (words only) ·
-    // result (the website in four dark panels)
-    sections: [[], [[1], { row: [2, 3, 4] }], [[5]], [[6, 7]], [{ row: [8, 9, 10, 11, 12, 13] }, { row: [14, 16, 15] }, [17], [18]], [], [[19], [20], [21], [22]]],
+    // the editor side by side; then the posters, three to a row: the black and white ones for the museum,
+    // then the colour ones for SCENIUS, the two rows together right above the street section) · decision 3
+    // (wall, bus and subway in one row, as the sentence lists them, then the door and the corridor) ·
+    // contribution (words only) · result (the website in four dark panels)
+    sections: [[], [[1], { row: [2, 3, 4] }], [[5]], [[6, 7], { row: [8, 9, 10] }, { row: [11, 12, 13] }], [{ row: [14, 16, 15] }, [17], [18]], [], [[19], [20], [21], [22]]],
     blocks: [
       `Mercer Labs has beautiful rooms, but its posters and website show none of them. Inside, petals fall, mirrored landscapes never end and spaces respond to you. Outside, you would never know.`,
       `I started with one rule: no edge. The museum's vision is "Art without boundaries," and its mirror rooms never show where they end. The main graphic is a mirror whose rings always run off the page. An image model draws a different mirror every time, and I needed one I could edit, so I built my own tools with AI. I tried several ways to put words inside the mirror: letters cut into tunnels, text running along the rings and dots rising with depth.`,
       `MIRO3 is the tool I kept. In my first mirror tool, the rings cut the words into pieces you couldn't read. So in MIRO3 the words take no color: a word pushes the rings out of shape, as if it were pressing up from under the pattern, and every line is still part of the mirror.`,
       `The letters came first. I built my own type system, Grid Type Lab, and drew the logo from it. The logo comes from a room of pipes in the museum, and I stretched the A because a stretched A looks like the Mercer Labs building.`,
-      `Then I took the posters out to the street. With AI, I put them over the museum's entrance, on a six-story wall, on a bus and in a subway lightbox, and looked at them from far away. Inside, the pattern leaves the wall. In the 4D SOUND room, the white lens in the graphic becomes a real door, and in the corridor, light bars spell the next room's name when the sound goes quiet.`,
+      `Then I took the posters out to the street. I put them over the museum's entrance, on a six-story wall, on a bus and in a subway lightbox, and looked at them from far away. Inside, the pattern leaves the wall. In the 4D SOUND room, the white lens in the graphic becomes a real door, and in the corridor, light bars spell the next room's name when the sound goes quiet.`,
       `With AI, I can build my own Photoshop. AI wrote the code for my tools and the website, drew the first sketches of the spaces and placed my posters into photos. The rest was mine: the rule, the briefs, the letters, the logo and every change I made to its ideas.`,
       `On the website, scrolling means walking into the pattern. Nothing is there just to look nice: everything on screen either tells you something or is that screen's one mirror. The website is real, and it works, with a SCENIUS microsite. Around it are three tools, a poster series and AI mockups of the street and the rooms.`,
     ],

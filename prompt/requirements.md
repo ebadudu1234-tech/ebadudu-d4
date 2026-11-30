@@ -1801,6 +1801,16 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 海报那行的图注原来也在讲「黑白属于美术馆、彩色属于 SCENIUS」，一并改掉，只交代是什么：「Three posters for the museum and three for SCENIUS, a one-night event I proposed around Brian Eno.」/「三张是美术馆的海报，三张是 SCENIUS 的海报。SCENIUS 是我为 Brian Eno 提出的一夜活动。」（这句是我写的，后半句用的是你原文里的说法；正文删掉后，全文只剩这里和第 7 段提到 SCENIUS。）
 - 验证：英文页第 4 段到 building 结束，顺序是 两段录屏 → 文字 → 六张海报 → 文字 → 街头；无报错。
 
+### 3FO. Mercer Labs：海报三张一行（黑白一行、彩色一行）；街头那句不说「我用 AI」
+
+需求：「三张海报为一行，黑白一行，彩色一行」；「我用 AI 把它们放上美术馆正门…… 不要说我用ai」。
+
+- **海报**（`sections`）：六张一行改成两行，每行三张：先是美术馆的三张黑白，再是 SCENIUS 的三张彩色（1512 宽时每张 489×734）。两行连在一起，排在字体 / logo 那段文字下面、街头那段上面。
+- **图注**：原来一句讲六张，现在一行一句：黑白那行「Three posters for the museum, exported from MIRO3.」/「美术馆的三张海报，从 MIRO3 导出。」，彩色那行「Three posters for SCENIUS, a one-night event I proposed around Brian Eno.」/「SCENIUS 的三张海报。SCENIUS 是我为 Brian Eno 提出的一夜活动。」（我写的）。
+- **街头那句**：中文「我用 AI 把它们放上美术馆正门、……」改成「我把它们放上美术馆正门、……」；英文「With AI, I put them over the museum's entrance, …」改成「I put them over the museum's entrance, …」。只改了这一句。
+- 没动的：第 2 段「所以我用 AI 做了自己的工具」和第 6 段整段（讲 AI 做了什么、我做了什么）仍然提到 AI；图注里「先生成空白的灰色灯箱，再把海报原样贴进去」也还在。要一起改请告诉我。
+- 验证：英文页顺序为 两段录屏 → 文字 → 黑白三张 → 彩色三张 → 街头三张 → 文字；中文数据里这一句已无「我用 AI」；无报错。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。
