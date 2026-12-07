@@ -7,7 +7,7 @@ const MEDIA = {
   // 24 wayfinding on a glass partition
   'mercer-labs': [
     { src: 'assets/work/mercer-labs/01.jpg', w: 2400, h: 1340 },
-    { src: 'assets/work/mercer-labs/02.jpg', w: 2400, h: 1500 },
+    { src: 'assets/work/mercer-labs/02.jpg', w: 2000, h: 1250 },
     { src: 'assets/work/mercer-labs/03.jpg', w: 2400, h: 1500 },
     { src: 'assets/work/mercer-labs/04.jpg', w: 2400, h: 1500 },
     { src: 'assets/work/mercer-labs/05.jpg', w: 2400, h: 1500 },
@@ -20,16 +20,16 @@ const MEDIA = {
     { src: 'assets/work/mercer-labs/12.jpg', w: 884, h: 1326 },
     { src: 'assets/work/mercer-labs/13.jpg', w: 884, h: 1326 },
     { src: 'assets/work/mercer-labs/14.jpg', w: 884, h: 1326 },
-    { src: 'assets/work/mercer-labs/15.jpg', w: 1400, h: 2086 },
+    { src: 'assets/work/mercer-labs/15.jpg', w: 1000, h: 1490 },
     { src: 'assets/work/mercer-labs/16.jpg', w: 1400, h: 2100 },
-    { src: 'assets/work/mercer-labs/17.jpg', w: 2200, h: 1466 },
+    { src: 'assets/work/mercer-labs/17.jpg', w: 1600, h: 1066 },
     { src: 'assets/work/mercer-labs/18.jpg', w: 2400, h: 1340 },
     { src: 'assets/work/mercer-labs/19.jpg', w: 1264, h: 848 },
     { src: 'assets/work/mercer-labs/20.jpg', w: 2400, h: 1500 },
     { src: 'assets/work/mercer-labs/21.jpg', w: 2400, h: 1060 },
     { src: 'assets/work/mercer-labs/22.jpg', w: 2400, h: 890 },
     { src: 'assets/work/mercer-labs/23.jpg', w: 2400, h: 1542 },
-    { src: 'assets/work/mercer-labs/24.jpg', w: 1600, h: 1986 },
+    { src: 'assets/work/mercer-labs/24.jpg', w: 1480, h: 1838 },
   ],
   '550-cafe': [
     { src: 'assets/work/550-cafe/01.jpg', w: 2400, h: 1792 },

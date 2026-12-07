@@ -63,7 +63,7 @@ const PROJECTS = [
     subtitle: 'Museum Rebrand Proposal, Tool Design, Web Design',
     lead: "A rebrand proposal for Mercer Labs in New York that brings its rooms out to the street and the screen.",
     captions: {
-      0: "The SCENIUS posters in the facade's four screens, under the new logo.",
+      0: "The SCENIUS posters on the facade's four screens, under the new logo.",
       2: 'Three earlier tries: letters cut into tunnels, text along the rings, dots rising with depth.',
       5: 'The 2:3 board is exactly what it exports.',
       6: 'A–Z, 0–9 and 15 symbols, 51 glyphs in all.',
@@ -71,10 +71,10 @@ const PROJECTS = [
       8: 'Three posters for the museum, exported from MIRO3.',
       11: 'Three posters for SCENIUS, a one-night event I proposed around Brian Eno.',
       17: 'The white lens becomes a real door; the black mirror floor completes it.',
-      18: "LED bars rise with the sound and spell the next room's name when it goes quiet.",
+      18: "Light bars rise with the sound and spell the next room's name when it goes quiet.",
       23: 'Wayfinding on glass: INFO, LIFT, TOILET, and the way back to ONE DOOR.',
       19: 'The pattern grows line by line, then ONE DOOR / FIFTEEN WORLDS rises out of the rings.',
-      22: 'Each room has its own colour and word; the bars grow with sound made live in the page.',
+      22: 'Each room has its own color and word; the bars grow with sound made live in the page.',
     },
     // sections: background (words only: the facade is the hero) · process (the mirror graphic, then the
     // three earlier tries in one row) · decision 1 (MIRO3, a row to itself) · decision 2 (Grid Type Lab and
