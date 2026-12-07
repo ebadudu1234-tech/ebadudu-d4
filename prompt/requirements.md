@@ -2093,3 +2093,4 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 | `835aeb0` | Mercer Labs 加入玻璃隔断上的导视样机，走廊之后单独一行大图 |
 | `ebc2a68` | 浏览器标签页图标换成墨镜小球（favicon.svg + PNG + 手机主屏图标） |
 | `f053c8e` | 墨镜小球改成弹簧运动（更顺），动作从 3 个加到 8 个 |
+| `61add42` | Mercer Labs 页面素材 33.5MB → 24.8MB；图注用词统一（light bars、color） |
