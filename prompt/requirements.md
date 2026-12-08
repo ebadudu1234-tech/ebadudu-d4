@@ -1888,6 +1888,21 @@ Figma `website` 文件 GRID SYSTEM 框（node 2035:2，1512 宽，边距 36、�
 - 验证（1512×900）：22 张图全部加载，标注的尺寸和真实尺寸一致，三段视频可播放（21.9 / 20.1 / 18.7 秒），14 行；无报错。
 - 打包：`E:\Homework\NB web\deployv8`。
 
+### 3FU. 上传 GitHub；Cloudflare 构建失败的修正
+
+需求：「帮我上传github」，随后发来 Cloudflare 的构建失败截图（Workers，接的是 GitHub 仓库 `ebadudu-d4`，部署命令 `npx wrangler deploy`），「弄好以后直接上传」。
+
+- **GitHub**：这个站的历史单独拆出来（`git subtree split --prefix="D4 2/D4"`，分支 `site-d4-2`），推到公开仓库 `ebadudu1234-tech/ebadudu-d4` 的 `main`。仓库是用户自己建的空仓库。
+- **失败原因**：Cloudflare 单个文件最多 25 MiB，`assets/work/allodox/01.mp4` 是 25.11 MiB，刚好超过。
+  - 从原始 MOV 重新编码（cq 28 → 30，上限 8M → 6M），25.1 → 20.1 MiB；1920×1080、73.5 秒不变，和原片比 SSIM 0.990（之前 0.992）。
+  - 现在最大的文件是 `lotus/01.mp4`，22.1 MiB。以后加视频要留意这条上限。
+- **`wrangler.jsonc`**（新）：告诉 Cloudflare 这是纯静态站，整个文件夹就是站点；构建时先跑 `node tools/stamp.mjs`。
+- **`.assetsignore`**（新）：不上线的东西——`prompt`（需求记录）、`tools`、`serve.ps1`、配置文件本身，以及站点不用的 PNG（和 `make-deploy.ps1` 去掉的是同一批）。
+- **`tools/stamp.mjs`**（新）：`make-deploy.ps1` 里版本戳那一段的 Node 版。Cloudflare 直接从仓库构建，没有“打包”这一步，不加戳的话更新后回访的人会有一小时看到新页面配旧样式。它只在构建环境里改文件（`WORKERS_CI` / `CI`），在源文件夹里运行什么都不做；跑两遍结果一样；出错只跳过，不拦部署。
+- **`main.js`**：Cloudflare 默认把 `/project.html` 转到 `/project`。盖板上的作品名原来只认 `project.html` 结尾的地址，现在两种都认。
+- 验证：版本戳脚本在副本上跑，五个页面的戳和 `deployv8` 一致（`media.js` 的戳不同，因为源文件带 BOM，内容相同）；Allodox 页视频 1920×1080、73.5 秒可播，无报错。
+- Netlify 的打包方式不受影响，`make-deploy.ps1` 照旧。
+
 ## 4. 其他
 
 - 无障碍：键盘焦点框、Skip to content、meta 简介、图片编号说明。

@@ -1,0 +1,17 @@
+# Cloudflare: files in this folder that are not part of the site (same format as .gitignore).
+.git
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+package.json
+package-lock.json
+prompt
+tools
+serve.ps1
+*.ps1
+*.md
+# the site shows the .webp ones (tools/make-deploy.ps1 leaves the same files out of a Netlify package)
+assets/trinkets/*.png
+assets/3d/floor-shadow.png
+assets/logo-mark.png

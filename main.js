@@ -1441,7 +1441,7 @@ function labelLid(lid, url) {
   const word = lid.querySelector('.lid-word');
   if (!word) return;
   word.dataset.home ??= word.textContent;
-  const p = /project\.html$/.test(url.pathname) && bySlug(url.searchParams.get('p'));
+  const p = /project(\.html)?$/.test(url.pathname) && bySlug(url.searchParams.get('p'));
   word.textContent = p ? p.title : word.dataset.home;
   word.classList.toggle('is-work', !!p);
   const hex = (v) => (p && /^#[0-9a-f]{6}$/i.test(v || '') ? v : '');
